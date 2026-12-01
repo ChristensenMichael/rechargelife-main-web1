@@ -341,60 +341,144 @@
 </script>
 <!-- /PARTIAL:_footer -->
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
+<!-- PARTIAL:_modal -->
+<!-- ======= FAST KONTAKT-KNAP NEDERST TIL HØJRE ======= -->
+<button id="open-contact-modal" type="button" class="fixed bottom-5 right-5 z-40 bg-rl-darkblue hover:bg-rl-black text-white font-serif text-xs sm:text-sm uppercase tracking-widest px-6 py-3.5 rounded-full shadow-xl border border-white/15 transition">
+    Kontakt os
+</button>
 
-            // Registrer den manglende URL automatisk i formularen og vis den pænt på siden
-            const currentUrl = window.location.href;
-            const missingInput = document.getElementById('missing-url-input');
-            const missingBanner = document.getElementById('missing-url-banner');
-            const missingDisplay = document.getElementById('missing-url-display');
+<!-- ======= KONTAKT POP-UP (MODAL) ======= -->
+<div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm p-4">
+    <div id="contact-modal-content" class="bg-[#FAF9F6] w-full max-w-lg rounded-3xl shadow-2xl border border-rl-lightbg p-8 relative transform scale-95 transition-transform duration-300">
+        <button id="close-contact-modal" type="button" class="absolute top-5 right-5 text-rl-black/60 hover:text-rl-black" aria-label="Luk kontaktvindue">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
 
-            if (missingInput) {
-                missingInput.value = currentUrl;
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rl-taupe block mb-2">Hurtig kontakt</span>
+        <h3 id="contact-modal-title" class="font-serif text-3xl text-rl-darkblue mb-2">Har du et spørgsmål?</h3>
+        <p class="text-sm text-rl-black/75 mb-6">Skriv til os i Hillerød – vi vender tilbage hurtigst muligt.</p>
+
+        <form id="popup-contact-form" action="https://formspree.io/f/xkjjldqw" method="POST" class="space-y-4">
+            <input type="hidden" name="_subject" value="Henvendelse fra kontakt-pop-up (rechargelife.dk)">
+            <input type="hidden" name="Side_Kilde" id="modal-side-kilde" value="rechargelife.dk (pop-up)">
+
+            <div>
+                <label for="modal-navn" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">Navn</label>
+                <input id="modal-navn" type="text" name="Navn" maxlength="100" required class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="modal-telefon" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">Telefon</label>
+                    <input id="modal-telefon" type="tel" name="Telefon" maxlength="20" required class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+                </div>
+                <div>
+                    <label for="modal-email" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">E-mail</label>
+                    <input id="modal-email" type="email" name="Email" maxlength="100" required class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+                </div>
+            </div>
+
+            <div>
+                <label for="modal-kommentar" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">Besked</label>
+                <textarea id="modal-kommentar" name="Kommentar" rows="3" maxlength="1000" required placeholder="Skriv dit spørgsmål her..." class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-rl-darkblue hover:bg-rl-black text-white font-semibold py-3.5 rounded-full text-sm transition">
+                Send besked
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+(function () {
+    const openBtn = document.getElementById('open-contact-modal');
+    const closeBtn = document.getElementById('close-contact-modal');
+    const modal = document.getElementById('contact-modal');
+    const modalContent = document.getElementById('contact-modal-content');
+    const popupForm = document.getElementById('popup-contact-form');
+    const sideKilde = document.getElementById('modal-side-kilde');
+    if (!openBtn || !modal || !modalContent || modal.dataset.rlModalBound) return;
+    modal.dataset.rlModalBound = 'true';
+
+    if (sideKilde) {
+        sideKilde.value = `${document.title} (${window.location.pathname})`;
+    }
+
+    const focusableSelector = 'button, [href], input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])';
+
+    const openModal = () => {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.setAttribute('aria-hidden', 'false');
+        modalContent.classList.remove('scale-95');
+        modalContent.classList.add('scale-100');
+        const firstInput = modalContent.querySelector('#modal-navn') || closeBtn;
+        if (firstInput) firstInput.focus();
+    };
+
+    const closeModal = () => {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.setAttribute('aria-hidden', 'true');
+        modalContent.classList.remove('scale-100');
+        modalContent.classList.add('scale-95');
+        openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (modal.getAttribute('aria-hidden') === 'true') return;
+        if (e.key === 'Escape') {
+            closeModal();
+            return;
+        }
+        if (e.key === 'Tab') {
+            const focusables = Array.from(modalContent.querySelectorAll(focusableSelector)).filter((el) => !el.disabled);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
             }
-            if (missingBanner && missingDisplay && !currentUrl.endsWith('/404.html')) {
-                missingDisplay.textContent = currentUrl;
-                missingBanner.classList.remove('hidden');
-            }
+        }
+    });
 
-            // AJAX-indsendelse af forespørgsel om materiale
-            const reqForm = document.getElementById('request-info-form');
-            if (reqForm) {
-                reqForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const btn = reqForm.querySelector('button[type="submit"]');
-                    const orig = btn.textContent;
-                    btn.disabled = true;
-                    btn.textContent = 'Sender forespørgsel...';
-
-                    try {
-                        const res = await fetch(reqForm.action, {
-                            method: reqForm.method,
-                            body: new FormData(reqForm),
-                            headers: { 'Accept': 'application/json' }
-                        });
-
-                        if (res.ok) {
-                            window.dataLayer = window.dataLayer || [];
-                            window.dataLayer.push({
-                                'event': 'form_submit',
-                                'form_type': '404_content_request',
-                                'missing_url': currentUrl
-                            });
-
-                            reqForm.innerHTML = '<div class="p-6 bg-[#FAF9F6] rounded-2xl border border-rl-lightbg text-rl-darkblue space-y-2"><h3 class="font-serif text-2xl">Tak for din forespørgsel</h3><p class="text-sm text-rl-black/80 leading-relaxed">Vi har modtaget din besked og sender dig information om det efterspurgte emne hurtigst muligt.</p></div>';
-                        } else {
-                            btn.disabled = false;
-                            btn.textContent = orig;
-                        }
-                    } catch (_) {
-                        btn.disabled = false;
-                        btn.textContent = orig;
-                    }
+    if (popupForm) {
+        popupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = popupForm.querySelector('button[type="submit"]');
+            const orig = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Sender...';
+            try {
+                const res = await fetch(popupForm.action, {
+                    method: popupForm.method,
+                    body: new FormData(popupForm),
+                    headers: { 'Accept': 'application/json' }
                 });
+                if (res.ok) {
+                    popupForm.innerHTML = '<div class="p-5 bg-white rounded-2xl border border-rl-lightbg text-rl-darkblue"><h4 class="font-serif text-2xl mb-1">Tak for din besked</h4><p class="text-sm text-rl-black/80">Vi vender tilbage hurtigst muligt.</p></div>';
+                    setTimeout(closeModal, 2500);
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = orig;
+                }
+            } catch (_) {
+                btn.disabled = false;
+                btn.textContent = orig;
             }
         });
-    </script>
+    }
+})();
+</script>
+<!-- /PARTIAL:_modal -->
 </body>
 </html>
