@@ -1,0 +1,65 @@
+<!-- ======= HEADER / NAVIGATION (5 hovedpunkter + Book tid) ======= -->
+<header class="bg-rl-darkblue shadow-md sticky top-0 z-50 border-b border-rl-darkblue/50 h-20 flex items-center">
+    <nav class="container mx-auto px-6 flex items-center justify-between w-full" aria-label="Hovednavigation">
+        <a href="index.html" class="flex items-center group py-2">
+            <img src="pictures/Recharge%20Life_Large_Transparent_Variant%201.png" alt="RechargeLife logo" class="h-14 md:h-16 object-contain object-left transition-transform duration-300 group-hover:scale-105">
+        </a>
+
+        <div class="hidden lg:flex items-center gap-7 font-medium text-sm text-white">
+            <a href="index.html" class="hover-underline-animation">HBOT og klinikken</a>
+            <a href="hvad-er-hbot.html" class="hover-underline-animation">Hvad er HBOT?</a>
+
+            <div class="group relative py-2">
+                <a href="behandlinger.html" class="flex items-center gap-1 hover-underline-animation" aria-haspopup="true">
+                    Behandlingsområder
+                    <svg class="w-4 h-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+                <div class="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                    <div class="bg-white border border-rl-lightbg rounded-xl shadow-xl w-72 py-2 overflow-hidden flex flex-col">
+                        <a href="behandlinger.html#kirurgi-saarheling" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Kirurgi og sårheling</a>
+                        <a href="behandlinger.html#hjerne-neuro" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Hjerne og neuro</a>
+                        <a href="behandlinger.html#smerter-inflammation" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Smerter, nerve og inflammation</a>
+                        <a href="behandlinger.html#longevity-energi" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Longevity, energi og biohacking</a>
+                        <a href="behandlinger.html#sport-restitution" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Sport og restitution</a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="hover-underline-animation">Lej hjemmekammer ↗</a>
+            <a href="om-os.html" class="hover-underline-animation">Om os og kontakt</a>
+            <a href="https://system.easypractice.net/book/rechargelife" target="_blank" rel="noopener noreferrer" class="bg-white text-rl-darkblue font-semibold px-4 py-2 rounded-full hover:bg-rl-lightbg transition">
+                Book tid
+            </a>
+        </div>
+
+        <div class="flex items-center gap-3 text-sm">
+            <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block text-white/80 hover:text-white text-xs uppercase tracking-wider border border-white/25 rounded-full px-3 py-1 transition">
+                Erhverv (B2B) ↗
+            </a>
+            <button
+                id="mobile-menu-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                class="lg:hidden text-white focus:outline-none ml-1"
+                aria-label="Åbn menu"
+            >
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-rl-darkblue border-t border-white/10 lg:hidden shadow-xl">
+        <div class="flex flex-col px-6 py-4 space-y-2 text-white text-base">
+            <a href="index.html" class="mobile-nav-link block py-2.5 border-b border-white/10">HBOT og klinikken</a>
+            <a href="hvad-er-hbot.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Hvad er HBOT?</a>
+            <a href="behandlinger.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Behandlingsområder</a>
+            <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-2.5 border-b border-white/10">Lej hjemmekammer ↗</a>
+            <a href="priser.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Priser og booking</a>
+            <a href="om-os.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Om os og kontakt</a>
+            <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-2.5 text-rl-lightblue">Erhverv (B2B) ↗</a>
+        </div>
+    </div>
+</header>
