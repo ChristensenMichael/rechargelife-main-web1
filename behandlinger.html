@@ -621,6 +621,33 @@
             }
         });
     }
+
+    // Åbn automatisk via URL-parameter, fx ?kontakt=julegave eller ?kontakt=1
+    const params = new URLSearchParams(window.location.search);
+    const kontaktType = params.get('kontakt');
+    if (kontaktType) {
+        if (kontaktType === 'julegave') {
+            const modalTitle = document.getElementById('contact-modal-title');
+            const kommentar = document.getElementById('modal-kommentar');
+            const subjectInput = popupForm ? popupForm.querySelector('input[name="_subject"]') : null;
+
+            if (modalTitle) modalTitle.textContent = 'Bestil julegavepakke';
+            if (subjectInput) subjectInput.value = 'Julegavepakke-forespørgsel (rechargelife.dk)';
+            if (sideKilde) sideKilde.value = `${document.title} (julegave-kampagne)`;
+            if (kommentar && !kommentar.value) {
+                kommentar.value = 'Hej Michael,\nJeg vil gerne høre mere om / bestille en julegavepakke (Boarding Pass til 2,0 ATA).';
+            }
+        }
+
+        // Kort forsinkelse så fade- og scale-animationen afvikles pænt
+        requestAnimationFrame(() => setTimeout(openModal, 150));
+
+        // Fjern kun ?kontakt= fra adresselinjen (bevarer evt. UTM-parametre til GA4)
+        params.delete('kontakt');
+        const newSearch = params.toString();
+        const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '') + window.location.hash;
+        window.history.replaceState({}, document.title, newUrl);
+    }
 })();
 </script>
 <!-- /PARTIAL:_modal -->
