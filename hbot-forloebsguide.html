@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>HBOT Forløbsguide | RechargeLife</title>
+
+  <!-- Google Fonts: Belleza, Inter (rechargelife.dk partials) og Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN (samlet konfiguration til både guiden og _header/_footer/_modal) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rl-darkblue': '#013F58',
+            'rl-lightblue': '#B6CCD7',
+            'rl-taupe': '#94857B',
+            'rl-lightbg': '#E0DFD8',
+            'rl-black': '#151F28',
+            brandBg: '#013F58',
+            brandText: '#E0DFD8',
+            brandAccent: '#0C9B98',
+            brandAccentHover: '#0a8582',
+          },
+          fontFamily: {
+            serif: ['Belleza', 'Georgia', 'serif'],
+            sans: ['Inter', 'Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Header-animation fra rechargelife.dk */
+    .hover-underline-animation { position: relative; }
+    .hover-underline-animation::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 1px;
+      bottom: -4px;
+      left: 0;
+      background-color: #ffffff;
+      transform-origin: bottom right;
+      transition: transform 0.25s ease-out;
+    }
+    .hover-underline-animation:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    /* Blød overgang ved skift mellem trin og resultatskærm */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-step {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    /* Diskret kort-styling i RechargeLife-stil */
+    .rl-card {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(224, 223, 216, 0.18);
+    }
+
+    .rl-option-btn {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(224, 223, 216, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .rl-option-btn:hover {
+      background-color: rgba(12, 155, 152, 0.16);
+      border-color: #0C9B98;
+      transform: translateY(-1px);
+    }
+
+    .rl-option-btn:active {
+      transform: scale(0.99);
+    }
+  </style>
+
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7VCX92P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-brandBg text-brandText font-sans antialiased min-h-screen flex flex-col selection:bg-brandAccent selection:text-white">
+
+  <!-- PARTIAL:_header -->
+<!-- ======= HEADER / NAVIGATION (6 hovedpunkter + Book tid) ======= -->
+<header class="bg-rl-darkblue shadow-md sticky top-0 z-50 border-b border-rl-darkblue/50 h-20 flex items-center">
+    <nav class="container mx-auto px-6 flex items-center justify-between w-full gap-4" aria-label="Hovednavigation">
+        <a href="index.html" class="flex items-center group py-2 shrink-0">
+            <img src="pictures/Recharge%20Life_Large_Transparent_Variant%201.png" alt="RechargeLife logo" class="h-14 md:h-16 object-contain object-left transition-transform duration-300 group-hover:scale-105">
+        </a>
+
+        <div class="hidden lg:flex items-center gap-5 xl:gap-6 font-medium text-sm text-white">
+            <a href="index.html" class="hover-underline-animation whitespace-nowrap">Klinikken</a>
+            <a href="hvad-er-hbot.html" class="hover-underline-animation whitespace-nowrap">Hvad er HBOT?</a>
+
+            <div class="group relative py-2">
+                <a href="behandlinger.html" class="flex items-center gap-1 hover-underline-animation whitespace-nowrap" aria-haspopup="true">
+                    Behandlingsområder
+                    <svg class="w-4 h-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+                <div class="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                    <div class="bg-white border border-rl-lightbg rounded-xl shadow-xl w-72 py-2 overflow-hidden flex flex-col">
+                        <a href="behandlinger.html#kirurgi-saarheling" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Kirurgi og sårheling</a>
+                        <a href="behandlinger.html#hjerne-neuro" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Hjerne og neuro</a>
+                        <a href="behandlinger.html#smerter-inflammation" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Smerter, nerve og inflammation</a>
+                        <a href="behandlinger.html#longevity-energi" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Longevity, energi og biohacking</a>
+                        <a href="behandlinger.html#sport-restitution" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Sport og restitution</a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="priser.html" class="hover-underline-animation whitespace-nowrap">Priser</a>
+            <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="hover-underline-animation whitespace-nowrap">Hjemmeleje ↗</a>
+            <a href="om-os.html" class="hover-underline-animation whitespace-nowrap">Om os</a>
+            <a href="https://system.easypractice.net/book/rechargelife" target="_blank" rel="noopener noreferrer" class="bg-white text-rl-darkblue font-semibold px-4 py-2 rounded-full hover:bg-rl-lightbg transition whitespace-nowrap">
+                Book tid
+            </a>
+        </div>
+
+        <div class="flex items-center gap-3 text-sm shrink-0">
+            <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block text-white/80 hover:text-white text-xs uppercase tracking-wider border border-white/25 rounded-full px-3 py-1 transition whitespace-nowrap">
+                Erhverv (B2B) ↗
+            </a>
+            <button
+                id="mobile-menu-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                class="lg:hidden text-white focus:outline-none ml-1"
+                aria-label="Åbn menu"
+            >
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-rl-darkblue border-t border-white/10 lg:hidden shadow-xl">
+        <div class="flex flex-col px-6 py-4 space-y-2 text-white text-base">
+            <a href="index.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Klinikken</a>
+            <a href="hvad-er-hbot.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Hvad er HBOT?</a>
+            <a href="behandlinger.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Behandlingsområder</a>
+            <a href="priser.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Priser og booking</a>
+            <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-2.5 border-b border-white/10">Hjemmeleje ↗</a>
+            <a href="om-os.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Om os og kontakt</a>
+            <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-2.5 text-rl-lightblue">Erhverv (B2B) ↗</a>
+        </div>
+    </div>
+</header>
+<!-- /PARTIAL:_header -->
+
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
+
+    <!-- Hovedkort til HBOT Forløbsguide -->
+    <section class="rl-card rounded-2xl p-6 sm:p-10 shadow-2xl backdrop-blur-sm">
+
+      <!-- Diskret RechargeLife-top på kortet -->
+      <div class="flex items-center justify-between border-b border-brandText/15 pb-4 mb-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-brandAccent inline-block"></span>
+          <span class="font-serif text-xl sm:text-2xl tracking-wide text-white">RechargeLife</span>
+        </div>
+        <span class="text-xs uppercase tracking-widest text-brandAccent font-semibold">HBOT Forløbsguide</span>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TRIN-VISNING (TRIN 1 TIL 7) -->
+      <!-- ================================================================= -->
+      <div id="quiz-view">
+        <!-- Intro (vises tydeligst på trin 1) -->
+        <div id="intro-header" class="mb-6">
+          <h1 class="font-serif text-3xl sm:text-4xl text-white leading-tight mb-2">
+            Hvad siger forskningen for dit mål?
+          </h1>
+          <p class="text-sm sm:text-base text-brandText/90 leading-relaxed">
+            Svar på 7 hurtige spørgsmål og få en vejledende oversigt over antal sessioner, trykniveau og eventuelle kombinationer som rødlys, hydrogen eller epigenetisk test.
+          </p>
+        </div>
+
+        <!-- Fremdriftslinje og tæller -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-brandText/80 mb-2">
+            <span id="step-counter" class="text-brandAccent">Trin 1 af 7</span>
+            <span id="step-percent">14%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div
+              id="progress-bar"
+              class="h-full bg-brandAccent rounded-full transition-all duration-300 ease-out"
+              style="width: 14%;"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Dynamisk spørgsmålsindhold -->
+        <div id="step-content" class="animate-step">
+          <h2 id="question-title" class="font-serif text-2xl sm:text-[1.75rem] text-white leading-snug mb-2">
+            <!-- Udfyldes af JavaScript -->
+          </h2>
+          <p id="question-subtitle" class="text-sm text-brandText/80 mb-6 leading-relaxed">
+            <!-- Udfyldes af JavaScript -->
+          </p>
+
+          <!-- Valgmuligheder -->
+          <div id="options-container" class="grid grid-cols-1 gap-3">
+            <!-- Knapper indsættes dynamisk -->
+          </div>
+        </div>
+
+        <!-- Navigation i bunden af spørgsmålet -->
+        <div class="mt-7 pt-4 border-t border-brandText/10 flex items-center justify-between min-h-[36px]">
+          <button
+            type="button"
+            id="btn-back"
+            class="hidden inline-flex items-center gap-1.5 text-sm font-medium text-brandText/85 hover:text-white transition-colors py-2 pr-3 focus:outline-none"
+          >
+            <span aria-hidden="true">&larr;</span> Tilbage
+          </button>
+          <span class="text-xs text-brandText/60 ml-auto">100 % anonymt · Ingen data gemmes</span>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- RESULTATSKÆRM (4 TYDELIGE BOKSE) -->
+      <!-- ================================================================= -->
+      <div id="result-view" class="hidden animate-step space-y-6">
+
+        <!-- Top-overskrift på resultat -->
+        <div class="text-left">
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-brandAccent mb-1">
+            Din vejledende profil
+          </span>
+          <h1 id="res-profile-heading" class="font-serif text-3xl sm:text-4xl text-white leading-tight mb-2">
+            <!-- Udfyldes af JS -->
+          </h1>
+          <p id="res-profile-summary" class="text-sm sm:text-base text-brandText/90 leading-relaxed">
+            <!-- Udfyldes af JS -->
+          </p>
+        </div>
+
+        <!-- BOKS 1: Forskningsbaseret pejlemærke -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-white/[0.05] border border-brandText/20">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="font-serif text-2xl text-white">1. Forskningsbaseret pejlemærke</h2>
+            <span
+              id="res-fast-badge"
+              class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+            >
+              Hurtig effekt ofte mulig
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div class="rounded-xl p-4 bg-brandBg/60 border border-brandText/15">
+              <div class="text-xs uppercase tracking-wider text-brandText/70 mb-1">Antal sessioner</div>
+              <div id="res-sessions" class="text-lg font-semibold text-white"></div>
+            </div>
+            <div class="rounded-xl p-4 bg-brandBg/60 border border-brandText/15">
+              <div class="text-xs uppercase tracking-wider text-brandText/70 mb-1">Varighed & frekvens</div>
+              <div id="res-frequency" class="text-lg font-semibold text-white"></div>
+            </div>
+            <div class="rounded-xl p-4 bg-brandBg/60 border border-brandText/15">
+              <div class="text-xs uppercase tracking-wider text-brandText/70 mb-1">Tryk & format</div>
+              <div id="res-pressure" class="text-lg font-semibold text-white"></div>
+            </div>
+          </div>
+
+          <p id="res-benchmark-note" class="text-sm text-brandText/90 leading-relaxed"></p>
+
+          <!-- Eventuel note om hjemmeleje via RecoveryExpressen -->
+          <div
+            id="res-home-box"
+            class="hidden mt-4 rounded-xl p-4 bg-brandAccent/15 border-l-4 border-brandAccent text-sm text-brandText leading-relaxed"
+          >
+            <strong class="text-white block mb-1">Fleksibel hjemmeløsning (mHBOT):</strong>
+            <span id="res-home-text"></span>
+          </div>
+        </div>
+
+        <!-- BOKS 2: Din vejledende kombination -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-white/[0.05] border border-brandText/20">
+          <h2 class="font-serif text-2xl text-white mb-1">2. Din vejledende kombination</h2>
+          <p class="text-sm text-brandText/80 mb-4">
+            Til- og fravalg er baseret på din valgte profil, sikkerhedshensyn og nuværende evidens.
+          </p>
+          <div id="res-modalities" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Indsættes dynamisk -->
+          </div>
+        </div>
+
+        <!-- BOKS 3: Biologisk forklaringsboks -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-white/[0.04] border border-brandAccent/35">
+          <h2 class="font-serif text-2xl text-white mb-2">
+            3. Hvorfor varierer behovet – og hvorfor er det ikke bare 10 minutter?
+          </h2>
+          <p class="text-sm sm:text-base text-brandText/90 leading-relaxed">
+            Effekten starter i det øjeblik, du tilfører ilt under forhøjet tryk i kammeret, hvor mængden af opløst ilt i blodplasmaet stiger markant (Henrys lov). Ved tilstande som migræne, piskesmæld eller diskusprolaps kan tryk og ilt ofte give en hurtig lindring i væv og nervesystem allerede efter få sessioner. Dybere vævsheling, karnydannelse og genmodulering fungerer derimod som fysisk træning: det er gentagelsen og vekselvirkningen mellem forhøjet ilttryk og normalt iltniveau over tid, der skaber de varige biologiske forandringer.
+          </p>
+        </div>
+
+        <!-- BOKS 4: Lægefaglig vurdering & Næste skridt -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-white/[0.05] border border-brandText/20">
+          <h2 class="font-serif text-2xl text-white mb-3">4. Lægefaglig vurdering & næste skridt</h2>
+
+          <!-- Gul/rav infoboks hvis lægelig clearing anbefales -->
+          <div
+            id="res-medical-box"
+            class="hidden rounded-xl p-4 mb-5 bg-amber-400/15 border-l-4 border-amber-400 text-sm text-brandText leading-relaxed"
+          >
+            <strong class="text-amber-200 block mb-1">Lægelig vurdering anbefales inden opstart</strong>
+            <span id="res-medical-text">
+              Ud fra dine svar anbefaler vi en kort lægefaglig vurdering, før du går i gang med trykkammerbehandling. Det kan ske via RechargeLifes tilknyttede læge (1.600 kr.) eller eventuelt gennem din egen læge.
+            </span>
+          </div>
+
+          <!-- Primære handlingsknapper (CTA) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a
+              href="hbot-tjek.html"
+              class="text-center py-3.5 px-5 rounded-xl bg-brandAccent hover:bg-brandAccentHover text-white font-semibold text-sm sm:text-base transition-all shadow-lg"
+            >
+              Tag 60-sek. sikkerhedstjek (Trafiklys)
+            </a>
+            <a
+              href="priser.html"
+              class="text-center py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm sm:text-base border border-brandText/25 transition-all"
+            >
+              Se priser og book session
+            </a>
+          </div>
+
+          <!-- Direkte kontakt-modal knapper -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+            <button
+              type="button"
+              id="btn-modal-contact"
+              class="text-center py-3 px-5 rounded-xl bg-transparent hover:bg-brandAccent/15 text-white font-semibold text-sm border border-brandText/35 hover:border-brandAccent transition-all cursor-pointer"
+            >
+              Kontakt os (medsend din profil)
+            </button>
+            <button
+              type="button"
+              id="btn-modal-doctor"
+              class="text-center py-3 px-5 rounded-xl bg-transparent hover:bg-brandAccent/15 text-white font-semibold text-sm border border-brandText/35 hover:border-brandAccent transition-all cursor-pointer"
+            >
+              Jeg vil gerne tale med en læge
+            </button>
+          </div>
+
+          <div class="mt-5 flex justify-center">
+            <button
+              type="button"
+              id="btn-restart"
+              class="text-sm text-brandText/80 hover:text-white underline underline-offset-4 transition-colors py-1 focus:outline-none"
+            >
+              Start forfra og prøv en anden profil
+            </button>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <p class="text-xs text-brandText/65 text-center leading-relaxed pt-2">
+          Vejledende forskningsbaseret guide – erstatter ikke en lægefaglig vurdering. 100 % anonymt: dine svar gemmes ikke.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PARTIAL:_footer -->
+<!-- ======= FOOTER ======= -->
+<footer class="bg-rl-darkblue text-white pt-16 pb-12 border-t border-white/10">
+    <div class="container mx-auto px-6 max-w-7xl">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 mb-12 text-xs text-rl-lightbg/80 leading-relaxed">
+            <strong class="text-white uppercase tracking-wider">Vigtig information:</strong> Hyperbar iltbehandling (HBOT) hos RechargeLife er et supplerende forløb i kamre ved op til 2,0 ATA og erstatter ikke lægelig rådgivning, diagnose eller behandling. Individuelle forløb og resultater kan variere, og sessionerne erstatter ikke hospitalsbehandling ved akutte sygdomme eller dykkerulykker. <span class="block mt-1 text-rl-lightbg/60">Senest fagligt gennemgået: december 2026.</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-sm text-rl-lightbg/80 font-light mb-12">
+            <div>
+                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">RechargeLife</h4>
+                <ul class="space-y-3">
+                    <li><a href="om-os.html" class="hover:text-white transition">Om os og kontakt</a></li>
+                    <li><a href="hvad-er-hbot.html" class="hover:text-white transition">Hvad er HBOT?</a></li>
+                    <li><a href="priser.html" class="hover:text-white transition">Priser og booking</a></li>
+                    <li><a href="faq.html" class="hover:text-white transition">Ofte stillede spørgsmål (FAQ)</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Behandlinger</h4>
+                <ul class="space-y-3">
+                    <li><a href="behandlinger.html#kirurgi-saarheling" class="hover:text-white transition">Kirurgi og sårheling</a></li>
+                    <li><a href="behandlinger.html#hjerne-neuro" class="hover:text-white transition">Hjerne og neuro</a></li>
+                    <li><a href="behandlinger.html#smerter-inflammation" class="hover:text-white transition">Smerter, nerve og inflammation</a></li>
+                    <li><a href="behandlinger.html#longevity-energi" class="hover:text-white transition">Longevity, energi og biohacking</a></li>
+                    <li><a href="behandlinger.html#sport-restitution" class="hover:text-white transition">Sport og restitution</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Klinik og vilkår</h4>
+                <ul class="space-y-3">
+                    <li>Baldersvej 9, 3400 Hillerød</li>
+                    <li><a href="tel:+4531443772" class="hover:text-white transition">+45 31 44 37 72</a></li>
+                    <li><a href="mailto:kontakt@rechargelife.dk" class="hover:text-white transition">kontakt@rechargelife.dk</a></li>
+                    <li><a href="privatlivspolitik.html" class="hover:text-white transition">Privatlivspolitik</a></li>
+                    <li><a href="cookie.html" class="hover:text-white transition">Cookiepolitik</a></li>
+                    <li><a href="terms.html" class="hover:text-white transition">Handelsbetingelser</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Nyhedsbrev</h4>
+                <p class="mb-4 text-xs leading-relaxed">Få nyt om åbningstider, forløb og formidling fra klinikken i Hillerød.</p>
+                <form action="https://formspree.io/f/mnppkeeq" method="POST" class="flex items-end pb-2 border-b border-rl-lightbg/30">
+                    <input type="email" name="Nyhedsbrev_Email" maxlength="100" placeholder="Din e-mail" required class="bg-transparent w-full text-white placeholder-rl-lightbg/50 focus:outline-none font-light text-sm">
+                    <button type="submit" class="uppercase text-xs font-semibold tracking-wider hover:text-white transition shrink-0">Tilmeld</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- RechargeLife-økosystem -->
+        <div class="py-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-rl-lightbg/75">
+            <span class="uppercase tracking-widest text-rl-lightblue font-semibold shrink-0">RechargeLife-universet</span>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <a href="index.html" class="text-white font-medium">Klinik i Hillerød (2,0 ATA)</a>
+                <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">RecoveryExpressen – hjemmeleje (1,5 ATA) ↗</a>
+                <a href="https://recoveryexpressen.dk/timer.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Gratis HBOT-timer ↗</a>
+                <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Erhverv og turnkey B2B ↗</a>
+            </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/10 text-xs text-rl-lightbg/60 flex flex-col sm:flex-row justify-between gap-2">
+            <span>&copy; 2026 Re Charge Life ApS (RechargeLife). CVR: 45890589.</span>
+            <span>Baldersvej 9, 3400 Hillerød</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function () {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (!btn || !menu || btn.dataset.rlNavBound) return;
+    btn.dataset.rlNavBound = 'true';
+
+    btn.addEventListener('click', () => {
+        const isHidden = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+            menu.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    });
+})();
+</script>
+<!-- /PARTIAL:_footer -->
+
+  <!-- PARTIAL:_modal -->
+<!-- ======= FAST KONTAKT-KNAP NEDERST TIL HØJRE ======= -->
+<button id="open-contact-modal" type="button" class="fixed bottom-5 right-5 z-40 bg-rl-darkblue hover:bg-rl-black text-white font-serif text-xs sm:text-sm uppercase tracking-widest px-6 py-3.5 rounded-full shadow-xl border border-white/15 transition">
+    Kontakt os
+</button>
+
+<!-- ======= KONTAKT POP-UP (MODAL) ======= -->
+<div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm p-4">
+    <div id="contact-modal-content" class="bg-[#FAF9F6] w-full max-w-lg rounded-3xl shadow-2xl border border-rl-lightbg p-8 relative transform scale-95 transition-transform duration-300">
+        <button id="close-contact-modal" type="button" class="absolute top-5 right-5 text-rl-black/60 hover:text-rl-black" aria-label="Luk kontaktvindue">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rl-taupe block mb-2">Hurtig kontakt</span>
+        <h3 id="contact-modal-title" class="font-serif text-3xl text-rl-darkblue mb-2">Har du et spørgsmål?</h3>
+        <p class="text-sm text-rl-black/75 mb-6">Skriv til os i Hillerød – vi vender tilbage hurtigst muligt.</p>
+
+        <form id="popup-contact-form" action="https://formspree.io/f/xkjjldqw" method="POST" class="space-y-4">
+            <input type="hidden" name="_subject" value="Henvendelse fra kontakt-pop-up (rechargelife.dk)">
+            <input type="hidden" name="Side_Kilde" id="modal-side-kilde" value="rechargelife.dk (pop-up)">
+
+            <div>
+                <label for="modal-navn" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">Navn</label>
+                <input id="modal-navn" type="text" name="Navn" maxlength="100" required class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="modal-telefon" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">Telefon</label>
+                    <input id="modal-telefon" type="tel" name="Telefon" maxlength="20" required class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+                </div>
+                <div>
+                    <label for="modal-email" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">E-mail</label>
+                    <input id="modal-email" type="email" name="Email" maxlength="100" required class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+                </div>
+            </div>
+
+            <div>
+                <label for="modal-kommentar" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">Besked</label>
+                <textarea id="modal-kommentar" name="Kommentar" rows="3" maxlength="1000" required placeholder="Skriv dit spørgsmål her..." class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-rl-darkblue hover:bg-rl-black text-white font-semibold py-3.5 rounded-full text-sm transition">
+                Send besked
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+(function () {
+    const openBtn = document.getElementById('open-contact-modal');
+    const closeBtn = document.getElementById('close-contact-modal');
+    const modal = document.getElementById('contact-modal');
+    const modalContent = document.getElementById('contact-modal-content');
+    const popupForm = document.getElementById('popup-contact-form');
+    const sideKilde = document.getElementById('modal-side-kilde');
+    if (!openBtn || !modal || !modalContent || modal.dataset.rlModalBound) return;
+    modal.dataset.rlModalBound = 'true';
+
+    if (sideKilde) {
+        sideKilde.value = `${document.title} (${window.location.pathname})`;
+    }
+
+    const focusableSelector = 'button, [href], input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])';
+
+    const openModal = () => {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.setAttribute('aria-hidden', 'false');
+        modalContent.classList.remove('scale-95');
+        modalContent.classList.add('scale-100');
+        const firstInput = modalContent.querySelector('#modal-navn') || closeBtn;
+        if (firstInput) firstInput.focus();
+    };
+
+    const closeModal = () => {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.setAttribute('aria-hidden', 'true');
+        modalContent.classList.remove('scale-100');
+        modalContent.classList.add('scale-95');
+        openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (modal.getAttribute('aria-hidden') === 'true') return;
+        if (e.key === 'Escape') {
+            closeModal();
+            return;
+        }
+        if (e.key === 'Tab') {
+            const focusables = Array.from(modalContent.querySelectorAll(focusableSelector)).filter((el) => !el.disabled);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    if (popupForm) {
+        popupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = popupForm.querySelector('button[type="submit"]');
+            const orig = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Sender...';
+            try {
+                const res = await fetch(popupForm.action, {
+                    method: popupForm.method,
+                    body: new FormData(popupForm),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (res.ok) {
+                    popupForm.innerHTML = '<div class="p-5 bg-white rounded-2xl border border-rl-lightbg text-rl-darkblue"><h4 class="font-serif text-2xl mb-1">Tak for din besked</h4><p class="text-sm text-rl-black/80">Vi vender tilbage hurtigst muligt.</p></div>';
+                    setTimeout(closeModal, 2500);
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = orig;
+                }
+            } catch (_) {
+                btn.disabled = false;
+                btn.textContent = orig;
+            }
+        });
+    }
+
+    // Åbn automatisk via URL-parameter, fx ?kontakt=julegave eller ?kontakt=1
+    const params = new URLSearchParams(window.location.search);
+    const kontaktType = params.get('kontakt');
+    if (kontaktType) {
+        if (kontaktType === 'julegave') {
+            const modalTitle = document.getElementById('contact-modal-title');
+            const kommentar = document.getElementById('modal-kommentar');
+            const subjectInput = popupForm ? popupForm.querySelector('input[name="_subject"]') : null;
+
+            if (modalTitle) modalTitle.textContent = 'Bestil julegavepakke';
+            if (subjectInput) subjectInput.value = 'Julegavepakke-forespørgsel (rechargelife.dk)';
+            if (sideKilde) sideKilde.value = `${document.title} (julegave-kampagne)`;
+            if (kommentar && !kommentar.value) {
+                kommentar.value = 'Hej Michael,\nJeg vil gerne høre mere om / bestille en julegavepakke (Boarding Pass til 2,0 ATA).';
+            }
+        }
+
+        // Kort forsinkelse så fade- og scale-animationen afvikles pænt
+        requestAnimationFrame(() => setTimeout(openModal, 150));
+
+        // Fjern kun ?kontakt= fra adresselinjen (bevarer evt. UTM-parametre til GA4)
+        params.delete('kontakt');
+        const newSearch = params.toString();
+        const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '') + window.location.hash;
+        window.history.replaceState({}, document.title, newUrl);
+    }
+})();
+</script>
+<!-- /PARTIAL:_modal -->
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // DATAKONFIGURATION: DE 5 HOVEDSPOR & 16 UNDERKATEGORIER
+      // =======================================================================
+      const TRACKS = [
+        {
+          id: 'spor1',
+          title: 'Akut skade, operation & ryg/nakke',
+          desc: 'Post-op, piskesmæld, diskusprolaps, sportsskader eller sårheling',
+        },
+        {
+          id: 'spor2',
+          title: 'Hjerne, hovedpine & nervesystem',
+          desc: 'Migræne, spændingshovedpine, hjernerystelse eller hjernetåge',
+        },
+        {
+          id: 'spor3',
+          title: 'Langvarig træthed, inflammation & smerter',
+          desc: 'Kronisk udmattelse, senfølger, led-/muskelsmerter eller stress',
+        },
+        {
+          id: 'spor4',
+          title: 'Sport, restitution & præstation',
+          desc: 'Hårde træningsblokke, overbelastning eller konkurrenceoptakt',
+        },
+        {
+          id: 'spor5',
+          title: 'Longevity & sund aldring',
+          desc: 'Biologisk aldring, energi, søvn, kognitiv vitalitet og forebyggelse',
+        },
+      ];
+
+      const SUBCATEGORIES = {
+        spor1: [
+          {
+            id: '1A',
+            title: 'Nylig operation (post-op / friske snit)',
+            desc: 'Støtte til heling efter kirurgisk indgreb',
+          },
+          {
+            id: '1B',
+            title: 'Piskesmæld eller diskusprolaps',
+            desc: 'Akut eller subakut nakke-/rygskade – ofte mulighed for hurtig lindring',
+            fastBadge: true,
+          },
+          {
+            id: '1C',
+            title: 'Akut sportsskade',
+            desc: 'Forstuvning, fibersprængning eller knoglebrud',
+          },
+          {
+            id: '1D',
+            title: 'Langsom sårheling eller modent arvæv',
+            desc: 'Væv der har brug for ekstra iltning over tid',
+          },
+        ],
+        spor2: [
+          {
+            id: '2A',
+            title: 'Migræne & hovedpine',
+            desc: 'Anfald eller hyppig hovedpine – hurtig effekt ofte mulig',
+            fastBadge: true,
+          },
+          {
+            id: '2B',
+            title: 'Hjernerystelse / post-commotio',
+            desc: 'Restitution af nervesystemet efter hovedtraume',
+          },
+          {
+            id: '2C',
+            title: 'Hjernetåge, kognition & mental restitution',
+            desc: 'Fokus, mental energi og klarhed i hverdagen',
+          },
+        ],
+        spor3: [
+          {
+            id: '3A',
+            title: 'Kronisk træthed, udmattelse eller senfølger',
+            desc: 'Lavt energiniveau gennem længere tid',
+          },
+          {
+            id: '3B',
+            title: 'Kroniske led- og muskelsmerter / inflammation',
+            desc: 'Vedvarende ømhed og inflammatorisk belastning',
+          },
+          {
+            id: '3C',
+            title: 'Stressbelastet nervesystem & søvnproblemer',
+            desc: 'Behov for ro, restitution og bedre søvnkvalitet',
+          },
+        ],
+        spor4: [
+          {
+            id: '4A',
+            title: 'Hård træningsblok & hurtigere restitution',
+            desc: 'Restitution mellem intensive træningspas',
+          },
+          {
+            id: '4B',
+            title: 'Overbelastningsskade (sener, knæ, akilles)',
+            desc: 'Genoptræningsstøtte til irriteret sene- og ledvæv',
+          },
+          {
+            id: '4C',
+            title: 'Opbygning mod konkurrence / træningslejr',
+            desc: 'Målrettet optakt uden at dæmpe træningseffekten',
+          },
+        ],
+        spor5: [
+          {
+            id: '5A',
+            title: 'Biologisk aldring & vedligeholdelsesprotokol',
+            desc: 'Struktureret longevity-forløb med fokus på cellefornyelse',
+          },
+          {
+            id: '5B',
+            title: 'Energi, søvn & proaktiv forebyggelse',
+            desc: 'Styrkelse af overskud og generel modstandskraft',
+          },
+          {
+            id: '5C',
+            title: 'Kognitiv vitalitet & sund aldring',
+            desc: 'Fokus på mental skarphed og sund aldring',
+          },
+        ],
+      };
+
+      // Tilstand for brugerens valg
+      const state = {
+        step: 1,
+        track: null,     // spor1..spor5
+        sub: null,       // 1A..5C
+        timeline: null,  // 'short' | 'medium' | 'long'
+        impact: null,    // 'light' | 'moderate' | 'high'
+        bioAnswer: null, // true | false
+        format: null,    // 'clinic' | 'home'
+        medical: null,   // true | false
+      };
+
+      // DOM-referencer
+      const quizView = document.getElementById('quiz-view');
+      const resultView = document.getElementById('result-view');
+      const introHeader = document.getElementById('intro-header');
+      const stepCounter = document.getElementById('step-counter');
+      const stepPercent = document.getElementById('step-percent');
+      const progressBar = document.getElementById('progress-bar');
+      const stepContent = document.getElementById('step-content');
+      const questionTitle = document.getElementById('question-title');
+      const questionSubtitle = document.getElementById('question-subtitle');
+      const optionsContainer = document.getElementById('options-container');
+      const btnBack = document.getElementById('btn-back');
+      const btnRestart = document.getElementById('btn-restart');
+      const btnModalContact = document.getElementById('btn-modal-contact');
+      const btnModalDoctor = document.getElementById('btn-modal-doctor');
+
+      /**
+       * Returnerer konfigurationen for det forgrenede spørgsmål på Trin 5.
+       */
+      function getStep5Config() {
+        const sub = state.sub;
+        if (sub === '1A') {
+          return {
+            type: 'postop',
+            title: 'Er operationssåret stadig frisk, uhelet eller hævet?',
+            subtitle: 'Dette hjælper os med at vurdere timingen for eventuelt rødlys og sikkerhed.',
+            yesLabel: 'Ja, såret er stadig frisk eller hævet',
+            noLabel: 'Nej, såret er lukket og pænt helet',
+          };
+        }
+        if (['1B', '2A', '2B', '2C', '3A', '5C'].includes(sub)) {
+          return {
+            type: 'headache',
+            title: 'Oplever du ofte hovedpine, migræne eller lysfølsomhed?',
+            subtitle: 'Kraftigt rødlys kan i nogle tilfælde trigge hovedpine eller overstimulere et følsomt nervesystem.',
+            yesLabel: 'Ja, jeg har tendens til hovedpine eller lysfølsomhed',
+            noLabel: 'Nej, jeg tåler lys fint',
+          };
+        }
+        if (['5A', '5B'].includes(sub)) {
+          return {
+            type: 'epigenetic',
+            title: 'Ønsker du at kunne måle din biologiske udvikling objektivt?',
+            subtitle: 'Ved longevity-forløb kan man tilkøbe en epigenetisk test før og efter forløbet for at måle biologisk aldring.',
+            yesLabel: 'Ja, det lyder spændende',
+            noLabel: 'Nej, fokus kun på selve forløbet',
+          };
+        }
+        return {
+          type: 'photosensitive',
+          title: 'Tager du lysfølsom medicin eller har du aktiv kræftsygdom?',
+          subtitle: 'Fx visse typer antibiotika (tetracykliner), isotretinoin eller perikon. Bruges udelukkende til at vurdere rødlys.',
+          yesLabel: 'Ja (eller jeg er i tvivl)',
+          noLabel: 'Nej',
+        };
+      }
+
+      /**
+       * Opdaterer UI for det aktuelle trin (1–7).
+       */
+      function renderStep() {
+        try {
+          const s = state.step;
+          const pct = Math.round((s / 7) * 100);
+
+          stepCounter.textContent = `Trin ${s} af 7`;
+          stepPercent.textContent = `${pct}%`;
+          progressBar.style.width = `${pct}%`;
+
+          introHeader.classList.toggle('hidden', s !== 1);
+          btnBack.classList.toggle('hidden', s === 1);
+
+          stepContent.classList.remove('animate-step');
+          void stepContent.offsetWidth;
+          stepContent.classList.add('animate-step');
+
+          optionsContainer.innerHTML = '';
+
+          if (s === 1) {
+            questionTitle.textContent = 'Hvis du kun måtte mærke fremgang på ét område først, hvilket skulle det være?';
+            questionSubtitle.textContent = 'Vælg det hovedspor, der fylder mest for dig lige nu.';
+            TRACKS.forEach((t) => {
+              addOptionButton(t.title, t.desc, () => {
+                state.track = t.id;
+                state.sub = null;
+                state.step = 2;
+                renderStep();
+              });
+            });
+          } else if (s === 2) {
+            questionTitle.textContent = 'Hvad beskriver bedst din situation?';
+            questionSubtitle.textContent = 'Dette gør os i stand til at give et mere præcist forskningsbaseret pejlemærke.';
+            const subs = SUBCATEGORIES[state.track] || [];
+            subs.forEach((sub) => {
+              addOptionButton(sub.title, sub.desc, () => {
+                state.sub = sub.id;
+                state.step = 3;
+                renderStep();
+              }, sub.fastBadge ? 'Hurtig lindring ofte mulig' : null);
+            });
+          } else if (s === 3) {
+            const isWellnessOrSport = state.track === 'spor4' || state.track === 'spor5';
+            questionTitle.textContent = isWellnessOrSport
+              ? 'Hvilken tidshorisont tænker du på?'
+              : 'Hvor længe har du haft udfordringen?';
+            questionSubtitle.textContent = 'Tidshorisonten er en af de vigtigste faktorer for antallet af sessioner i litteraturen.';
+
+            const choices = isWellnessOrSport
+              ? [
+                  { id: 'short', title: 'Kort blok / opstart', desc: 'Fokuseret indsats over 2–4 uger' },
+                  { id: 'medium', title: 'Løbende 1–3 måneder', desc: 'Struktureret forløb med jævn frekvens' },
+                  { id: 'long', title: 'Langsigtet forløb', desc: 'Vedvarende optimering og vedligeholdelse' },
+                ]
+              : [
+                  { id: 'short', title: 'Akut (under 4 uger)', desc: 'Nyligt opstået skade, operation eller anfald' },
+                  { id: 'medium', title: 'Subakut (1–3 måneder)', desc: 'Har stået på i et stykke tid' },
+                  { id: 'long', title: 'Langvarig (over 3 måneder)', desc: 'Længerevarende eller tilbagevendende gener' },
+                ];
+
+            choices.forEach((c) => {
+              addOptionButton(c.title, c.desc, () => {
+                state.timeline = c.id;
+                state.step = 4;
+                renderStep();
+              });
+            });
+          } else if (s === 4) {
+            questionTitle.textContent = 'Hvor meget fylder det i din hverdag lige nu?';
+            questionSubtitle.textContent = 'Hjælper med at vurdere den vejledende ugentlige frekvens.';
+            const impacts = [
+              { id: 'light', title: 'Let', desc: 'Mindre gener eller generel optimering' },
+              { id: 'moderate', title: 'Moderat', desc: 'Mærkbart i hverdagen eller under aktivitet' },
+              { id: 'high', title: 'Markant', desc: 'Påvirker hverdag, arbejde eller træning tydeligt' },
+            ];
+            impacts.forEach((imp) => {
+              addOptionButton(imp.title, imp.desc, () => {
+                state.impact = imp.id;
+                state.step = 5;
+                renderStep();
+              });
+            });
+          } else if (s === 5) {
+            const cfg = getStep5Config();
+            questionTitle.textContent = cfg.title;
+            questionSubtitle.textContent = cfg.subtitle;
+
+            addOptionButton(cfg.yesLabel, '', () => {
+              state.bioAnswer = true;
+              state.step = 6;
+              renderStep();
+            });
+            addOptionButton(cfg.noLabel, '', () => {
+              state.bioAnswer = false;
+              state.step = 6;
+              renderStep();
+            });
+          } else if (s === 6) {
+            questionTitle.textContent = 'Hvad passer bedst ind i din praktiske hverdag?';
+            questionSubtitle.textContent = 'Klinik-kamre giver op til 2.0 ATA, mens hjemmeleje (mHBOT) giver høj fleksibilitet ved 1.3–1.5 ATA.';
+
+            addOptionButton(
+              'Jeg kan komme i klinikken i Hillerød 3–5 gange ugentligt',
+              'Klinik-HBOT op til 2.0 ATA med personlig opfølgning',
+              () => {
+                state.format = 'clinic';
+                state.step = 7;
+                renderStep();
+              }
+            );
+            addOptionButton(
+              'Jeg har brug for en fleksibel løsning derhjemme',
+              'mHBOT-hjemmeleje (1.3–1.5 ATA) via RecoveryExpressen',
+              () => {
+                state.format = 'home';
+                state.step = 7;
+                renderStep();
+              }
+            );
+          } else if (s === 7) {
+            questionTitle.textContent = 'Har du en kronisk diagnose, tager fast medicin, eller er du i et igangværende lægeforløb?';
+            questionSubtitle.textContent = 'Sikkerheden kommer altid først – dit svar afgør, om vi anbefaler en lægelig vurdering før opstart.';
+
+            addOptionButton('Ja', 'Jeg har en diagnose, tager fast medicin eller er i lægeforløb', () => {
+              state.medical = true;
+              showResult();
+            });
+            addOptionButton('Nej', 'Ingen kroniske diagnoser eller fast medicin', () => {
+              state.medical = false;
+              showResult();
+            });
+          }
+        } catch (err) {
+          console.error('Fejl ved visning af trin:', err);
+        }
+      }
+
+      /**
+       * Opretter en mobilvenlig valg-knap i optionsContainer.
+       */
+      function addOptionButton(title, desc, onClick, badgeText) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rl-option-btn w-full text-left rounded-xl p-4 sm:p-5 focus:outline-none focus:ring-2 focus:ring-brandAccent';
+
+        let badgeHtml = '';
+        if (badgeText) {
+          badgeHtml = `<span class="inline-block mt-2 sm:mt-0 sm:ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">${badgeText}</span>`;
+        }
+
+        btn.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="font-semibold text-white text-base leading-snug">${title}</span>
+            ${badgeHtml}
+          </div>
+          ${desc ? `<p class="text-xs sm:text-sm text-brandText/80 mt-1 leading-relaxed">${desc}</p>` : ''}
+        `;
+
+        btn.addEventListener('click', onClick);
+        optionsContainer.appendChild(btn);
+      }
+
+      /**
+       * Beregner og viser den samlede resultatskærm (4 bokse).
+       */
+      function showResult() {
+        try {
+          const subObj = (SUBCATEGORIES[state.track] || []).find((x) => x.id === state.sub);
+          const profileTitle = subObj ? subObj.title : 'Din HBOT-profil';
+          const step5 = getStep5Config();
+
+          // 1. Overskrift & kort opsummering
+          document.getElementById('res-profile-heading').textContent = profileTitle;
+          document.getElementById('res-profile-summary').textContent =
+            'Herunder ser du et forskningsbaseret pejlemærke tilpasset din situation, tidshorisont og praktiske hverdag.';
+
+          // 2. Beregn pejlemærke (sessioner, varighed/frekvens, tryk/format)
+          let sessionsText = '15–30 sessioner';
+          let freqText = '60–90 min · 3–5x/uge';
+          let pressureText = '2.0 ATA (klinik)';
+          let benchmarkNote = '';
+          let showFastBadge = false;
+
+          const isHighImpact = state.impact === 'high';
+          const isShort = state.timeline === 'short';
+          const isLong = state.timeline === 'long';
+
+          if (state.sub === '2A') {
+            showFastBadge = true;
+            sessionsText = isLong ? '1–5 (stabilisering: 10–20)' : '1–5 sessioner';
+            freqText = '60 min · 2–4x/uge';
+            pressureText = '1.5–2.0 ATA (klinik)';
+            benchmarkNote =
+              'Ved migræne og hovedpine oplever mange en hurtig lindring allerede efter 1–5 sessioner. Ved hyppige eller langvarige anfald peger litteraturen typisk på 10–20 sessioner for at stabilisere effekten.';
+          } else if (state.sub === '1B') {
+            showFastBadge = true;
+            sessionsText = isLong ? '3–10 (stabilisering: 10–20)' : '3–10 sessioner';
+            freqText = '60–90 min · 3–5x/uge';
+            pressureText = state.format === 'home' ? '1.3–1.5 ATA (mHBOT) el. 2.0 ATA' : '1.5–2.0 ATA (klinik)';
+            benchmarkNote =
+              'Ved piskesmæld og diskusprolaps ses ofte en mærkbar lindring allerede efter 3–10 sessioner, fordi tryk og ilt dæmper hævelse og irritation omkring nerverødder og væv. Ved mere langvarige forløb bruges typisk 10–20 sessioner for at stabilisere effekten.';
+          } else if (state.sub === '1A') {
+            sessionsText = isHighImpact ? '10–15 sessioner' : '5–15 sessioner';
+            freqText = '60–90 min · 4–5x/uge';
+            pressureText = '2.0 ATA (klinik)';
+            benchmarkNote =
+              'Efter en operation fokuseres typisk på en koncentreret opstartsblok for at støtte iltning af det helende væv. Kræver altid afklaring med kirurg eller tilknyttet læge.';
+          } else if (state.sub === '1C') {
+            sessionsText = isShort ? '10–15 sessioner' : '15–20 sessioner';
+            freqText = '60–90 min · 3–5x/uge';
+            pressureText = state.format === 'home' ? '1.3–1.5 ATA (hjemme) el. 2.0 ATA' : '1.5–2.0 ATA (klinik)';
+            benchmarkNote =
+              'Akutte sportsskader responderer typisk bedst på en tæt rytme i starten, kombineret med rolig, målrettet genoptræning.';
+          } else if (state.sub === '1D') {
+            sessionsText = isLong ? '20–30 sessioner' : '15–25 sessioner';
+            freqText = '60–90 min · 3–5x/uge';
+            pressureText = '2.0 ATA (klinik)';
+            benchmarkNote =
+              'Langsom sårheling og modent arvæv kræver gentagne sessioner for at stimulere dannelsen af nye små blodkar (angiogenese).';
+          } else if (state.sub === '2B' || state.sub === '2C') {
+            sessionsText = isShort ? '15–25 sessioner' : '20–40 sessioner';
+            freqText = state.sub === '2B' ? '60 min · 3–5x/uge' : '60–90 min · 3–5x/uge';
+            pressureText = '1.5–2.0 ATA (klinik)';
+            benchmarkNote =
+              'Neurologiske forløb som hjernerystelse og hjernetåge kræver typisk rolig optrapning og gentagne sessioner over flere uger for at give nervesystemet tid til at omstille sig.';
+          } else if (state.sub === '3A' || state.sub === '3B') {
+            sessionsText = isShort ? '15–25 sessioner' : '20–40 sessioner';
+            freqText = isHighImpact ? '60–90 min · 4–5x/uge' : '60–90 min · 3–4x/uge';
+            pressureText = state.format === 'home' ? '1.3–1.5 ATA (mHBOT) el. 2.0 ATA' : '1.5–2.0 ATA (klinik)';
+            benchmarkNote =
+              'Ved langvarig træthed, senfølger eller kronisk inflammation peger forskningen på et længere, struktureret forløb med gradvis opbygning.';
+          } else if (state.sub === '3C') {
+            sessionsText = isLong ? '15–25 sessioner' : '10–20 sessioner';
+            freqText = '60 min · 2–4x/uge';
+            pressureText = state.format === 'home' ? '1.3–1.5 ATA (mHBOT hjemme)' : '1.5–2.0 ATA (klinik)';
+            benchmarkNote =
+              'Ved stressbelastning og søvnproblemer lægges vægt på roligt åndedræt, forudsigelig rytme og skånsom autonom regulering.';
+          } else if (state.sub === '4A') {
+            sessionsText = isLong ? '10–20 sessioner' : '5–15 sessioner pr. blok';
+            freqText = '60 min · 3–5x/uge';
+            pressureText = state.format === 'home' ? '1.3–1.5 ATA (mHBOT hjemme)' : '1.5–2.0 ATA (klinik)';
+            benchmarkNote =
+              'Målrettede blokke under hårde træningsperioder understøtter restitution uden at forstyrre den overordnede træningsplan.';
+          } else if (state.sub === '4B') {
+            sessionsText = isLong ? '20–25 sessioner' : '15–20 sessioner';
+            freqText = '60–90 min · 3–5x/uge';
+            pressureText = '2.0 ATA (klinik)';
+            benchmarkNote =
+              'Sene- og ledvæv har naturligt lav blodgennemstrømning, og derfor kombineres klinik-HBOT bedst med målrettet genoptræning.';
+          } else if (state.sub === '4C') {
+            sessionsText = '10–20 sessioner';
+            freqText = '60–90 min · 3–4x/uge';
+            pressureText = state.format === 'home' ? '1.3–1.5 ATA (mHBOT) el. 2.0 ATA' : '1.5–2.0 ATA (klinik)';
+            benchmarkNote =
+              'I opbygningen mod konkurrence fokuseres på jævn restitution, søvnkvalitet og bevarelse af kroppens naturlige træningsadaptation.';
+          } else if (state.sub === '5A' || state.sub === '5C') {
+            sessionsText = isShort ? '20–30 sessioner' : '20–40 (op til 60) sessioner';
+            freqText = '60–90 min m. iltpauser · 3–5x/uge';
+            pressureText = '2.0 ATA (klinik)';
+            benchmarkNote =
+              'Longevity-studier på biologisk aldring og kognitiv vitalitet anvender typisk 2.0 ATA med indlagte iltpauser over et struktureret forløb.';
+          } else if (state.sub === '5B') {
+            sessionsText = isShort ? '15–20 sessioner' : '20–30 sessioner';
+            freqText = '60 min · 2–4x/uge';
+            pressureText = state.format === 'home' ? '1.3–1.5 ATA (mHBOT hjemme)' : '1.5–2.0 ATA (klinik)';
+            benchmarkNote =
+              'Et fleksibelt og proaktivt forløb med fokus på energi, søvn og løbende vedligeholdelse.';
+          }
+
+          document.getElementById('res-fast-badge').classList.toggle('hidden', !showFastBadge);
+          document.getElementById('res-sessions').textContent = sessionsText;
+          document.getElementById('res-frequency').textContent = freqText;
+          document.getElementById('res-pressure').textContent = pressureText;
+          document.getElementById('res-benchmark-note').textContent = benchmarkNote;
+
+          // Hjemmeleje-note (RecoveryExpressen)
+          const homeBox = document.getElementById('res-home-box');
+          const homeText = document.getElementById('res-home-text');
+          if (state.format === 'home') {
+            const clinicPreferred = ['1A', '1D', '2B', '4B', '5A', '5C'].includes(state.sub);
+            homeBox.classList.remove('hidden');
+            if (clinicPreferred) {
+              homeText.textContent =
+                'For netop din profil peger litteraturen primært på 2.0 ATA i klinikken i Hillerød. Hvis transport er en barriere, kan hjemmeleje af et mHBOT-kammer (1.3–1.5 ATA) via RecoveryExpressen drøftes som et praktisk alternativ eller til vedligeholdelse.';
+            } else {
+              homeText.textContent =
+                'Din profil egner sig rigtig godt til en fleksibel hjemmeløsning. Du kan leje et mHBOT-kammer (1.3–1.5 ATA) gennem RecoveryExpressen, så du nemt kan gennemføre dine sessioner i rolige rammer derhjemme.';
+            }
+          } else {
+            homeBox.classList.add('hidden');
+          }
+
+          // 3. Beregn vejledende kombination (HBOT, Rødlys, Hydrogen, Epigenetisk test)
+          const modalities = [];
+
+          // HBOT (altid basis)
+          modalities.push({
+            name: 'HBOT (Trykkammer)',
+            status: 'Anbefales',
+            badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+            text: 'Grundstammen i forløbet. Tilfører opløst ilt direkte i blodplasmaet (Henrys lov) og stimulerer over tid genmodulering, inflammationsdæmpning og heling.',
+          });
+
+          // Rødlys (PBM)
+          let pbmStatus = 'Anbefales';
+          let pbmBadge = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
+          let pbmText =
+            'Forstærker typisk effekten af HBOT på mitokondrieniveau (ATP-produktion) og målretter lokal vævsrestitution og energi.';
+
+          if (state.sub === '2A') {
+            pbmStatus = 'Undgås';
+            pbmBadge = 'bg-rose-500/20 text-rose-300 border-rose-400/40';
+            pbmText =
+              'Undgås konsekvent ved migræne og hovedpine, da kraftigt lys og øget lokal blodgennemstrømning kan udløse eller forværre anfald.';
+          } else if (state.sub === '1A') {
+            pbmStatus = 'Undgås';
+            pbmBadge = 'bg-rose-500/20 text-rose-300 border-rose-400/40';
+            pbmText = state.bioAnswer
+              ? 'Undgås i den tidlige post-op fase, mens såret er frisk eller hævet, for ikke at øge risikoen for blødning eller hævelse. Afvent lukket sår og lægens godkendelse.'
+              : 'Undgås som udgangspunkt ved nylige operationer, indtil kirurg eller læge har godkendt, at vævet er helt klar til lysterapi.';
+          } else if (state.sub === '2B') {
+            pbmStatus = 'Undgås';
+            pbmBadge = 'bg-rose-500/20 text-rose-300 border-rose-400/40';
+            pbmText =
+              'Undgås ved hjernerystelse/post-commotio, da selv rødt lys ofte overstimulerer et følsomt nervesystem og kan forværre symptomer.';
+          } else if (step5.type === 'headache' && state.bioAnswer === true) {
+            pbmStatus = 'Undgås';
+            pbmBadge = 'bg-rose-500/20 text-rose-300 border-rose-400/40';
+            pbmText =
+              'Fravælges automatisk, fordi du oplever hovedpine, migræne eller lysfølsomhed, hvor kraftigt lys kan virke provokerende.';
+          } else if (step5.type === 'photosensitive' && state.bioAnswer === true) {
+            pbmStatus = 'Undgås';
+            pbmBadge = 'bg-rose-500/20 text-rose-300 border-rose-400/40';
+            pbmText =
+              'Fravælges af forsigtighedshensyn pga. lysfølsom medicin eller aktiv kræftsygdom. Kræver altid individuel lægefaglig vurdering.';
+          }
+
+          modalities.push({
+            name: 'Rødlys (PBM)',
+            status: pbmStatus,
+            badgeClass: pbmBadge,
+            text: pbmText,
+          });
+
+          // Molekylær Hydrogen (H2)
+          let h2Status = 'Fravalgt';
+          let h2Badge = 'bg-white/10 text-brandText/80 border-brandText/25';
+          let h2Text = '';
+
+          if (state.track === 'spor5') {
+            h2Status = 'Fravalgt';
+            h2Text =
+              'Fravælges bevidst på Longevity-sporet for at holde protokollen skarp, evidensnær og fokuseret på HBOT, rødlys og eventuel epigenetisk test.';
+          } else if (state.sub === '4C') {
+            h2Status = 'Fravalgt';
+            h2Text =
+              'Fravælges i opbygningen mod konkurrence for ikke at dæmpe den naturlige, hormetiske træningsadaptation.';
+          } else if (['1A', '1D', '2A', '2B', '4B'].includes(state.sub)) {
+            h2Status = 'Fravalgt';
+            h2Text =
+              'Fravælges ved denne profil for at holde fokus stramt på de bedst dokumenterede kerneprotokoller.';
+          } else {
+            h2Status = 'Valgfrit';
+            h2Badge = 'bg-sky-500/20 text-sky-200 border-sky-400/35';
+            h2Text =
+              'Kan tilvælges som skånsomt antioxidant-supplement ved høj inflammatorisk eller fysisk belastning. Evidensen er nyere end for HBOT, og sessionen foregår altid separat uden for kammeret.';
+          }
+
+          modalities.push({
+            name: 'Molekylær Hydrogen (H2)',
+            status: h2Status,
+            badgeClass: h2Badge,
+            text: h2Text,
+          });
+
+          // Epigenetisk test (vises specifikt på Spor 5 – Longevity)
+          if (state.track === 'spor5') {
+            const epiWanted = step5.type === 'epigenetic' && state.bioAnswer === true;
+            modalities.push({
+              name: 'Epigenetisk test',
+              status: epiWanted ? 'Anbefales' : 'Valgfrit',
+              badgeClass: epiWanted
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+                : 'bg-sky-500/20 text-sky-200 border-sky-400/35',
+              text: 'Giver dig en objektiv baseline for biologisk aldring (DNA-methylering) før opstart og mulighed for at måle effekten efter forløbet.',
+            });
+          }
+
+          // Indsæt modalitetskort i DOM
+          const modContainer = document.getElementById('res-modalities');
+          modContainer.innerHTML = '';
+          modalities.forEach((m) => {
+            const card = document.createElement('div');
+            card.className = 'rounded-xl p-4 bg-brandBg/60 border border-brandText/15 flex flex-col justify-between';
+            card.innerHTML = `
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h3 class="font-semibold text-white text-sm sm:text-base">${m.name}</h3>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${m.badgeClass}">${m.status}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-brandText/85 leading-relaxed">${m.text}</p>
+              </div>
+            `;
+            modContainer.appendChild(card);
+          });
+
+          // 4. Lægefaglig vurdering
+          const needsMedical =
+            state.medical === true || ['1A', '1D', '2A', '2B', '3A'].includes(state.sub);
+          document.getElementById('res-medical-box').classList.toggle('hidden', !needsMedical);
+
+          // 5. Direkte integration til _modal.html
+          function openPrefilledModal(wantDoctor) {
+            const openBtn = document.getElementById('open-contact-modal');
+            const modalTitle = document.getElementById('contact-modal-title');
+            const kommentar = document.getElementById('modal-kommentar');
+            const sideKilde = document.getElementById('modal-side-kilde');
+            const popupForm = document.getElementById('popup-contact-form');
+            const subjectInput = popupForm ? popupForm.querySelector('input[name="_subject"]') : null;
+
+            const formatLabel = state.format === 'home' ? 'Hjemmeleje (mHBOT)' : 'Klinik i Hillerød (2.0 ATA)';
+
+            if (modalTitle) {
+              modalTitle.textContent = wantDoctor ? 'Tal med vores læge' : 'Kontakt os om dit forløb';
+            }
+            if (subjectInput) {
+              subjectInput.value = wantDoctor
+                ? `HBOT Forløbsguide (${state.sub}) – ønsker lægesamtale`
+                : `HBOT Forløbsguide (${state.sub}) – rechargelife.dk`;
+            }
+            if (sideKilde) {
+              sideKilde.value = `HBOT Forløbsguide (${state.sub}${wantDoctor ? ' + læge' : ''})`;
+            }
+            if (kommentar) {
+              let tekst = `Jeg har brugt HBOT Forløbsguiden på hjemmesiden.\nProfil: ${profileTitle}\nPejlemærke: ${sessionsText} · ${formatLabel}`;
+              if (wantDoctor) {
+                tekst += '\nJeg vil gerne tale med en læge / høre om lægelig vurdering.';
+              }
+              kommentar.value = tekst + '\n\n';
+            }
+
+            // Trigger din eksisterende openModal() i _modal.html
+            if (openBtn) {
+              openBtn.click();
+            }
+          }
+
+          if (btnModalContact) {
+            btnModalContact.onclick = () => openPrefilledModal(false);
+          }
+          if (btnModalDoctor) {
+            btnModalDoctor.onclick = () => openPrefilledModal(true);
+          }
+
+          // 6. Send anonym event til GTM / GA4
+          if (typeof gtag === 'function') {
+            gtag('event', 'forloebsguide_fuldfoert', {
+              spor: state.track,
+              underkategori: state.sub,
+              format: state.format,
+            });
+          } else if (window.dataLayer) {
+            window.dataLayer.push({
+              event: 'forloebsguide_fuldfoert',
+              spor: state.track,
+              underkategori: state.sub,
+              format: state.format,
+            });
+          }
+
+          // Skift visning til resultat
+          quizView.classList.add('hidden');
+          resultView.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          console.error('Fejl ved beregning af resultat:', err);
+        }
+      }
+
+      // Event listeners
+      btnBack.addEventListener('click', () => {
+        if (state.step > 1) {
+          state.step -= 1;
+          renderStep();
+        }
+      });
+
+      btnRestart.addEventListener('click', () => {
+        state.step = 1;
+        state.track = null;
+        state.sub = null;
+        state.timeline = null;
+        state.impact = null;
+        state.bioAnswer = null;
+        state.format = null;
+        state.medical = null;
+        resultView.classList.add('hidden');
+        quizView.classList.remove('hidden');
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Start guiden
+      renderStep();
+    })();
+  </script>
+</body>
+</html>

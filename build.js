@@ -3,14 +3,16 @@ const path = require('path');
 
 const PARTIALS_DIR = path.join(__dirname, '_partials');
 const TARGET_FILES = [
-  'index.html',
-  '404.html',
-  'faq.html',
-  'behandlinger.html',
-  'hvad-er-hbot.html',
-  'om-os.html',
-  'priser.html',
-];
+    "index.html",
+    "404.html",
+    "behandlinger.html",
+    "hvad-er-hbot.html",
+    "om-os.html",
+    "priser.html",
+    "faq.html",
+    "hbot-tjek.html",
+    "hbot-forloebsguide.html"
+    ];
 
 function loadPartial(name) {
   const filePath = path.join(PARTIALS_DIR, `${name}.html`);

@@ -1,3 +1,6 @@
+# Kør scriptet med:
+# powershell -ExecutionPolicy Bypass -File .\build.ps1
+
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $partialsDir = Join-Path $PSScriptRoot "_partials"
 
@@ -8,7 +11,9 @@ $targetFiles = @(
     "hvad-er-hbot.html",
     "om-os.html",
     "priser.html",
-    "faq.html"
+    "faq.html",
+    "hbot-tjek.html",
+    "hbot-forloebsguide.html"
 )
 
 $pattern = '(?si)<!--\s*PARTIAL:([a-z0-9_-]+)\s*-->.*?<!--\s*/PARTIAL:\1\s*-->'
