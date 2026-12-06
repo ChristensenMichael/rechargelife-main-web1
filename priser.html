@@ -725,13 +725,21 @@
                     <li><a href="terms.html" class="hover:text-white transition">Handelsbetingelser</a></li>
                 </ul>
             </div>
-
             <div>
-                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Nyhedsbrev</h4>
-                <p class="mb-4 text-xs leading-relaxed">Få nyt om åbningstider, forløb og formidling fra klinikken i Hillerød.</p>
-                <form action="https://formspree.io/f/mnppkeeq" method="POST" class="flex items-end pb-2 border-b border-rl-lightbg/30">
-                    <input type="email" name="Nyhedsbrev_Email" maxlength="100" placeholder="Din e-mail" required class="bg-transparent w-full text-white placeholder-rl-lightbg/50 focus:outline-none font-light text-sm">
-                    <button type="submit" class="uppercase text-xs font-semibold tracking-wider hover:text-white transition shrink-0">Tilmeld</button>
+                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Nyhedsbrev – få 10 %</h4>
+                <p class="mb-4 text-xs leading-relaxed">
+                    Tilmeld dig og få 10 % rabat tilsendt direkte på mail – plus viden og nyt fra klinikken i Hillerød.
+                </p>
+                <form id="rl-newsletter-form" class="space-y-3">
+                    <div class="flex items-end pb-2 border-b border-rl-lightbg/30">
+                        <input type="email" id="rl-newsletter-email" maxlength="100" placeholder="Din e-mail" required class="bg-transparent w-full text-white placeholder-rl-lightbg/50 focus:outline-none font-light text-sm">
+                        <button type="submit" id="rl-newsletter-btn" class="uppercase text-xs font-semibold tracking-wider hover:text-white transition shrink-0">Få kode</button>
+                    </div>
+                    <label class="flex items-start gap-2 text-[11px] text-rl-lightbg/70 leading-snug cursor-pointer">
+                        <input type="checkbox" required class="mt-0.5 accent-white">
+                        <span>Jeg accepterer at modtage nyhedsbreve fra RechargeLife via e-mail (afmeld når som helst).</span>
+                    </label>
+                    <p id="rl-newsletter-error" class="text-xs text-red-300 hidden">Noget gik galt – prøv igen om et øjeblik.</p>
                 </form>
             </div>
         </div>
@@ -771,6 +779,42 @@
             menu.classList.add('hidden');
             btn.setAttribute('aria-expanded', 'false');
         });
+    });
+})();
+</script>
+<script>
+(function () {
+    const form = document.getElementById('rl-newsletter-form');
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('rl-newsletter-email');
+        const btn = document.getElementById('rl-newsletter-btn');
+        const errorEl = document.getElementById('rl-newsletter-error');
+
+        btn.disabled = true;
+        btn.textContent = 'Sender...';
+        errorEl.classList.add('hidden');
+
+        try {
+            const res = await fetch('/api/nyhedsbrev', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: emailInput.value.trim() })
+            });
+
+            if (res.ok) {
+                window.location.href = 'https://rechargelife.dk/tak-nyhedsbrev.html';
+            } else {
+                throw new Error('Fejl');
+            }
+        } catch (err) {
+            errorEl.classList.remove('hidden');
+            btn.disabled = false;
+            btn.textContent = 'Få kode';
+        }
     });
 })();
 </script>

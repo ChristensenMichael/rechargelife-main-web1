@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tak for din tilmelding – RechargeLife</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Udskift evt. med dit eget stylesheet/Tailwind-build -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-rl-darkblue text-white antialiased min-h-screen flex flex-col">
+
+    <main class="flex-grow flex items-center justify-center px-6 py-20">
+        <div class="max-w-xl w-full bg-white/5 border border-white/10 rounded-2xl p-8 sm:p-12 text-center">
+            <p class="uppercase tracking-widest text-xs text-rl-lightblue font-semibold mb-3">
+                Tilmelding bekræftet
+            </p>
+            <h1 class="font-serif text-3xl sm:text-4xl text-white mb-4">
+                Velkommen til RechargeLife
+            </h1>
+            <p class="text-sm text-rl-lightbg/80 font-light leading-relaxed mb-8">
+                Din e-mail er nu bekræftet. Brug rabatkoden herunder for at få 10 % rabat på din første session i klinikken i Hillerød – vi har også sendt koden til din indbakke.
+            </p>
+
+            <!-- Rabatkort -->
+            <div class="bg-rl-darkblue/80 border border-white/15 rounded-xl p-6 mb-8">
+                <span class="block text-xs uppercase tracking-widest text-rl-lightbg/60 mb-2">
+                    Din rabatkode
+                </span>
+                <div class="flex items-center justify-center gap-3">
+                    <code id="discount-code" class="text-2xl sm:text-3xl font-semibold tracking-wider text-white">
+                        SignUp
+                    </code>
+                    <button
+                        type="button"
+                        id="copy-code-btn"
+                        class="text-xs uppercase tracking-wider px-3 py-1.5 rounded-lg border border-white/20 text-rl-lightbg hover:bg-white/10 hover:text-white transition"
+                    >
+                        Kopiér
+                    </button>
+                </div>
+                <p id="copy-feedback" class="text-xs text-rl-lightblue mt-2 hidden">
+                    Koden er kopieret til udklipsholderen.
+                </p>
+            </div>
+
+            <!-- Knapper -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                    href="priser.html"
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white text-rl-darkblue text-xs uppercase tracking-widest font-semibold hover:bg-rl-lightbg transition"
+                >
+                    Book din første session
+                </a>
+                <a
+                    href="index.html"
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/20 text-rl-lightbg text-xs uppercase tracking-widest font-semibold hover:bg-white/10 hover:text-white transition"
+                >
+                    Tilbage til forsiden
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('copy-code-btn');
+            const codeEl = document.getElementById('discount-code');
+            const feedback = document.getElementById('copy-feedback');
+            if (!btn || !codeEl) return;
+
+            btn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(codeEl.textContent.trim());
+                    btn.textContent = 'Kopieret';
+                    if (feedback) feedback.classList.remove('hidden');
+                    setTimeout(() => {
+                        btn.textContent = 'Kopiér';
+                    }, 2500);
+                } catch (err) {
+                    btn.textContent = 'Kopiér';
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
