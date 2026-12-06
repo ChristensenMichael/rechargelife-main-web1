@@ -5,85 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tak for din tilmelding – RechargeLife</title>
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/png" href="favicon.png">
-
-    <!-- Skrifttyper -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS + RechargeLife-farver -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'rl-darkblue': '#013F58',
-                        'rl-lightblue': '#B6CCD7',
-                        'rl-taupe': '#94857B',
-                        'rl-lightbg': '#E0DFD8',
-                        'rl-ink': '#151F28'
-                    },
-                    fontFamily: {
-                        serif: ['Belleza', 'Georgia', 'serif'],
-                        sans: ['Inter', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        };
-    </script>
+    <!-- Udskift evt. med dit eget stylesheet/Tailwind-build -->
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-rl-darkblue text-white font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-rl-darkblue text-white antialiased min-h-screen flex flex-col">
 
-    <!-- ======= HEADER ======= -->
-    <header class="border-b border-white/10 bg-rl-darkblue/95 backdrop-blur sticky top-0 z-40">
-        <div class="container mx-auto px-6 max-w-7xl h-20 flex items-center justify-between">
-            <a href="index.html" class="font-serif text-2xl tracking-widest uppercase text-white hover:text-rl-lightblue transition">
-                RechargeLife
-            </a>
-
-            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest text-rl-lightbg/85">
-                <a href="hvad-er-hbot.html" class="hover:text-white transition">Hvad er HBOT?</a>
-                <a href="behandlinger.html" class="hover:text-white transition">Behandlinger</a>
-                <a href="priser.html" class="hover:text-white transition">Priser og booking</a>
-                <a href="om-os.html" class="hover:text-white transition">Om os</a>
-                <a href="faq.html" class="hover:text-white transition">FAQ</a>
-            </nav>
-
-            <button
-                type="button"
-                id="mobile-menu-btn"
-                aria-expanded="false"
-                aria-label="Åbn menu"
-                class="md:hidden text-rl-lightbg hover:text-white p-2 rounded-lg border border-white/15"
-            >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
-        </div>
-
-        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-rl-darkblue px-6 py-4">
-            <nav class="flex flex-col space-y-3 text-xs uppercase tracking-widest text-rl-lightbg/90">
-                <a href="hvad-er-hbot.html" class="mobile-nav-link hover:text-white py-1">Hvad er HBOT?</a>
-                <a href="behandlinger.html" class="mobile-nav-link hover:text-white py-1">Behandlinger</a>
-                <a href="priser.html" class="mobile-nav-link hover:text-white py-1">Priser og booking</a>
-                <a href="om-os.html" class="mobile-nav-link hover:text-white py-1">Om os</a>
-                <a href="faq.html" class="mobile-nav-link hover:text-white py-1">FAQ</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- ======= HOVEDINDHOLD ======= -->
-    <main class="flex-grow flex items-center justify-center px-6 py-16 sm:py-24">
-        <div class="max-w-xl w-full bg-white/5 border border-white/10 rounded-2xl p-8 sm:p-12 text-center shadow-2xl">
-            <div class="w-12 h-12 mx-auto mb-6 rounded-full bg-rl-lightblue/15 border border-rl-lightblue/30 flex items-center justify-center text-rl-lightblue">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 13l4 4L19 7"></path>
-                </svg>
-            </div>
-
+    <main class="flex-grow flex items-center justify-center px-6 py-20">
+        <div class="max-w-xl w-full bg-white/5 border border-white/10 rounded-2xl p-8 sm:p-12 text-center">
             <p class="uppercase tracking-widest text-xs text-rl-lightblue font-semibold mb-3">
                 Tilmelding bekræftet
             </p>
@@ -91,11 +19,11 @@
                 Velkommen til RechargeLife
             </h1>
             <p class="text-sm text-rl-lightbg/80 font-light leading-relaxed mb-8">
-                Tak for din tilmelding til vores nyhedsbrev. Brug rabatkoden herunder for at få 10 % rabat på din første session i vores trykkammer (2,0 ATA) i Hillerød – vi har også sendt koden direkte til din indbakke.
+                Din e-mail er nu bekræftet. Brug rabatkoden herunder for at få 10 % rabat på din første session i klinikken i Hillerød – vi har også sendt koden til din indbakke.
             </p>
 
             <!-- Rabatkort -->
-            <div class="bg-rl-ink/40 border border-white/15 rounded-xl p-6 mb-8">
+            <div class="bg-rl-darkblue/80 border border-white/15 rounded-xl p-6 mb-8">
                 <span class="block text-xs uppercase tracking-widest text-rl-lightbg/60 mb-2">
                     Din rabatkode
                 </span>
@@ -106,37 +34,27 @@
                     <button
                         type="button"
                         id="copy-code-btn"
-                        class="text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-lg border border-white/25 text-rl-lightbg hover:bg-white/10 hover:text-white transition cursor-pointer"
+                        class="text-xs uppercase tracking-wider px-3 py-1.5 rounded-lg border border-white/20 text-rl-lightbg hover:bg-white/10 hover:text-white transition"
                     >
                         Kopiér
                     </button>
                 </div>
-                <p id="copy-feedback" class="text-xs text-rl-lightblue mt-2.5 hidden">
+                <p id="copy-feedback" class="text-xs text-rl-lightblue mt-2 hidden">
                     Koden er kopieret til udklipsholderen.
                 </p>
             </div>
 
-            <!-- Sådan bruger du koden -->
-            <div class="text-left bg-white/5 border border-white/10 rounded-xl p-5 mb-8 text-xs text-rl-lightbg/80 font-light space-y-2">
-                <p class="uppercase tracking-widest text-[11px] text-rl-lightblue font-semibold mb-2">
-                    Sådan bruger du rabatkoden
-                </p>
-                <p>1. Gå til <a href="priser.html" class="underline hover:text-white">Priser og booking</a> og vælg din ønskede session.</p>
-                <p>2. Indtast koden <strong class="text-white font-medium">SignUp</strong> i feltet til rabatkode ved booking.</p>
-                <p>3. Har du spørgsmål, er du velkommen til at ringe på <a href="tel:+4531443772" class="underline hover:text-white">+45 31 44 37 72</a>.</p>
-            </div>
-
-            <!-- Handlingsknapper -->
+            <!-- Knapper -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
                     href="priser.html"
-                    class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white text-rl-darkblue text-xs uppercase tracking-widest font-semibold hover:bg-rl-lightbg transition"
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white text-rl-darkblue text-xs uppercase tracking-widest font-semibold hover:bg-rl-lightbg transition"
                 >
                     Book din første session
                 </a>
                 <a
                     href="index.html"
-                    class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-white/20 text-rl-lightbg text-xs uppercase tracking-widest font-semibold hover:bg-white/10 hover:text-white transition"
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/20 text-rl-lightbg text-xs uppercase tracking-widest font-semibold hover:bg-white/10 hover:text-white transition"
                 >
                     Tilbage til forsiden
                 </a>
@@ -144,172 +62,581 @@
         </div>
     </main>
 
-    <!-- ======= FOOTER ======= -->
-    <footer class="bg-rl-darkblue text-white pt-16 pb-12 border-t border-white/10">
-        <div class="container mx-auto px-6 max-w-7xl">
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-5 mb-12 text-xs text-rl-lightbg/80 leading-relaxed">
-                <strong class="text-white uppercase tracking-wider">Vigtig information:</strong> Hyperbar iltbehandling (HBOT) hos RechargeLife er et supplerende forløb i kamre ved op til 2,0 ATA og erstatter ikke lægelig rådgivning, diagnose eller behandling. Individuelle forløb og resultater kan variere, og sessionerne erstatter ikke hospitalsbehandling ved akutte sygdomme eller dykkerulykker. <span class="block mt-1 text-rl-lightbg/60">Senest fagligt gennemgået: december 2026.</span>
+    <script>
+        (function () {
+            const btn = document.getElementById('copy-code-btn');
+            const codeEl = document.getElementById('discount-code');
+            const feedback = document.getElementById('copy-feedback');
+            if (!btn || !codeEl) return;
+
+            btn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(codeEl.textContent.trim());
+                    btn.textContent = 'Kopieret';
+                    if (feedback) feedback.classList.remove('hidden');
+                    setTimeout(() => {
+                        btn.textContent = 'Kopiér';
+                    }, 2500);
+                } catch (err) {
+                    btn.textContent = 'Kopiér';
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tak for din tilmelding – RechargeLife</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rl-darkblue': '#013F58',
+                        'rl-lightblue': '#B6CCD7',
+                        'rl-taupe': '#94857B',
+                        'rl-lightbg': '#E0DFD8',
+                        'rl-black': '#151F28',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'serif': ['Belleza', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .hover-underline-animation { position: relative; }
+        .hover-underline-animation::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #ffffff;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .hover-underline-animation:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W7VCX92P"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body class="bg-[#FAF9F6] text-rl-black font-sans antialiased">
+
+<!-- PARTIAL:_header -->
+<!-- ======= HEADER / NAVIGATION (6 hovedpunkter + Book tid) ======= -->
+<header class="bg-rl-darkblue shadow-md sticky top-0 z-50 border-b border-rl-darkblue/50 h-20 flex items-center">
+    <nav class="container mx-auto px-6 flex items-center justify-between w-full gap-4" aria-label="Hovednavigation">
+        <a href="index.html" class="flex items-center group py-2 shrink-0">
+            <img src="pictures/Recharge%20Life_Large_Transparent_Variant%201.png" alt="RechargeLife logo" class="h-14 md:h-16 object-contain object-left transition-transform duration-300 group-hover:scale-105">
+        </a>
+
+        <div class="hidden lg:flex items-center gap-5 xl:gap-6 font-medium text-sm text-white">
+            <a href="index.html" class="hover-underline-animation whitespace-nowrap">Klinikken</a>
+            <a href="hvad-er-hbot.html" class="hover-underline-animation whitespace-nowrap">Hvad er HBOT?</a>
+
+            <div class="group relative py-2">
+                <a href="behandlinger.html" class="flex items-center gap-1 hover-underline-animation whitespace-nowrap" aria-haspopup="true">
+                    Behandlingsområder
+                    <svg class="w-4 h-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+                <div class="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                    <div class="bg-white border border-rl-lightbg rounded-xl shadow-xl w-72 py-2 overflow-hidden flex flex-col">
+                        <a href="behandlinger.html#kirurgi-saarheling" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Kirurgi og sårheling</a>
+                        <a href="behandlinger.html#hjerne-neuro" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Hjerne og neuro</a>
+                        <a href="behandlinger.html#smerter-inflammation" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Smerter, nerve og inflammation</a>
+                        <a href="behandlinger.html#longevity-energi" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Longevity, energi og biohacking</a>
+                        <a href="behandlinger.html#sport-restitution" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Sport og restitution</a>
+                    </div>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-sm text-rl-lightbg/80 font-light mb-12">
-                <div>
-                    <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">RechargeLife</h4>
-                    <ul class="space-y-3">
-                        <li><a href="om-os.html" class="hover:text-white transition">Om os og kontakt</a></li>
-                        <li><a href="hvad-er-hbot.html" class="hover:text-white transition">Hvad er HBOT?</a></li>
-                        <li><a href="priser.html" class="hover:text-white transition">Priser og booking</a></li>
-                        <li><a href="faq.html" class="hover:text-white transition">Ofte stillede spørgsmål (FAQ)</a></li>
-                    </ul>
-                </div>
+            <a href="priser.html" class="hover-underline-animation whitespace-nowrap">Priser</a>
+            <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="hover-underline-animation whitespace-nowrap">Hjemmeleje ↗</a>
+            <a href="om-os.html" class="hover-underline-animation whitespace-nowrap">Om os</a>
+            <a href="https://system.easypractice.net/book/rechargelife" target="_blank" rel="noopener noreferrer" class="bg-white text-rl-darkblue font-semibold px-4 py-2 rounded-full hover:bg-rl-lightbg transition whitespace-nowrap">
+                Book tid
+            </a>
+        </div>
 
-                <div>
-                    <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Behandlinger</h4>
-                    <ul class="space-y-3">
-                        <li><a href="behandlinger.html#kirurgi-saarheling" class="hover:text-white transition">Kirurgi og sårheling</a></li>
-                        <li><a href="behandlinger.html#hjerne-neuro" class="hover:text-white transition">Hjerne og neuro</a></li>
-                        <li><a href="behandlinger.html#smerter-inflammation" class="hover:text-white transition">Smerter, nerve og inflammation</a></li>
-                        <li><a href="behandlinger.html#longevity-energi" class="hover:text-white transition">Longevity, energi og biohacking</a></li>
-                        <li><a href="behandlinger.html#sport-restitution" class="hover:text-white transition">Sport og restitution</a></li>
-                    </ul>
-                </div>
+        <div class="flex items-center gap-3 text-sm shrink-0">
+            <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block text-white/80 hover:text-white text-xs uppercase tracking-wider border border-white/25 rounded-full px-3 py-1 transition whitespace-nowrap">
+                Erhverv (B2B) ↗
+            </a>
+            <button
+                id="mobile-menu-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                class="lg:hidden text-white focus:outline-none ml-1"
+                aria-label="Åbn menu"
+            >
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
 
-                <div>
-                    <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Klinik og vilkår</h4>
-                    <ul class="space-y-3">
-                        <li>Baldersvej 9, 3400 Hillerød</li>
-                        <li><a href="tel:+4531443772" class="hover:text-white transition">+45 31 44 37 72</a></li>
-                        <li><a href="mailto:kontakt@rechargelife.dk" class="hover:text-white transition">kontakt@rechargelife.dk</a></li>
-                        <li><a href="privatlivspolitik.html" class="hover:text-white transition">Privatlivspolitik</a></li>
-                        <li><a href="cookie.html" class="hover:text-white transition">Cookiepolitik</a></li>
-                        <li><a href="terms.html" class="hover:text-white transition">Handelsbetingelser</a></li>
-                    </ul>
-                </div>
+    <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-rl-darkblue border-t border-white/10 lg:hidden shadow-xl">
+        <div class="flex flex-col px-6 py-4 space-y-2 text-white text-base">
+            <a href="index.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Klinikken</a>
+            <a href="hvad-er-hbot.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Hvad er HBOT?</a>
+            <a href="behandlinger.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Behandlingsområder</a>
+            <a href="priser.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Priser og booking</a>
+            <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-2.5 border-b border-white/10">Hjemmeleje ↗</a>
+            <a href="om-os.html" class="mobile-nav-link block py-2.5 border-b border-white/10">Om os og kontakt</a>
+            <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-2.5 text-rl-lightblue">Erhverv (B2B) ↗</a>
+        </div>
+    </div>
+</header>
+<!-- /PARTIAL:_header -->
 
-                <div>
-                    <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Nyhedsbrev – få 10 %</h4>
-                    <p class="mb-4 text-xs leading-relaxed">Tilmeld dig og få 10 % rabat på din første session tilsendt direkte på mail – plus viden og nyt fra klinikken i Hillerød.</p>
-                    <form id="rl-newsletter-form" class="space-y-3">
-                        <div class="flex items-end pb-2 border-b border-rl-lightbg/30">
-                            <input type="email" id="rl-newsletter-email" maxlength="100" placeholder="Din e-mail" required class="bg-transparent w-full text-white placeholder-rl-lightbg/50 focus:outline-none font-light text-sm">
-                            <button type="submit" id="rl-newsletter-btn" class="uppercase text-xs font-semibold tracking-wider hover:text-white transition shrink-0">Få kode</button>
+    <main>
+        <!-- ======= HERO: 404 & HURTIG ORIENTERING ======= -->
+        <section class="bg-rl-darkblue text-white py-14 md:py-20">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-rl-lightblue mb-3">
+                    Fejl 404 · Siden er flyttet eller findes ikke længere
+                </span>
+                <h1 class="font-serif text-4xl md:text-6xl leading-tight mb-4">
+                    Vi har opdateret vores hjemmeside
+                </h1>
+                <p class="text-rl-lightbg/90 text-lg md:text-xl font-light max-w-3xl leading-relaxed mb-6">
+                    Den side eller det materiale, du klikkede ind på, har fået en ny placering eller er udgået i forbindelse med vores opdaterede klinikside. Brug genvejene herunder – eller bed os sende præcis den viden eller guide, du ledte efter.
+                </p>
+                <p id="missing-url-banner" class="hidden text-xs text-rl-lightblue/80 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 max-w-3xl break-all">
+                    Efterspurgt adresse: <span id="missing-url-display" class="font-mono"></span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ======= INDHOLD: GENVEJE + FÅ MATERIALE TILSENDT ======= -->
+        <section class="py-16 md:py-20 bg-[#FAF9F6]">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+                    <!-- Venstre kolonne (6 cols): Hurtige genveje til de nye sider -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rl-taupe">Find hurtigt vej</span>
+                            <h2 class="font-serif text-3xl md:text-4xl text-rl-darkblue mt-2">Populære sider hos RechargeLife</h2>
+                            <p class="text-sm md:text-base text-rl-black/75 mt-2 leading-relaxed">
+                                Vi har samlet vores viden, priser og booking mere overskueligt på disse sider:
+                            </p>
                         </div>
-                        <label class="flex items-start gap-2 text-[11px] text-rl-lightbg/70 leading-snug cursor-pointer">
-                            <input type="checkbox" required class="mt-0.5 accent-white">
-                            <span>Jeg accepterer at modtage nyhedsbreve fra RechargeLife via e-mail (afmeld når som helst).</span>
-                        </label>
-                        <p id="rl-newsletter-error" class="text-xs text-red-300 hidden">Noget gik galt – prøv igen om et øjeblik.</p>
-                    </form>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <a href="/index.html" class="bg-white p-5 rounded-2xl border border-rl-lightbg hover:border-rl-darkblue transition shadow-sm group">
+                                <h3 class="font-serif text-xl text-rl-darkblue group-hover:text-rl-black">HBOT og klinikken &rarr;</h3>
+                                <p class="text-xs text-rl-black/75 mt-1">Forsiden med overblik over klinikken i Hillerød ved 2.0 ATA.</p>
+                            </a>
+
+                            <a href="/priser.html" class="bg-white p-5 rounded-2xl border border-rl-lightbg hover:border-rl-darkblue transition shadow-sm group">
+                                <h3 class="font-serif text-xl text-rl-darkblue group-hover:text-rl-black">Priser og booking &rarr;</h3>
+                                <p class="text-xs text-rl-black/75 mt-1">Prøvesession (200 kr.), enkeltsessioner og klippekort.</p>
+                            </a>
+
+                            <a href="/behandlinger.html" class="bg-white p-5 rounded-2xl border border-rl-lightbg hover:border-rl-darkblue transition shadow-sm group">
+                                <h3 class="font-serif text-xl text-rl-darkblue group-hover:text-rl-black">Behandlingsområder &rarr;</h3>
+                                <p class="text-xs text-rl-black/75 mt-1">Kirurgi, hjerne/neuro, smerter, longevity og sport.</p>
+                            </a>
+
+                            <a href="/hvad-er-hbot.html" class="bg-white p-5 rounded-2xl border border-rl-lightbg hover:border-rl-darkblue transition shadow-sm group">
+                                <h3 class="font-serif text-xl text-rl-darkblue group-hover:text-rl-black">Hvad er HBOT? &rarr;</h3>
+                                <p class="text-xs text-rl-black/75 mt-1">Sådan virker ilt under tryk, podcast og video.</p>
+                            </a>
+
+                            <a href="/faq.html" class="bg-white p-5 rounded-2xl border border-rl-lightbg hover:border-rl-darkblue transition shadow-sm group">
+                                <h3 class="font-serif text-xl text-rl-darkblue group-hover:text-rl-black">Ofte stillede spørgsmål &rarr;</h3>
+                                <p class="text-xs text-rl-black/75 mt-1">Svar på antal sessioner, tryk, bivirkninger og booking.</p>
+                            </a>
+
+                            <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="bg-white p-5 rounded-2xl border border-rl-lightbg hover:border-rl-darkblue transition shadow-sm group">
+                                <h3 class="font-serif text-xl text-rl-darkblue group-hover:text-rl-black">Lej hjemmekammer ↗</h3>
+                                <p class="text-xs text-rl-black/75 mt-1">Leje af mildt trykkammer og hydrogen via RecoveryExpressen.</p>
+                            </a>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-rl-lightbg text-sm text-rl-black/80 space-y-2">
+                            <p class="font-semibold text-rl-darkblue">Vil du hellere ringe eller booke direkte?</p>
+                            <p>Telefon: <a href="tel:+4531443772" class="text-rl-darkblue font-semibold underline">+45 31 44 37 72</a> · E-mail: <a href="mailto:kontakt@rechargelife.dk" class="text-rl-darkblue font-semibold underline">kontakt@rechargelife.dk</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Højre kolonne (6 cols): Bed om at få data/materiale tilsendt -->
+                    <div class="lg:col-span-6 bg-white p-8 md:p-10 rounded-3xl border-2 border-rl-darkblue shadow-sm">
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rl-taupe">Få materialet tilsendt</span>
+                        <h2 class="font-serif text-3xl text-rl-darkblue mt-2 mb-2">Ledte du efter en bestemt artikel eller viden?</h2>
+                        <p class="text-sm text-rl-black/75 mb-6 leading-relaxed">
+                            Skriv kort, hvilket emne, forskningsresumé eller materiale du søgte, så sender vi relevante oplysninger eller links direkte til din indbakke.
+                        </p>
+
+                        <form id="request-info-form" action="https://formspree.io/f/xkjjldqw" method="POST" class="space-y-4">
+                            <input type="hidden" name="_subject" value="404 Forespørgsel om materiale/viden (rechargelife.dk)">
+                            <input type="hidden" name="Side_Kilde" value="404-side (Manglende URL)">
+                            <input type="hidden" name="Manglende_URL" id="missing-url-input" value="">
+
+                            <div>
+                                <label for="efterspurgt-emne" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1.5">Hvad ledte du efter?</label>
+                                <textarea id="efterspurgt-emne" name="Efterspurgt_Emne" rows="3" maxlength="1000" required placeholder="F.eks. artikel om HBOT efter operation, hjernerystelse, kostguide eller et specifikt studie..." class="w-full bg-[#FAF9F6] border border-rl-lightbg rounded-xl px-4 py-3 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue"></textarea>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="navn-404" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1.5">Dit navn</label>
+                                    <input id="navn-404" type="text" name="Navn" maxlength="100" required class="w-full bg-[#FAF9F6] border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+                                </div>
+                                <div>
+                                    <label for="telefon-404" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1.5">Telefon (valgfrit)</label>
+                                    <input id="telefon-404" type="tel" name="Telefon" maxlength="20" class="w-full bg-[#FAF9F6] border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="email-404" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1.5">E-mail (hvor vi skal sende materialet hen)</label>
+                                <input id="email-404" type="email" name="Email" maxlength="100" required placeholder="din@email.dk" class="w-full bg-[#FAF9F6] border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+                            </div>
+
+                            <button type="submit" class="w-full bg-rl-darkblue hover:bg-rl-black text-white font-semibold py-3.5 px-6 rounded-full text-sm transition shadow-sm">
+                                Send mig information om dette emne
+                            </button>
+                        </form>
+                    </div>
+
                 </div>
             </div>
+        </section>
+    </main>
 
-            <!-- RechargeLife-økosystem -->
-            <div class="py-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-rl-lightbg/75">
-                <span class="uppercase tracking-widest text-rl-lightblue font-semibold shrink-0">RechargeLife-universet</span>
-                <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <a href="index.html" class="text-white font-medium">Klinik i Hillerød (2,0 ATA)</a>
-                    <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">RecoveryExpressen – hjemmeleje (1,5 ATA) ↗</a>
-                    <a href="https://recoveryexpressen.dk/timer.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Gratis HBOT-timer ↗</a>
-                    <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Erhverv og turnkey B2B ↗</a>
-                </div>
+<!-- PARTIAL:_footer -->
+<!-- ======= FOOTER ======= -->
+<footer class="bg-rl-darkblue text-white pt-16 pb-12 border-t border-white/10">
+    <div class="container mx-auto px-6 max-w-7xl">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 mb-12 text-xs text-rl-lightbg/80 leading-relaxed">
+            <strong class="text-white uppercase tracking-wider">Vigtig information:</strong> Hyperbar iltbehandling (HBOT) hos RechargeLife er et supplerende forløb i kamre ved op til 2,0 ATA og erstatter ikke lægelig rådgivning, diagnose eller behandling. Individuelle forløb og resultater kan variere, og sessionerne erstatter ikke hospitalsbehandling ved akutte sygdomme eller dykkerulykker. <span class="block mt-1 text-rl-lightbg/60">Senest fagligt gennemgået: december 2026.</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-sm text-rl-lightbg/80 font-light mb-12">
+            <div>
+                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">RechargeLife</h4>
+                <ul class="space-y-3">
+                    <li><a href="om-os.html" class="hover:text-white transition">Om os og kontakt</a></li>
+                    <li><a href="hvad-er-hbot.html" class="hover:text-white transition">Hvad er HBOT?</a></li>
+                    <li><a href="priser.html" class="hover:text-white transition">Priser og booking</a></li>
+                    <li><a href="faq.html" class="hover:text-white transition">Ofte stillede spørgsmål (FAQ)</a></li>
+                </ul>
             </div>
 
-            <div class="pt-6 border-t border-white/10 text-xs text-rl-lightbg/60 flex flex-col sm:flex-row justify-between gap-2">
-                <span>&copy; 2026 Re Charge Life ApS (RechargeLife). CVR: 45890589.</span>
-                <span>Baldersvej 9, 3400 Hillerød</span>
+            <div>
+                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Behandlinger</h4>
+                <ul class="space-y-3">
+                    <li><a href="behandlinger.html#kirurgi-saarheling" class="hover:text-white transition">Kirurgi og sårheling</a></li>
+                    <li><a href="behandlinger.html#hjerne-neuro" class="hover:text-white transition">Hjerne og neuro</a></li>
+                    <li><a href="behandlinger.html#smerter-inflammation" class="hover:text-white transition">Smerter, nerve og inflammation</a></li>
+                    <li><a href="behandlinger.html#longevity-energi" class="hover:text-white transition">Longevity, energi og biohacking</a></li>
+                    <li><a href="behandlinger.html#sport-restitution" class="hover:text-white transition">Sport og restitution</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Klinik og vilkår</h4>
+                <ul class="space-y-3">
+                    <li>Baldersvej 9, 3400 Hillerød</li>
+                    <li><a href="tel:+4531443772" class="hover:text-white transition">+45 31 44 37 72</a></li>
+                    <li><a href="mailto:kontakt@rechargelife.dk" class="hover:text-white transition">kontakt@rechargelife.dk</a></li>
+                    <li><a href="privatlivspolitik.html" class="hover:text-white transition">Privatlivspolitik</a></li>
+                    <li><a href="cookie.html" class="hover:text-white transition">Cookiepolitik</a></li>
+                    <li><a href="terms.html" class="hover:text-white transition">Handelsbetingelser</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Nyhedsbrev – få 10 %</h4>
+                <p class="mb-4 text-xs leading-relaxed">
+                    Tilmeld dig og få 10 % rabat tilsendt direkte på mail – plus viden og nyt fra klinikken i Hillerød.
+                </p>
+                <form id="rl-newsletter-form" class="space-y-3">
+                    <div class="flex items-end pb-2 border-b border-rl-lightbg/30">
+                        <input type="email" id="rl-newsletter-email" maxlength="100" placeholder="Din e-mail" required class="bg-transparent w-full text-white placeholder-rl-lightbg/50 focus:outline-none font-light text-sm">
+                        <button type="submit" id="rl-newsletter-btn" class="uppercase text-xs font-semibold tracking-wider hover:text-white transition shrink-0">Få kode</button>
+                    </div>
+                    <label class="flex items-start gap-2 text-[11px] text-rl-lightbg/70 leading-snug cursor-pointer">
+                        <input type="checkbox" required class="mt-0.5 accent-white">
+                        <span>Jeg accepterer at modtage nyhedsbreve fra RechargeLife via e-mail (afmeld når som helst).</span>
+                    </label>
+                    <p id="rl-newsletter-error" class="text-xs text-red-300 hidden">Noget gik galt – prøv igen om et øjeblik.</p>
+                </form>
             </div>
         </div>
-    </footer>
 
-    <!-- Mobilmenu -->
-    <script>
-    (function () {
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        if (!btn || !menu || btn.dataset.rlNavBound) return;
-        btn.dataset.rlNavBound = 'true';
+        <!-- RechargeLife-økosystem -->
+        <div class="py-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-rl-lightbg/75">
+            <span class="uppercase tracking-widest text-rl-lightblue font-semibold shrink-0">RechargeLife-universet</span>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <a href="index.html" class="text-white font-medium">Klinik i Hillerød (2,0 ATA)</a>
+                <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">RecoveryExpressen – hjemmeleje (1,5 ATA) ↗</a>
+                <a href="https://recoveryexpressen.dk/timer.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Gratis HBOT-timer ↗</a>
+                <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Erhverv og turnkey B2B ↗</a>
+            </div>
+        </div>
 
-        btn.addEventListener('click', () => {
-            const isHidden = menu.classList.toggle('hidden');
-            btn.setAttribute('aria-expanded', String(!isHidden));
+        <div class="pt-6 border-t border-white/10 text-xs text-rl-lightbg/60 flex flex-col sm:flex-row justify-between gap-2">
+            <span>&copy; 2026 Re Charge Life ApS (RechargeLife). CVR: 45890589.</span>
+            <span>Baldersvej 9, 3400 Hillerød</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function () {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (!btn || !menu || btn.dataset.rlNavBound) return;
+    btn.dataset.rlNavBound = 'true';
+
+    btn.addEventListener('click', () => {
+        const isHidden = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+            menu.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
         });
+    });
+})();
+</script>
+<script>
+(function () {
+    const form = document.getElementById('rl-newsletter-form');
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = 'true';
 
-        menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
-            link.addEventListener('click', () => {
-                menu.classList.add('hidden');
-                btn.setAttribute('aria-expanded', 'false');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('rl-newsletter-email');
+        const btn = document.getElementById('rl-newsletter-btn');
+        const errorEl = document.getElementById('rl-newsletter-error');
+
+        btn.disabled = true;
+        btn.textContent = 'Sender...';
+        errorEl.classList.add('hidden');
+
+        try {
+            const res = await fetch('/api/nyhedsbrev', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: emailInput.value.trim() })
             });
-        });
-    })();
-    </script>
 
-    <!-- Kopiér rabatkode -->
-    <script>
-    (function () {
-        const btn = document.getElementById('copy-code-btn');
-        const codeEl = document.getElementById('discount-code');
-        const feedback = document.getElementById('copy-feedback');
-        if (!btn || !codeEl) return;
-
-        btn.addEventListener('click', async () => {
-            const text = codeEl.textContent.trim();
-            try {
-                await navigator.clipboard.writeText(text);
-            } catch (err) {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
+            if (res.ok) {
+                window.location.href = 'https://rechargelife.dk/tak-nyhedsbrev.html';
+            } else {
+                throw new Error('Fejl');
             }
-            btn.textContent = 'Kopieret';
-            if (feedback) feedback.classList.remove('hidden');
-            setTimeout(() => {
-                btn.textContent = 'Kopiér';
-            }, 2500);
-        });
-    })();
-    </script>
+        } catch (err) {
+            errorEl.classList.remove('hidden');
+            btn.disabled = false;
+            btn.textContent = 'Få kode';
+        }
+    });
+})();
+</script>
+<!-- /PARTIAL:_footer -->
 
-    <!-- Nyhedsbrev -->
-    <script>
-    (function () {
-        const form = document.getElementById('rl-newsletter-form');
-        if (!form || form.dataset.bound) return;
-        form.dataset.bound = 'true';
+<!-- PARTIAL:_modal -->
+<!-- ======= FAST KONTAKT-KNAP NEDERST TIL HØJRE ======= -->
+<button id="open-contact-modal" type="button" class="fixed bottom-5 right-5 z-40 bg-rl-darkblue hover:bg-rl-black text-white font-serif text-xs sm:text-sm uppercase tracking-widest px-6 py-3.5 rounded-full shadow-xl border border-white/15 transition">
+    Kontakt os
+</button>
 
-        form.addEventListener('submit', async (e) => {
+<!-- ======= KONTAKT POP-UP (MODAL) ======= -->
+<div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm p-4">
+    <div id="contact-modal-content" class="bg-[#FAF9F6] w-full max-w-lg rounded-3xl shadow-2xl border border-rl-lightbg p-8 relative transform scale-95 transition-transform duration-300">
+        <button id="close-contact-modal" type="button" class="absolute top-5 right-5 text-rl-black/60 hover:text-rl-black" aria-label="Luk kontaktvindue">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rl-taupe block mb-2">Hurtig kontakt</span>
+        <h3 id="contact-modal-title" class="font-serif text-3xl text-rl-darkblue mb-2">Har du et spørgsmål?</h3>
+        <p class="text-sm text-rl-black/75 mb-6">Skriv til os i Hillerød – vi vender tilbage hurtigst muligt.</p>
+
+        <form id="popup-contact-form" action="https://formspree.io/f/xkjjldqw" method="POST" class="space-y-4">
+            <input type="hidden" name="_subject" value="Henvendelse fra kontakt-pop-up (rechargelife.dk)">
+            <input type="hidden" name="Side_Kilde" id="modal-side-kilde" value="rechargelife.dk (pop-up)">
+
+            <div>
+                <label for="modal-navn" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">Navn</label>
+                <input id="modal-navn" type="text" name="Navn" maxlength="100" required class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="modal-telefon" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">Telefon</label>
+                    <input id="modal-telefon" type="tel" name="Telefon" maxlength="20" required class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+                </div>
+                <div>
+                    <label for="modal-email" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">E-mail</label>
+                    <input id="modal-email" type="email" name="Email" maxlength="100" required class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue">
+                </div>
+            </div>
+
+            <div>
+                <label for="modal-kommentar" class="block text-xs font-bold uppercase tracking-wider text-rl-black/70 mb-1">Besked</label>
+                <textarea id="modal-kommentar" name="Kommentar" rows="3" maxlength="1000" required placeholder="Skriv dit spørgsmål her..." class="w-full bg-white border border-rl-lightbg rounded-xl px-4 py-2.5 text-sm text-rl-black focus:outline-none focus:border-rl-darkblue"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-rl-darkblue hover:bg-rl-black text-white font-semibold py-3.5 rounded-full text-sm transition">
+                Send besked
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+(function () {
+    const openBtn = document.getElementById('open-contact-modal');
+    const closeBtn = document.getElementById('close-contact-modal');
+    const modal = document.getElementById('contact-modal');
+    const modalContent = document.getElementById('contact-modal-content');
+    const popupForm = document.getElementById('popup-contact-form');
+    const sideKilde = document.getElementById('modal-side-kilde');
+    if (!openBtn || !modal || !modalContent || modal.dataset.rlModalBound) return;
+    modal.dataset.rlModalBound = 'true';
+
+    if (sideKilde) {
+        sideKilde.value = `${document.title} (${window.location.pathname})`;
+    }
+
+    const focusableSelector = 'button, [href], input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])';
+
+    const openModal = () => {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.setAttribute('aria-hidden', 'false');
+        modalContent.classList.remove('scale-95');
+        modalContent.classList.add('scale-100');
+        const firstInput = modalContent.querySelector('#modal-navn') || closeBtn;
+        if (firstInput) firstInput.focus();
+    };
+
+    const closeModal = () => {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.setAttribute('aria-hidden', 'true');
+        modalContent.classList.remove('scale-100');
+        modalContent.classList.add('scale-95');
+        openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (modal.getAttribute('aria-hidden') === 'true') return;
+        if (e.key === 'Escape') {
+            closeModal();
+            return;
+        }
+        if (e.key === 'Tab') {
+            const focusables = Array.from(modalContent.querySelectorAll(focusableSelector)).filter((el) => !el.disabled);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    if (popupForm) {
+        popupForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const emailInput = document.getElementById('rl-newsletter-email');
-            const btn = document.getElementById('rl-newsletter-btn');
-            const errorEl = document.getElementById('rl-newsletter-error');
-
+            const btn = popupForm.querySelector('button[type="submit"]');
+            const orig = btn.textContent;
             btn.disabled = true;
             btn.textContent = 'Sender...';
-            errorEl.classList.add('hidden');
-
             try {
-                const res = await fetch('/api/nyhedsbrev', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: emailInput.value.trim() })
+                const res = await fetch(popupForm.action, {
+                    method: popupForm.method,
+                    body: new FormData(popupForm),
+                    headers: { 'Accept': 'application/json' }
                 });
-
                 if (res.ok) {
-                    window.location.href = 'https://rechargelife.dk/tak-nyhedsbrev.html';
+                    popupForm.innerHTML = '<div class="p-5 bg-white rounded-2xl border border-rl-lightbg text-rl-darkblue"><h4 class="font-serif text-2xl mb-1">Tak for din besked</h4><p class="text-sm text-rl-black/80">Vi vender tilbage hurtigst muligt.</p></div>';
+                    setTimeout(closeModal, 2500);
                 } else {
-                    throw new Error('Fejl');
+                    btn.disabled = false;
+                    btn.textContent = orig;
                 }
-            } catch (err) {
-                errorEl.classList.remove('hidden');
+            } catch (_) {
                 btn.disabled = false;
-                btn.textContent = 'Få kode';
+                btn.textContent = orig;
             }
         });
-    })();
-    </script>
+    }
 
+    // Åbn automatisk via URL-parameter, fx ?kontakt=julegave eller ?kontakt=1
+    const params = new URLSearchParams(window.location.search);
+    const kontaktType = params.get('kontakt');
+    if (kontaktType) {
+        if (kontaktType === 'julegave') {
+            const modalTitle = document.getElementById('contact-modal-title');
+            const kommentar = document.getElementById('modal-kommentar');
+            const subjectInput = popupForm ? popupForm.querySelector('input[name="_subject"]') : null;
+
+            if (modalTitle) modalTitle.textContent = 'Bestil julegavepakke';
+            if (subjectInput) subjectInput.value = 'Julegavepakke-forespørgsel (rechargelife.dk)';
+            if (sideKilde) sideKilde.value = `${document.title} (julegave-kampagne)`;
+            if (kommentar && !kommentar.value) {
+                kommentar.value = 'Hej Michael,\nJeg vil gerne høre mere om / bestille en julegavepakke (Boarding Pass til 2,0 ATA).';
+            }
+        }
+
+        // Kort forsinkelse så fade- og scale-animationen afvikles pænt
+        requestAnimationFrame(() => setTimeout(openModal, 150));
+
+        // Fjern kun ?kontakt= fra adresselinjen (bevarer evt. UTM-parametre til GA4)
+        params.delete('kontakt');
+        const newSearch = params.toString();
+        const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '') + window.location.hash;
+        window.history.replaceState({}, document.title, newUrl);
+    }
+})();
+</script>
+<!-- /PARTIAL:_modal -->
 </body>
 </html>
