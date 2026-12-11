@@ -1,0 +1,24 @@
+{
+  "updated_at": "2026-12-09",
+  "total_chambers": 3,
+  "mode": "available_now",
+  "next_available_date": "2026-12-18",
+  "da": {
+    "status_badge": "Ledigt kammer til hurtig opstart",
+    "headline": "1 ud af 3 mobile kamre er ledigt nu",
+    "subtext": "Vi har pt. et mHBOT-kammer klar til levering og opsætning i dit hjem (næste planlagte frigivelse i flåden er ca. 18. december 2026).",
+    "clinic_bridge_note": "Ønsker du at komme i gang allerede i morgen, kan du booke opstart i klinikken på Baldersvej 9 i Hillerød, indtil vi leverer kammeret hjemme hos dig."
+  },
+  "en": {
+    "status_badge": "Chamber available for fast setup",
+    "headline": "1 of 3 mobile chambers available now",
+    "subtext": "We currently have an mHBOT chamber ready for home delivery and setup (next scheduled fleet availability is approx. December 18, 2026).",
+    "clinic_bridge_note": "Want to start right away? You can begin with sessions at our Hillerød clinic (Baldersvej 9) until we deliver the chamber to your home."
+  },
+  "pricing_dkk": {
+    "monthly_rent": 6500,
+    "setup_fee": 2500,
+    "deposit": 10000,
+    "hydrogen_addon": 1500
+  }
+}

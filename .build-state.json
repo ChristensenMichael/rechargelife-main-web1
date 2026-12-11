@@ -1,0 +1,94 @@
+﻿{
+    "pages":  {
+                  "hbot-tjek.html":  {
+                                         "updatedAt":  "2026-12-11T21:30:32.9544452+01:00",
+                                         "status":  "updated",
+                                         "partials":  {
+                                                          "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                          "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                          "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                      }
+                                     },
+                  "index.html":  {
+                                     "updatedAt":  "2026-12-11T21:30:32.3946793+01:00",
+                                     "status":  "updated",
+                                     "partials":  {
+                                                      "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                      "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                      "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                  }
+                                 },
+                  "404.html":  {
+                                   "updatedAt":  "2026-12-11T21:30:31.4124542+01:00",
+                                   "status":  "updated",
+                                   "partials":  {
+                                                    "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                    "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                    "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                }
+                               },
+                  "behandlinger.html":  {
+                                            "updatedAt":  "2026-12-11T21:30:31.7490030+01:00",
+                                            "status":  "updated",
+                                            "partials":  {
+                                                             "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                             "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                             "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                         }
+                                        },
+                  "hvad-er-hbot.html":  {
+                                            "updatedAt":  "2026-12-11T21:30:32.2188504+01:00",
+                                            "status":  "updated",
+                                            "partials":  {
+                                                             "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                             "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                             "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                         }
+                                        },
+                  "tak-nyhedsbrev.html":  {
+                                              "updatedAt":  "2026-12-11T21:30:33.3956767+01:00",
+                                              "status":  "updated",
+                                              "partials":  {
+                                                               "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                               "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                               "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                           }
+                                          },
+                  "hbot-forloebsguide.html":  {
+                                                  "updatedAt":  "2026-12-11T21:30:33.1934722+01:00",
+                                                  "status":  "updated",
+                                                  "partials":  {
+                                                                   "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                                   "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                                   "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                               }
+                                              },
+                  "om-os.html":  {
+                                     "updatedAt":  "2026-12-11T21:30:32.7351049+01:00",
+                                     "status":  "updated",
+                                     "partials":  {
+                                                      "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                      "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                      "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                  }
+                                 },
+                  "priser.html":  {
+                                      "updatedAt":  "2026-12-11T21:30:33.6840331+01:00",
+                                      "status":  "updated",
+                                      "partials":  {
+                                                       "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                       "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                       "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                   }
+                                  },
+                  "faq.html":  {
+                                   "updatedAt":  "2026-12-11T21:30:32.0159781+01:00",
+                                   "status":  "updated",
+                                   "partials":  {
+                                                    "_modal":  "CBBA510B4F8827317C0889CB0B8A56138D60395722EE12011570F06865DD0DC6",
+                                                    "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
+                                                    "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                }
+                               }
+              }
+}
