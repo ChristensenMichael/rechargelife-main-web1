@@ -182,6 +182,19 @@
       transform: scaleX(1);
       transform-origin: bottom left;
     }
+    .recoveryexpressen-banner {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+        105deg,
+        rgba(244, 243, 239, 0.94) 0%,
+        rgba(244, 243, 239, 0.82) 55%,
+        rgba(244, 243, 239, 0.65) 100%
+        ),
+        url('/pictures/mHBOTForumStand1_small.png') center right / cover no-repeat;
+    }
   </style>
 
   <link rel="icon" href="favicon.png" type="image/png">
@@ -569,10 +582,12 @@
     </p>
   </section>
 
-  <!-- 5. TRIN 3: MÅNEDSMEDLEMSKAB (KUN HBOT + MULIGHED FOR TILKØB PR. GANG) -->
+<!-- 5. TRIN 3: MÅNEDSMEDLEMSKAB (KUN HBOT + MULIGHED FOR TILKØB PR. GANG) -->
   <section id="medlemskab" class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
     <div id="card-membership" class="bg-white rounded-3xl border border-sand p-6 sm:p-10 shadow-sm transition-all duration-300">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Venstre kolonne: Intro og medlemsvilkår -->
         <div class="lg:col-span-5">
           <span class="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-petrol bg-blue-grey/30 px-3 py-1 rounded-full mb-3">
             Nyhed · HBOT-månedsmedlemskab
@@ -580,27 +595,14 @@
           <h2 class="text-3xl sm:text-4xl text-petrol mb-3">
             Fast rytme i hverdagen – betalt måned for måned
           </h2>
-          <p class="text-sm sm:text-base text-ink/80 leading-relaxed mb-4">
+          <p class="text-sm sm:text-base text-ink/80 leading-relaxed mb-5">
             Til dig, der ønsker kontinuerlig restitution, bedre søvn, forebyggelse eller longevity uden at lægge et stort engangsbeløb forud.
           </p>
 
           <!-- Tydelig afklaring: Kun HBOT + tilkøb via bookingsystem -->
-          <div class="p-3.5 rounded-2xl bg-cream border border-sand text-xs sm:text-sm text-ink/85 mb-5">
+          <div class="p-4 rounded-2xl bg-cream border border-sand text-xs sm:text-sm text-ink/85 mb-4">
             <strong class="text-petrol block mb-0.5">Gælder ren HBOT (trykkammerbehandling)</strong>
             Ønsker du ekstra behandlinger som rødlysterapi eller molekylær hydrogen, kan disse nemt tilkøbes pr. gang, når du booker din tid i bookingsystemet.
-          </div>
-
-          <!-- Egen varighedsskifter til medlemskab (60 min / 90 min HBOT) -->
-          <div class="mb-5">
-            <span class="block text-[11px] font-semibold uppercase tracking-wider text-taupe mb-2">Vælg sessionslængde for medlemskab:</span>
-            <div class="inline-flex items-center bg-cream p-1 rounded-full border border-taupe/30 gap-1">
-              <button type="button" id="mem-dur-60" onclick="setMembershipDuration('60')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-petrol text-cream transition shadow-sm">
-                60 min. HBOT
-              </button>
-              <button type="button" id="mem-dur-90" onclick="setMembershipDuration('90')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-ink/80 hover:text-petrol transition">
-                90 min. HBOT
-              </button>
-            </div>
           </div>
 
           <!-- Nye fleksible medlemsvilkår -->
@@ -615,8 +617,24 @@
           </div>
         </div>
 
-        <!-- Højre kolonne: De to medlemskaber stablet oven på hinanden -->
+        <!-- Højre kolonne: Varighedsskifter + de to ensartede medlemskort -->
         <div class="lg:col-span-7 flex flex-col gap-5">
+
+          <!-- Varighedsskifter flyttet til højre over kortene -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-taupe">
+              Vælg sessionslængde for medlemskab:
+            </span>
+            <div class="inline-flex items-center bg-cream p-1 rounded-full border border-taupe/30 gap-1 self-start sm:self-auto">
+              <button type="button" id="mem-dur-60" onclick="setMembershipDuration('60')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-petrol text-cream transition shadow-sm">
+                60 min. HBOT
+              </button>
+              <button type="button" id="mem-dur-90" onclick="setMembershipDuration('90')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-ink/80 hover:text-petrol transition">
+                90 min. HBOT
+              </button>
+            </div>
+          </div>
+
           <!-- Medlemskab Basis (4 sessioner/md) -->
           <div class="rounded-2xl border border-sand bg-cream/70 p-6 sm:p-7 flex flex-col justify-between">
             <div>
@@ -632,17 +650,18 @@
               </div>
               <p class="text-xs sm:text-sm text-ink/75 mb-5">Ideel til løbende vedligehold, energi og ugentlig restitution. Op til 1 ubrugt session kan overføres til næste måned.</p>
             </div>
-            <button onclick="bookMembership('mem4')" class="w-full sm:w-auto sm:self-start py-3 px-6 rounded-full border border-petrol text-petrol hover:bg-petrol hover:text-cream font-semibold text-sm transition">
-              Start Basis-medlemskab →
+            <!-- Under Medlemskab Basis -->
+            <button onclick="bookMembership('mem4')" class="w-full sm:w-auto sm:min-w-[260px] sm:self-start py-3.5 px-7 rounded-full bg-petrol hover:bg-petrol-dark text-cream font-semibold text-sm sm:text-base transition shadow-sm">
+            Start Basis-medlemskab →
             </button>
           </div>
 
-          <!-- Medlemskab Intensiv (8 sessioner/md) -->
-          <div class="rounded-2xl border-2 border-petrol bg-cream/70 p-6 sm:p-7 flex flex-col justify-between">
+          <!-- Medlemskab Intensiv (8 sessioner/md) — nu i samme visuelle stil som Basis -->
+          <div class="rounded-2xl border border-sand bg-cream/70 p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-petrol">Intensiv · 2× ugentligt</span>
-                <span class="text-xs bg-petrol text-cream px-2.5 py-0.5 rounded-full font-medium shrink-0">8 HBOT/md.</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-taupe">Intensiv · 2× ugentligt</span>
+                <span class="text-xs bg-white border border-sand px-2.5 py-0.5 rounded-full text-petrol font-medium shrink-0">8 HBOT/md.</span>
               </div>
               <h3 class="text-2xl text-petrol mb-2">Medlemskab Intensiv</h3>
               <div class="my-3 pb-3 border-b border-sand">
@@ -652,8 +671,8 @@
               </div>
               <p class="text-xs sm:text-sm text-ink/75 mb-5">Vores laveste stykpris i klinikken til dig, der træner eller restituerer intensivt. Op til 2 ubrugte sessioner kan overføres.</p>
             </div>
-            <button onclick="bookMembership('mem8')" class="w-full sm:w-auto sm:self-start py-3 px-6 rounded-full bg-petrol hover:bg-petrol-dark text-cream font-semibold text-sm transition shadow-sm">
-              Start Intensiv-medlemskab →
+            <button onclick="bookMembership('mem8')" class="w-full sm:w-auto sm:min-w-[260px] sm:self-start py-3.5 px-7 rounded-full bg-petrol hover:bg-petrol-dark text-cream font-semibold text-sm sm:text-base transition shadow-sm">
+            Start Intensiv-medlemskab →
             </button>
           </div>
         </div>
@@ -663,7 +682,7 @@
 
   <!-- 6. TRIN 4: HJEMMELEJE VIA RECOVERYEXPRESSEN (KOMFORT I EGET HJEM - UDEN DOBBELTHED) -->
   <section id="hjemmeleje" class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
-    <div id="card-home" class="rounded-3xl bg-gradient-to-br from-cream via-white to-blue-grey/30 border border-taupe/30 p-6 sm:p-10 transition-all duration-300 shadow-sm">
+    <div id="card-home" class="recoveryexpressen-banner rounded-3xl border border-taupe/30 p-6 sm:p-10 transition-all duration-300 shadow-sm">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7">
           <div class="flex flex-wrap items-center gap-2 mb-3">
