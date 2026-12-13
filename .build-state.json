@@ -89,6 +89,13 @@
                                                     "_header":  "C3AC762B1CF74BCF1F04DA71CAD8316EBDBE9BB29720408691005983811266F9",
                                                     "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
                                                 }
-                               }
+                               },
+                  "potens.html":  {
+                                      "updatedAt":  "2026-12-13T20:55:59.2735256+01:00",
+                                      "status":  "updated",
+                                      "partials":  {
+                                                       "_footer":  "43F761B9A9A2B2F2E06B5CED9267602737653E7D5F82E2F2B661CA3F52D70C4E"
+                                                   }
+                                  }
               }
 }
