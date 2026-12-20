@@ -3,6 +3,7 @@
     Opdaterer partials / skabelonblokke i HTML-filer og springer sider over,
     som allerede er markeret eller registreret som opdaterede.
     Kompatibel med Windows PowerShell 5.1 (.NET Framework) og PowerShell 7+.
+    powershell -ExecutionPolicy Bypass -File .\build.ps1
 #>
 
 param(
@@ -41,7 +42,7 @@ function Get-RelativeFilePath([string]$BasePath, [string]$TargetPath) {
     return [System.IO.Path]::GetFileName($TargetPath)
 }
 
-function Load-BuildState([string]$FilePath) {
+function Import-BuildState([string]$FilePath) {
     if (-not (Test-Path -Path $FilePath)) {
         return @{}
     }
@@ -112,7 +113,7 @@ Get-ChildItem -Path $partialsPath -Filter "*.html" -File | ForEach-Object {
     }
 }
 
-$state = Load-BuildState -FilePath $statePath
+$state = Import-BuildState -FilePath $statePath
 if (-not $state.ContainsKey("pages")) {
     $state["pages"] = @{}
 }
@@ -146,18 +147,18 @@ $unchangedCount = 0
 foreach ($file in $htmlFiles) {
     $relPath = Get-RelativeFilePath -BasePath $rootPath -TargetPath $file.FullName
     $content = Get-Content -Path $file.FullName -Raw -Encoding UTF8
-
+    
     $partialPattern = [regex]::new("<!--\s*PARTIAL:([a-zA-Z0-9_-]+)\s*-->[\s\S]*?<!--\s*/PARTIAL:\1\s*-->", [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
-    $matches = $partialPattern.Matches($content)
+    $partialMatches = $partialPattern.Matches($content)
 
-    if ($matches.Count -eq 0) {
+    if ($partialMatches.Count -eq 0) {
         $unchangedCount++
         continue
     }
 
     $currentPartialHashes = @{}
     $missingPartial = $false
-    foreach ($m in $matches) {
+    foreach ($m in $partialMatches) {
         $pName = $m.Groups[1].Value
         if (-not $partials.ContainsKey($pName)) {
             Write-Warning "Mangler partial '$pName' refereret i $relPath - springer filen over."

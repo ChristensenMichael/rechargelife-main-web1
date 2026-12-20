@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Holder siden skjult for Google, mens vi finpudser pakkerne -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tests og biomarkører | RechargeLife</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <!-- Din eksisterende GTM / fonts (Belleza, Inter, Montserrat) inkluderes her eller via partial -->
+  <style>
+    .rl-test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+    .rl-test-card {
+      background: #ffffff;
+      border: 1px solid #E0DFD8;
+      border-radius: 8px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rl-test-card.featured {
+      border-color: #013F58;
+      border-width: 2px;
+      background: #F8FAFB;
+    }
+    .rl-badge {
+      display: inline-block;
+      background: #B6CCD7;
+      color: #151F28;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    .rl-price {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #013F58;
+      margin: 1rem 0 0.5rem;
+    }
+    .rl-internal-note {
+      background: #E0DFD8;
+      color: #151F28;
+      font-size: 0.85rem;
+      padding: 0.75rem;
+      border-radius: 4px;
+      margin-top: 1.25rem;
+      border-left: 3px solid #94857B;
+    }
+    .rl-btn {
+      display: inline-block;
+      background: #013F58;
+      color: #ffffff;
+      text-align: center;
+      padding: 0.85rem 1.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1.5rem;
+    }
+    .rl-addon-box {
+      background: #ffffff;
+      border: 1px solid #E0DFD8;
+      border-left: 4px solid #013F58;
+      border-radius: 8px;
+      padding: 1.75rem 2rem;
+      margin: 2rem 0;
+    }
+    .rl-internal-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    .rl-internal-table th,
+    .rl-internal-table td {
+      border: 1px solid #CFCBC2;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+    }
+    .rl-internal-table th {
+      background: #013F58;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Din eksisterende header partial -->
+  <div id="site-header"></div>
+
+  <main class="container" style="max-width: 1140px; margin: 0 auto; padding: 3rem 1.5rem;">
+    
+    <!-- Hero sektion -->
+    <section style="text-align: center; max-width: 760px; margin: 0 auto 3.5rem;">
+      <p style="color: #94857B; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem;">
+        Internt udkast – ikke indekseret
+      </p>
+      <h1 style="color: #013F58; font-family: 'Belleza', serif; font-size: 2.5rem; margin-bottom: 1rem;">
+        Mål effekten af dine sessioner med data
+      </h1>
+      <p style="color: #151F28; line-height: 1.6; font-size: 1.1rem;">
+        Hos RechargeLife tror vi på, at de bedste resultater skabes, når du kender dit udgangspunkt. 
+        Ved at kombinere kliniske blodanalyser (Pandonia), målrettede tilvalgsmarkører (Celto) og cellulære hjemmetests (Neotes) kan vi følge 
+        din udvikling før, under og efter dine sessioner med rødlys, HBOT og hydrogenterapi.
+      </p>
+    </section>
+
+    <!-- Testpakker -->
+    <section class="rl-test-grid">
+      
+      <!-- Niveau 1 -->
+      <article class="rl-test-card">
+        <div>
+          <span class="rl-badge">Niveau 1 · Insteg</span>
+          <h2 style="color: #013F58; margin-top: 0;">Cellulær energi</h2>
+          <p style="color: #151F28; font-size: 0.95rem;">
+            Et enkelt og målrettet udgangspunkt for dig, der vil måle din cellulære energiproduktion i forbindelse med et 10–20 sessioners forløb.
+          </p>
+          <ul style="padding-left: 1.2rem; color: #151F28; line-height: 1.7; font-size: 0.95rem;">
+            <li><strong>Neotes NAD+ test</strong> (hjemmetest, dried blood spot)</li>
+            <li>Viser niveauet af det centrale co-enzym for ATP-produktion</li>
+            <li><em>Muligt tilkøb:</em> Neotes Omega-3 test (+525 kr.)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="rl-price">1.095 kr.</div>
+          <p style="font-size: 0.85rem; color: #94857B; margin: 0;">Før og efter-pakke (2 stk.): 1.995 kr.</p>
+          <div class="rl-internal-note">
+            <strong>Intern note (fjernes før live):</strong><br>
+            Est. indkøb (20–30 % B2B): ca. 775–890 kr.<br>
+            Est. avance: ca. 205–320 kr. (ca. 215–445 kr. v. 2 stk.)
+          </div>
+          <a href="#kontakt" class="rl-btn">Bestil som tilkøb</a>
+        </div>
+      </article>
+
+      <!-- Niveau 2 -->
+      <article class="rl-test-card featured">
+        <div>
+          <span class="rl-badge" style="background: #013F58; color: #fff;">Niveau 2 · Anbefalet</span>
+          <h2 style="color: #013F58; margin-top: 0;">Restitution og inflammation</h2>
+          <p style="color: #151F28; font-size: 0.95rem;">
+            Kombinerer en bred klinisk blodanalyse med cellulær energi. Ideel til dig med fokus på inflammation, træthed eller performance.
+          </p>
+          <ul style="padding-left: 1.2rem; color: #151F28; line-height: 1.7; font-size: 0.95rem;">
+            <li><strong>Pandonia Health Test</strong> (35+ kliniske biomarkører – inkl. 10 % RechargeLife-rabat)</li>
+            <li>Bl.a. hs-CRP, langtidsblodsukker, lipidprofil, vitaminer og organfunktion</li>
+            <li><strong>Neotes NAD+ test</strong> (intracellulær energi)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="rl-price">4.245 kr.</div>
+          <p style="font-size: 0.85rem; color: #94857B; margin: 0;">Inkl. 10 % partner-rabat på Pandonia</p>
+          <div class="rl-internal-note">
+            <strong>Intern note (fjernes før live):</strong><br>
+            Indkøb Pandonia: 3.150 kr. (du giver 10 % videre, 0 kr. avance)<br>
+            Est. indkøb Neotes NAD+: ca. 775–890 kr.<br>
+            Samlet est. indkøb: ca. 3.925–4.040 kr.<br>
+            Est. avance: ca. 205–320 kr.
+          </div>
+          <a href="#kontakt" class="rl-btn">Vælg denne pakke</a>
+        </div>
+      </article>
+
+      <!-- Niveau 3 -->
+      <article class="rl-test-card">
+        <div>
+          <span class="rl-badge">Niveau 3 · Premium</span>
+          <h2 style="color: #013F58; margin-top: 0;">Komplet longevity og bioAge</h2>
+          <p style="color: #151F28; font-size: 0.95rem;">
+            Vores mest dybdegående kortlægning til længerevarende forløb (typisk 40 sessioner) med fokus på biologisk aldring og regenerering.
+          </p>
+          <ul style="padding-left: 1.2rem; color: #151F28; line-height: 1.7; font-size: 0.95rem;">
+            <li><strong>Pandonia Health Test + hormoner/stofskifte</strong> (inkl. 10 % RechargeLife-rabat)</li>
+            <li><strong>Neotes bioAge test</strong> (epigenetisk alder / DNA-methylering)</li>
+            <li><strong>Neotes NAD+ test</strong> (intracellulær energi)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="rl-price">8.960 kr.</div>
+          <p style="font-size: 0.85rem; color: #94857B; margin: 0;">Anbefales med re-test efter 4–6 mdr.</p>
+          <div class="rl-internal-note">
+            <strong>Intern note (fjernes før live):</strong><br>
+            Indkøb Pandonia: 5.670 kr. (10 % rabat videre, 0 kr. avance)<br>
+            Est. indkøb Neotes bioAge + NAD+: ca. 2.335–2.675 kr.<br>
+            Samlet est. indkøb: ca. 8.005–8.345 kr.<br>
+            Est. avance: ca. 615–955 kr.
+          </div>
+          <a href="#kontakt" class="rl-btn">Hør mere om pakken</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Målrettet Celto-tilkøb -->
+    <section class="rl-addon-box">
+      <span class="rl-badge" style="background: #E0DFD8;">Anbefalet tilvalg · Celto</span>
+      <h2 style="color: #013F58; margin: 0 0 0.5rem;">Målrettede specialmarkører (ApoB og Homocystein)</h2>
+      <p style="color: #151F28; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1rem;">
+        Til dig, der ønsker at supplere Pandonias standardpanel med to af de vigtigste biomarkører for hjerte-kar-sundhed, karskader og kognition.
+      </p>
+      <ul style="padding-left: 1.2rem; color: #151F28; line-height: 1.7; font-size: 0.95rem;">
+        <li><strong>ApoB (Apolipoprotein B)</strong> – præcis markør for aterogene lipoproteiner</li>
+        <li><strong>Homocystein</strong> – central markør for methylering, karskader og kognition</li>
+        <li>Inkl. fast prøvetagningsgebyr og lægefaglig gennemgang via Celto</li>
+      </ul>
+      <div class="rl-price" style="font-size: 1.4rem;">1.650 kr.</div>
+      <div class="rl-internal-note">
+        <strong>Intern note (fjernes før live):</strong><br>
+        Vejledende pris: ApoB (500 kr.) + Homocystein (650 kr.) + prøvetagningsgebyr (500 kr.) = 1.650 kr.<br>
+        Est. indkøb (15–25 % B2B-rabat på markører, gebyr fast): ca. 1.365–1.475 kr.<br>
+        Est. avance: ca. 175–285 kr.
+      </div>
+    </section>
+
+    <!-- Sådan foregår det for klienten -->
+    <section style="background: #F8FAFB; padding: 2.5rem; border-radius: 8px; margin-top: 3rem;">
+      <h2 style="color: #013F58; margin-top: 0;">Sådan foregår din test i praksis</h2>
+      <p style="color: #151F28; margin-bottom: 2rem;">
+        Afhængigt af hvilken pakke eller hvilke markører du vælger, udføres prøverne gennem en eller flere af vores udvalgte laboratoriepartnere:
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+        
+        <div style="background: #fff; padding: 1.5rem; border-radius: 6px; border: 1px solid #E0DFD8;">
+          <h3 style="color: #013F58; font-size: 1.1rem; margin-top: 0;">Neotes (hjemmetest)</h3>
+          <p style="font-size: 0.95rem; color: #151F28; line-height: 1.6; margin-bottom: 0;">
+            Når du bestiller, modtager du et testkit med posten. Du tager selv prøven derhjemme (et lille prik i fingeren eller en prøve fra overarmen), og sender den retur i den vedlagte svarkuvert til analyse på Neotes' laboratorium i Tyskland.
+          </p>
+        </div>
+
+        <div style="background: #fff; padding: 1.5rem; border-radius: 6px; border: 1px solid #E0DFD8;">
+          <h3 style="color: #013F58; font-size: 1.1rem; margin-top: 0;">Pandonia (København)</h3>
+          <p style="font-size: 0.95rem; color: #151F28; line-height: 1.6; margin-bottom: 0;">
+            Du booker en tid online og møder op hos Pandonia i København. Du skal møde <strong>fastende</strong> (typisk 8–12 timer uden mad, vand er tilladt). Blodprøven tages på få minutter, og du får efterfølgende en overskuelig digital rapport med din score.
+          </p>
+        </div>
+
+        <div style="background: #fff; padding: 1.5rem; border-radius: 6px; border: 1px solid #E0DFD8;">
+          <h3 style="color: #013F58; font-size: 1.1rem; margin-top: 0;">Celto (tilvalgsmarkører)</h3>
+          <p style="font-size: 0.95rem; color: #151F28; line-height: 1.6; margin-bottom: 0;">
+            Ved bestilling af specialmarkører som ApoB og Homocystein booker du tid på et af Celtos godkendte prøvetagningssteder i Danmark (bl.a. i København). Prøven tages af sundhedsfagligt personale, analyseres på danske hospitalslaboratorier og gennemgås digitalt af en læge.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Intern prisoversigt til forhandling (fjernes før siden går live) -->
+    <section class="rl-internal-note" style="margin-top: 3rem; padding: 1.75rem;">
+      <h2 style="color: #013F58; margin-top: 0; font-size: 1.25rem;">Intern forhandlingsoversigt – priser pr. udbyder (fjernes før live)</h2>
+      <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+        Alle priser er inkl. moms. Pandonia sælges uden egen avance (10 % partner-rabat gives direkte videre til klienten). Neotes og Celto købes til engros/B2B-pris og sælges til vejledende pris.
+      </p>
+      <table class="rl-internal-table">
+        <thead>
+          <tr>
+            <th>Udbyder og test</th>
+            <th>Listepris</th>
+            <th>Din est. indkøbspris</th>
+            <th>Anbefalet udsalgspris</th>
+            <th>Est. avance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Neotes NAD+ test</td>
+            <td>ca. 1.110 kr. (149 €)</td>
+            <td>ca. 775–890 kr.</td>
+            <td>1.095 kr.</td>
+            <td>~205–320 kr.</td>
+          </tr>
+          <tr>
+            <td>Neotes bioAge test</td>
+            <td>ca. 2.230 kr. (299 €)</td>
+            <td>ca. 1.560–1.785 kr.</td>
+            <td>2.195 kr.</td>
+            <td>~410–635 kr.</td>
+          </tr>
+          <tr>
+            <td>Neotes Omega-3 test</td>
+            <td>ca. 535 kr. (72 €)</td>
+            <td>ca. 375–430 kr.</td>
+            <td>525 kr.</td>
+            <td>~95–150 kr.</td>
+          </tr>
+          <tr>
+            <td>Pandonia Health Test (35+ markører)</td>
+            <td>3.500 kr.</td>
+            <td>3.150 kr. (10 % rabat)</td>
+            <td>3.150 kr.</td>
+            <td>0 kr.</td>
+          </tr>
+          <tr>
+            <td>Pandonia Health Test + hormoner/stofskifte</td>
+            <td>6.300 kr.</td>
+            <td>5.670 kr. (10 % rabat)</td>
+            <td>5.670 kr.</td>
+            <td>0 kr.</td>
+          </tr>
+          <tr>
+            <td>Celto: ApoB</td>
+            <td>500 kr.</td>
+            <td>ca. 375–425 kr.</td>
+            <td>500 kr.</td>
+            <td>~75–125 kr.</td>
+          </tr>
+          <tr>
+            <td>Celto: Homocystein</td>
+            <td>650 kr.</td>
+            <td>ca. 490–550 kr.</td>
+            <td>650 kr.</td>
+            <td>~100–160 kr.</td>
+          </tr>
+          <tr>
+            <td>Celto: Prøvetagningsgebyr</td>
+            <td>500 kr.</td>
+            <td>500 kr.</td>
+            <td>500 kr.</td>
+            <td>0 kr.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- Din eksisterende footer partial -->
+  <div id="site-footer"></div>
+
+  <!-- Script til at indlæse dine eksisterende _partials -->
+  <script src="/assets/js/partials.js"></script>
+</body>
+</html>
