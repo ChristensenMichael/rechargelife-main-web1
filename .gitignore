@@ -1,0 +1,9 @@
+# Ignorér alle versionerede arbejdsfiler (fx index_v2.html, priser_v3.html)
+*_v*.html
+
+# Ignorér bestemte filer, der ikke skal ud endnu
+lab-rechargelife-prototype.html
+tests.html
+
+# Ignorér en hel mappe til lokale kladder
+_udkast/
