@@ -1364,7 +1364,152 @@
  gap: 10px;
  }
 
- @media print {
+ 
+/* RechargeLife roterende logo-loader under indlæsning & OCR */
+.rl-loader-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 45, 64, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.rl-loader-overlay.active {
+  display: flex;
+}
+
+.rl-loader-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 32px 28px 26px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(1, 31, 46, 0.35);
+  border: 1px solid rgba(182, 204, 215, 0.6);
+}
+
+.rl-loader-brand {
+  font-family: 'Belleza', serif;
+  font-size: 1.45rem;
+  color: var(--petrol);
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+
+.rl-loader-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--taupe);
+  margin-bottom: 18px;
+}
+
+.rl-dial-wrap {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 18px;
+  position: relative;
+}
+
+.rl-dial-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rl-outer-ring {
+  transform-origin: 60px 60px;
+  animation: rlSpinSlow 5s linear infinite;
+}
+
+.rl-needle-group {
+  transform-origin: 60px 60px;
+  animation: rlSpinNeedle 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes rlSpinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes rlSpinNeedle {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.rl-loader-msg {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--petrol);
+  margin-bottom: 6px;
+}
+
+.rl-loader-hint {
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+
+/* Lokal bloddata-analyse (RechargeLife Analyse) */
+#analysisCard {
+  display: none;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 860px) {
+  .analysis-grid { grid-template-columns: 1fr; }
+}
+
+.analysis-box {
+  background: var(--sand-light);
+  border: 1px solid rgba(148, 133, 123, 0.25);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.analysis-box.ok { border-top: 3px solid var(--status-opt); }
+.analysis-box.focus { border-top: 3px solid var(--status-ref); }
+.analysis-box.trend { border-top: 3px solid var(--petrol); }
+
+.analysis-box h3 {
+  font-size: 1.12rem;
+  color: var(--petrol);
+  margin-bottom: 8px;
+}
+
+.analysis-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.analysis-list li span.muted {
+  color: var(--muted);
+  font-size: 0.79rem;
+}
+
+.analysis-disclaimer {
+  margin-top: 12px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+@media print {
  header { background: var(--white) !important; color: var(--ink) !important; border-bottom: 2px solid var(--petrol); }
  .brand-title { color: var(--petrol) !important; }
  .data-toolbar, .import-drawer, .datasets-drawer, #reviewCard, .controls-bar, .no-print { display: none !important; }
@@ -1544,6 +1689,20 @@
  </div>
  </section>
 
+ <!-- RechargeLife Analyse (100 % lokal analyse af bloddata) -->
+ <section class="card" id="analysisCard">
+ <div class="controls-bar" style="margin-bottom:6px;">
+ <div>
+ <h2 class="section-title">RechargeLife Analyse</h2>
+ <p class="section-desc" id="analysisSubtitle" style="margin-bottom:0;">Automatisk gennemgang af dine blodprøveresultater – 100 % lokalt i browseren.</p>
+ </div>
+ </div>
+ <div class="analysis-grid" id="analysisGrid"></div>
+ <div class="analysis-disclaimer">
+ Bemærk: Denne analyse er baseret på dine indlæste tal og Pandonias optimale/kliniske intervaller. Den er ikke medicinsk rådgivning eller diagnostik – drøft altid afvigende værdier med din læge.
+ </div>
+ </section>
+
  <!-- Biomarkers Explorer -->
  <section class="card">
  <div class="controls-bar">
@@ -1622,6 +1781,35 @@
  <button type="button" class="btn btn-subtle" id="conflictKeepBtn">Behold gamle værdier</button>
  <button type="button" class="btn btn-primary" id="conflictUpdateBtn">Opdatér denne dato</button>
  </div>
+ </div>
+</div>
+
+<!-- Roterende RechargeLife logo-loader -->
+<div class="rl-loader-overlay no-print" id="rlLoader" role="status" aria-live="polite">
+ <div class="rl-loader-card">
+ <div class="rl-loader-brand">RechargeLife</div>
+ <div class="rl-loader-sub">Lab · Lokal databehandling</div>
+ <div class="rl-dial-wrap">
+ <svg class="rl-dial-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <!-- Ydre roterende bue -->
+ <g class="rl-outer-ring">
+ <circle cx="60" cy="60" r="54" stroke="#B6CCD7" stroke-width="2.5" stroke-dasharray="60 22 36 22" stroke-linecap="round" />
+ </g>
+ <!-- Fast cirkel med markeringer -->
+ <circle cx="60" cy="60" r="44" fill="#F5F4F0" stroke="#013F58" stroke-width="3" />
+ <circle cx="60" cy="60" r="36" stroke="#94857B" stroke-width="1.2" stroke-dasharray="2 7.4" />
+ <!-- Roterende viser -->
+ <g class="rl-needle-group">
+ <line x1="60" y1="60" x2="60" y2="23" stroke="#013F58" stroke-width="3.5" stroke-linecap="round" />
+ <polygon points="60,17 55.5,27 64.5,27" fill="#2E6F5E" />
+ </g>
+ <!-- Center-punkt -->
+ <circle cx="60" cy="60" r="6" fill="#013F58" />
+ <circle cx="60" cy="60" r="2.5" fill="#FFFFFF" />
+ </svg>
+ </div>
+ <div class="rl-loader-msg" id="rlLoaderMsg">Indlæser og analyserer data...</div>
+ <div class="rl-loader-hint">100 % lokalt i din browser – dine data forlader aldrig din enhed</div>
  </div>
 </div>
 
@@ -1794,6 +1982,106 @@
  const fileInput = document.getElementById('fileInput');
  const importDrawer = document.getElementById('importDrawer');
  const datasetsDrawer = document.getElementById('datasetsDrawer');
+
+ 
+ function showLoader(msg) {
+ const el = document.getElementById('rlLoader');
+ const msgEl = document.getElementById('rlLoaderMsg');
+ if (msgEl && msg) msgEl.textContent = msg;
+ if (el) el.classList.add('active');
+ }
+
+ function hideLoader() {
+ const el = document.getElementById('rlLoader');
+ if (el) el.classList.remove('active');
+ }
+
+ function renderAnalysis(currentSet, prevRecordByCode, curAxis, selectedDate, olderDate) {
+ const card = document.getElementById('analysisCard');
+ const grid = document.getElementById('analysisGrid');
+ if (!card || !grid) return;
+
+ if (!currentSet || !currentSet.length) {
+ card.style.display = 'none';
+ return;
+ }
+
+ card.style.display = 'block';
+ document.getElementById('analysisSubtitle').textContent =
+ `Gennemgang af målingen fra ${formatDateDa(selectedDate)} (${currentSet.length} biomarkører) – 100 % lokalt i browseren.`;
+
+ const evaluated = currentSet.map(r => {
+ const prev = prevRecordByCode.get(r.code.toUpperCase());
+ const prevVal = prev ? prev.value : NaN;
+ return { r, ev: evaluateMarker(r, prevVal), prog: evaluateProgress(r, prevVal), prev };
+ });
+
+ const outItems = evaluated.filter(x => x.ev.status === 'out');
+ const refItems = evaluated.filter(x => x.ev.status === 'ref');
+ const optItems = evaluated.filter(x => x.ev.status === 'opt');
+
+ // 1. Styrker
+ const bestAxes = AXES
+ .map(a => ({ id: a.id, label: a.label, score: curAxis.scores[a.id] }))
+ .filter(a => a.score !== null)
+ .sort((a, b) => b.score - a.score)
+ .slice(0, 2);
+
+ const strengths = [];
+ strengths.push(`<li><strong>${optItems.length} af ${currentSet.length} biomarkører</strong> ligger i det optimale interval.</li>`);
+ bestAxes.forEach(a => {
+ strengths.push(`<li>Stærkeste område: <strong>${escapeHtml(a.id)}</strong> (score ${a.score}/100).</li>`);
+ });
+
+ // 2. Fokus & optimering
+ const focusLines = [];
+ outItems.slice(0, 4).forEach(({ r, ev }) => {
+ focusLines.push(`<li><strong>${escapeHtml(r.name)} (${escapeHtml(r.code)}):</strong> ${fmtDa(r.value)} ${escapeHtml(r.unit)} – <em>${escapeHtml(ev.label)}</em>. ${r.note ? `<span class="muted">${escapeHtml(r.note)}</span>` : ''}</li>`);
+ });
+ if (focusLines.length < 4) {
+ refItems.slice(0, 4 - focusLines.length).forEach(({ r }) => {
+ const optTxt = (Number.isFinite(r.optMin) && Number.isFinite(r.optMax)) ? `${fmtDa(r.optMin)}–${fmtDa(r.optMax)} ${r.unit}` : '';
+ focusLines.push(`<li><strong>${escapeHtml(r.name)} (${escapeHtml(r.code)}):</strong> ${fmtDa(r.value)} ${escapeHtml(r.unit)} – inden for klinisk ref., men uden for optimal${optTxt ? ` (${escapeHtml(optTxt)})` : ''}.</li>`);
+ });
+ }
+ if (!focusLines.length) {
+ focusLines.push(`<li>Alle målte biomarkører ligger inden for det optimale interval.</li>`);
+ }
+
+ // 3. Udvikling siden sidst
+ const trendLines = [];
+ if (olderDate) {
+ const improved = evaluated.filter(x => x.prog && x.prog.state === 'improved');
+ const worsened = evaluated.filter(x => x.prog && x.prog.state === 'worsened');
+ if (improved.length) {
+ const topImp = improved.slice(0, 3).map(x => `${x.r.code} (${fmtDa(x.prev.value)} → ${fmtDa(x.r.value)})`).join(', ');
+ trendLines.push(`<li><strong>Fremgang mod optimal (${improved.length}):</strong> ${escapeHtml(topImp)}.</li>`);
+ }
+ if (worsened.length) {
+ const topWors = worsened.slice(0, 3).map(x => `${x.r.code} (${fmtDa(x.prev.value)} → ${fmtDa(x.r.value)})`).join(', ');
+ trendLines.push(`<li><strong>Værd at holde øje med (${worsened.length}):</strong> ${escapeHtml(topWors)}.</li>`);
+ }
+ if (!trendLines.length) {
+ trendLines.push(`<li>Dine værdier er stabile i forhold til målingen fra ${formatDateDa(olderDate)}.</li>`);
+ }
+ } else {
+ trendLines.push(`<li>Indlæs en rapport med flere datoer (eller en ekstra fil) for at få automatisk udviklingsanalyse over tid.</li>`);
+ }
+
+ grid.innerHTML = `
+ <div class="analysis-box ok">
+ <h3>Styrker i rapporten</h3>
+ <ul class="analysis-list">${strengths.join('')}</ul>
+ </div>
+ <div class="analysis-box focus">
+ <h3>Fokus &amp; optimering</h3>
+ <ul class="analysis-list">${focusLines.join('')}</ul>
+ </div>
+ <div class="analysis-box trend">
+ <h3>Udvikling over tid</h3>
+ <ul class="analysis-list">${trendLines.join('')}</ul>
+ </div>`;
+ }
 
  function showStatus(msg) {
  if (!msg) {
@@ -2701,6 +2989,8 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  async function handleFiles(fileList) {
  const files = Array.from(fileList);
  if (!files.length) return;
+ showLoader(`Indlæser ${files[0].name}...`);
+ try {
  let extracted = [];
  let needsReview = false;
  const datasetLabel = files.length === 1
@@ -2733,6 +3023,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
 
  if (fullText.trim().length < 80) {
  // 3. Billedbaseret PDF: kør lokal OCR med ord-koordinater på sidste side
+ showLoader(`Aflæser "${file.name}" med lokal OCR...`);
  showStatus(`Billedbaseret PDF ("${file.name}") – aflæser Complete Results-tabellen med lokal OCR...`);
  const lastPage = await pdf.getPage(pdf.numPages);
  const ocrRes = await ocrPdfPage(lastPage);
@@ -2758,6 +3049,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  const rows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: false });
  extracted = extracted.concat(mapRowsToRecords(rows, fallbackDate));
  } else if (['png', 'jpg', 'jpeg'].includes(ext)) {
+ showLoader(`Scanner billedet "${file.name}" med lokal OCR...`);
  showStatus(`Scanner billedet "${file.name}" med lokal OCR (kan tage 5–15 sek.)...`);
  const res = await Tesseract.recognize(file, 'eng');
  const ocrWords = extractOcrWords(res.data);
@@ -2776,12 +3068,19 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  return;
  }
 
+ hideLoader();
  if (needsReview) {
  const uniqueDates = [...new Set(extracted.map(r => r.date))].sort();
  showStatus(`Fandt ${extracted.length} målinger fordelt på ${uniqueDates.length} dato(er). Kontrollér venligst tallene herunder før de gemmes.`);
  openReviewTable(extracted, null, datasetLabel);
  } else {
  await importRecordsWithConflictCheck(datasetLabel, extracted);
+ }
+ } catch (err) {
+ console.error('Fejl ved indlæsning:', err);
+ showStatus('Der opstod en fejl under indlæsning af filen. Prøv igen eller tjek filformatet.');
+ } finally {
+ hideLoader();
  }
  }
 
@@ -3061,6 +3360,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  document.getElementById('dateSelect').innerHTML = `<option value="">Ingen datoer</option>`;
  document.getElementById('rangeLegend').style.display = 'none';
  document.getElementById('trendCard').style.display = 'none';
+ document.getElementById('analysisCard').style.display = 'none';
 
  document.getElementById('markersContainer').innerHTML = `
  <div class="empty-markers-box">
@@ -3121,6 +3421,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  const curAxis = computeAxisScores(currentSet);
  const prevAxis = olderDate ? computeAxisScores(olderSet) : null;
  renderRadar(curAxis.scores, prevAxis ? prevAxis.scores : null, selectedDate, olderDate);
+ renderAnalysis(currentSet, prevRecordByCode, curAxis, selectedDate, olderDate);
 
  document.getElementById('overallScore').textContent = curAxis.overall ?? '–';
  document.getElementById('overviewDateTitle').textContent = `Overblik – ${formatDateDa(selectedDate)}`;
