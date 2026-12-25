@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Skjult for Google og andre søgemaskiner (kun til internt brug) -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+
+  <title>mHBOT Udlejning – Økonomisk Simulator (Internt) | RechargeLife</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+
+  <!-- Google Fonts: Belleza & Inter (RechargeLife header/footer) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (matcher rechargelife-main-web1) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rl-darkblue': '#013F58',
+            'rl-lightblue': '#B6CCD7',
+            'rl-taupe': '#94857B',
+            'rl-lightbg': '#E0DFD8',
+            'rl-black': '#151F28',
+          },
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+            'serif': ['Belleza', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js til simulatorens grafer -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      background-color: #E3E2DD;
+      margin: 0;
+    }
+
+    .mhbot-main {
+      flex: 1 0 auto;
+      width: 100%;
+      padding: 40px 15px 60px;
+    }
+
+    /* ISOLERET STYLING: Påvirker KUN elementer inde i #rental-sim-app */
+    #rental-sim-app {
+      --brand-color: #0056b3;
+      --brand-light: #eef5fc;
+      --card-bg: #ffffff;
+      --text-main: #333333;
+      --border-color: #e0e0e0;
+
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-main);
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 15px;
+      box-sizing: border-box;
+    }
+    #rental-sim-app *, #rental-sim-app *::before, #rental-sim-app *::after {
+      box-sizing: border-box;
+    }
+    #rental-sim-app .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 25px;
+      width: 100%;
+    }
+    @media (max-width: 768px) {
+      #rental-sim-app .grid-container { grid-template-columns: 1fr; }
+    }
+    #rental-sim-app .sim-card {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      border: 1px solid var(--border-color);
+      width: 100%;
+      text-align: left;
+      margin-bottom: 25px;
+    }
+    #rental-sim-app h2 {
+      margin: 0 0 20px 0;
+      color: var(--brand-color);
+      font-size: 1.35rem;
+      border-bottom: 2px solid var(--brand-color);
+      padding-bottom: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    #rental-sim-app .input-group {
+      margin-bottom: 16px;
+    }
+    #rental-sim-app .input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+    #rental-sim-app .input-group input,
+    #rental-sim-app .input-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 1rem;
+      background-color: #fff;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+      margin: 0;
+    }
+    #rental-sim-app .input-group input:focus,
+    #rental-sim-app .input-group select:focus {
+      outline: none;
+      border-color: var(--brand-color);
+      box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+    }
+    #rental-sim-app .highlight-input {
+      background-color: var(--brand-light);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      border: 1px solid #d0e3f5;
+    }
+    #rental-sim-app .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 1rem;
+    }
+    #rental-sim-app .result-row.total {
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-bottom: none;
+      color: var(--brand-color);
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 2px solid var(--border-color);
+    }
+    #rental-sim-app .result-row.negative {
+      color: #d9534f;
+    }
+    #rental-sim-app .result-row.positive {
+      color: #27ae60;
+    }
+    #rental-sim-app .result-row.neutral {
+      color: #e67e22;
+      font-weight: 600;
+    }
+    #rental-sim-app .divider {
+      height: 1px;
+      background-color: var(--border-color);
+      margin: 16px 0;
+    }
+    #rental-sim-app .help-text {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    #rental-sim-app .chart-container {
+      position: relative;
+      height: 350px;
+      width: 100%;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased text-rl-black">
+
+  <!-- SIMPEL HEADER MED HURTIG VEJ TILBAGE TIL HOVEDMENUEN -->
+  <header class="bg-rl-darkblue shadow-md sticky top-0 z-50 h-20 flex items-center border-b border-white/10">
+    <nav class="container mx-auto px-6 flex items-center justify-between w-full max-w-6xl" aria-label="Topnavigation">
+      <a href="index.html" class="flex items-center group py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md">
+        <img src="pictures/Recharge%20Life_Large_Transparent_Variant%201.png" alt="RechargeLife logo" class="h-12 md:h-14 w-auto object-contain object-left transition-transform duration-300 group-hover:scale-105">
+      </a>
+      <div class="flex items-center gap-4 sm:gap-6 text-sm text-white">
+        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-white/10 text-rl-lightblue text-xs uppercase tracking-wider font-semibold">
+          Internt personaleværktøj
+        </span>
+        <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-white/25 text-white hover:bg-white hover:text-rl-darkblue transition font-medium">
+          <span aria-hidden="true">&larr;</span>
+          <span>Tilbage til hovedmenuen</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HOVEDINDHOLD: mHBOT BEREGNER -->
+  <main class="mhbot-main">
+    <div id="rental-sim-app">
+      <div class="grid-container">
+        <div class="sim-card">
+          <h2>Input Parametre (Udlejning)</h2>
+
+          <div class="input-group highlight-input">
+            <label for="inpNumChambers">Antal kamre (stk.)</label>
+            <input type="number" id="inpNumChambers" value="1" step="1" min="1">
+            <div class="help-text">Vælg hvor mange kamre du investerer i. Alle beregninger ganges op.</div>
+          </div>
+
+          <div class="input-group">
+            <label for="inpRentPrice">Foreslået månedlig leje pr. kammer (kr.)</label>
+            <input type="number" id="inpRentPrice" value="8500" step="100">
+          </div>
+
+          <div class="input-group">
+            <label for="inpRentMonths">Belægning pr. kammer (måneder pr. år)</label>
+            <input type="number" id="inpRentMonths" value="9" step="1" min="1" max="12">
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="input-group">
+            <label for="inpSetupFee">Startgebyr pr. lejeaftale (kr.)</label>
+            <input type="number" id="inpSetupFee" value="2500" step="100">
+          </div>
+
+          <div class="input-group">
+            <label for="inpRentalsPerYear">Antal kundeskift pr. kammer/år</label>
+            <input type="number" id="inpRentalsPerYear" value="6" step="1">
+          </div>
+
+          <div class="input-group">
+            <label for="inpExtHours">Tid til kørsel &amp; opsætning (timer)</label>
+            <input type="number" id="inpExtHours" value="3" step="0.5">
+          </div>
+
+          <div class="input-group">
+            <label for="inpExtHourlyRate">Timeløn certificeret person (kr.)</label>
+            <input type="number" id="inpExtHourlyRate" value="250" step="10">
+          </div>
+
+          <div class="input-group">
+            <label for="inpTurnaroundCost">Klargøringsmaterialer pr. skift (kr.)</label>
+            <input type="number" id="inpTurnaroundCost" value="200" step="50">
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="input-group">
+            <label for="inpMaintenance">Årlig vedligehold pr. kammer (kr.)</label>
+            <input type="number" id="inpMaintenance" value="5000" step="500">
+          </div>
+
+          <div class="input-group">
+            <label for="inpInvChamber">Kammer inkl. fragt/told (kr.)</label>
+            <input type="number" id="inpInvChamber" value="60000" step="1000">
+          </div>
+
+          <div class="input-group">
+            <label for="inpInvParts">Startpakke &amp; Tracker pr. kammer (kr.)</label>
+            <input type="number" id="inpInvParts" value="2300" step="100">
+          </div>
+
+          <div class="input-group">
+            <label for="inpAfdragAar">Afdragsperiode (år)</label>
+            <input type="number" id="inpAfdragAar" value="2" step="1" min="1">
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <h2>Årligt Økonomisk Overblik (Total)</h2>
+
+          <div class="result-row"><span>Total investering (Engangsbeløb):</span><span id="outInvestment">0 kr.</span></div>
+          <div class="divider"></div>
+          <div class="result-row positive"><span>Årlig Lejeindtægt:</span><span id="outRevenue">0 kr.</span></div>
+          <div class="result-row positive"><span>Årlig Startgebyr-indtægt:</span><span id="outSetupRevenue">0 kr.</span></div>
+          <div class="divider"></div>
+          <div class="result-row negative"><span>Lønudgift til opsætning:</span><span id="outSetupCost">-0 kr.</span></div>
+          <div class="result-row negative"><span>Klargøringsmaterialer:</span><span id="outCleaning">-0 kr.</span></div>
+          <div class="result-row negative"><span>Årlig Vedligehold:</span><span id="outMaintenance">-0 kr.</span></div>
+          <div class="result-row negative"><span>Årligt Afdrag på investering:</span><span id="outAfdrag">-0 kr.</span></div>
+
+          <div class="result-row total">
+            <span>Årligt Overskud (efter afdrag):</span>
+            <span id="outProfit">0 kr.</span>
+          </div>
+
+          <div class="result-row neutral" style="margin-top: 20px; border-top: 1px solid #e0e0e0; padding-top: 20px;">
+            <span>Total Tilbagebetalingstid (Break-even):</span>
+            <span id="outBreakeven">0 mdr.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cashflow Sektion -->
+      <div class="sim-card">
+        <h2>Akkumuleret Cashflow &amp; Årligt Resultat (5 år)</h2>
+        <div class="help-text">
+          Viser dit forventede netto-cashflow pr. år (søjler) og dit samlede akkumulerede overskud (streg) over en 5-årig periode. Bemærk springet i cashflow, når afdragsperioden afsluttes.
+        </div>
+        <div class="chart-container">
+          <canvas id="cashflowChart"></canvas>
+        </div>
+      </div>
+
+      <div class="sim-card">
+        <h2>Forventet Årligt Overskud vs. Belægning</h2>
+        <div class="help-text">
+          Grafen viser det samlede årlige overskud for hele din portefølje af kamre, baseret på den gennemsnitlige belægning. Lønudgift, startgebyrer og afdrag er indregnet.
+        </div>
+        <div class="chart-container">
+          <canvas id="profitChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIMPEL FOOTER MED LINK TILBAGE TIL HOVEDMENUEN -->
+  <footer class="bg-rl-darkblue text-white py-6 border-t border-white/10 text-xs mt-auto">
+    <div class="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-rl-lightbg/80 text-center sm:text-left">
+        &copy; 2026 Re Charge Life ApS (RechargeLife) &middot; CVR: 45890589 &middot; Kun til internt brug
+      </p>
+      <a href="index.html" class="text-white hover:underline font-medium">
+        Tilbage til hovedmenuen &rarr;
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Input elementer
+    const inpNumChambers = document.getElementById('inpNumChambers');
+    const inpRentPrice = document.getElementById('inpRentPrice');
+    const inpRentMonths = document.getElementById('inpRentMonths');
+    const inpSetupFee = document.getElementById('inpSetupFee');
+    const inpRentalsPerYear = document.getElementById('inpRentalsPerYear');
+    const inpExtHours = document.getElementById('inpExtHours');
+    const inpExtHourlyRate = document.getElementById('inpExtHourlyRate');
+    const inpTurnaroundCost = document.getElementById('inpTurnaroundCost');
+    const inpMaintenance = document.getElementById('inpMaintenance');
+    const inpInvChamber = document.getElementById('inpInvChamber');
+    const inpInvParts = document.getElementById('inpInvParts');
+    const inpAfdragAar = document.getElementById('inpAfdragAar');
+
+    let profitChart = null;
+    let cashflowChart = null;
+
+    function formatDKK(number) { return Math.round(number).toLocaleString('da-DK') + ' kr.'; }
+
+    function updateCharts(rentPrice, setupRevenueTotal, totalFixedOpCost, aarligtAfdragTotal, numChambers, totalRevenue, afdragAar) {
+
+      // --- 1. Belægningsgraf (Overskud vs Belægning) ---
+      const labelsProfit = [];
+      const dataProfit = [];
+      const breakEvenLineProfit = [];
+
+      for (let m = 0; m <= 12; m += 1) {
+        labelsProfit.push(m + ' mdr');
+        // Profit = (Leje pr md * mdr * antal kamre) + fast startgebyr - driftsudgifter - afdrag
+        const profit = (rentPrice * m * numChambers) + setupRevenueTotal - totalFixedOpCost - aarligtAfdragTotal;
+        dataProfit.push(profit);
+        breakEvenLineProfit.push(0);
+      }
+
+      if (profitChart) { profitChart.destroy(); }
+      const ctxProfit = document.getElementById('profitChart').getContext('2d');
+      profitChart = new Chart(ctxProfit, {
+        type: 'line',
+        data: {
+          labels: labelsProfit,
+          datasets: [
+            {
+              label: 'Årligt Overskud efter afdrag (kr.)',
+              data: dataProfit,
+              borderColor: '#0056b3',
+              backgroundColor: 'rgba(0, 86, 179, 0.1)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.1
+            },
+            {
+              label: 'Break-even (0 kr.)',
+              data: breakEvenLineProfit,
+              borderColor: '#d9534f',
+              borderWidth: 1.5,
+              borderDash: [5, 5],
+              fill: false,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { title: { display: true, text: 'Overskud i DKK', font: { weight: 'bold' } } },
+            x: { title: { display: true, text: 'Gns. Måneder udlejet pr. år', font: { weight: 'bold' } } }
+          },
+          plugins: { legend: { position: 'top' } }
+        }
+      });
+
+      // --- 2. Cashflow Graf (5 År) ---
+      const years = ['År 1', 'År 2', 'År 3', 'År 4', 'År 5'];
+      const yearlyCashflow = [];
+      const accumulatedCashflow = [];
+      let acc = 0;
+
+      for (let y = 1; y <= 5; y++) {
+        let afdragDetteAar = (y <= afdragAar) ? aarligtAfdragTotal : 0;
+        let netCashflow = totalRevenue - totalFixedOpCost - afdragDetteAar;
+        yearlyCashflow.push(netCashflow);
+
+        acc += netCashflow;
+        accumulatedCashflow.push(acc);
+      }
+
+      if (cashflowChart) { cashflowChart.destroy(); }
+      const ctxCashflow = document.getElementById('cashflowChart').getContext('2d');
+      cashflowChart = new Chart(ctxCashflow, {
+        type: 'bar',
+        data: {
+          labels: years,
+          datasets: [
+            {
+              type: 'line',
+              label: 'Akkumuleret Cashflow (kr.)',
+              data: accumulatedCashflow,
+              borderColor: '#27ae60',
+              backgroundColor: 'rgba(39, 174, 96, 0.1)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.1,
+              yAxisID: 'y'
+            },
+            {
+              type: 'bar',
+              label: 'Årligt Netto Cashflow (kr.)',
+              data: yearlyCashflow,
+              backgroundColor: '#0056b3',
+              borderRadius: 4,
+              yAxisID: 'y'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: 'Beløb i DKK', font: { weight: 'bold' } }
+            }
+          },
+          plugins: {
+            legend: { position: 'top' }
+          }
+        }
+      });
+    }
+
+    function calculate() {
+      // Hent Værdier
+      const numChambers = parseFloat(inpNumChambers.value) || 1;
+      const rentPrice = parseFloat(inpRentPrice.value) || 0;
+      const rentMonths = parseFloat(inpRentMonths.value) || 0;
+      const setupFee = parseFloat(inpSetupFee.value) || 0;
+      const rentalsPerYear = parseFloat(inpRentalsPerYear.value) || 0;
+      const extHours = parseFloat(inpExtHours.value) || 0;
+      const extHourlyRate = parseFloat(inpExtHourlyRate.value) || 0;
+      const turnaroundCost = parseFloat(inpTurnaroundCost.value) || 0;
+      const maintenance = parseFloat(inpMaintenance.value) || 0;
+      const invChamber = parseFloat(inpInvChamber.value) || 0;
+      const invParts = parseFloat(inpInvParts.value) || 0;
+      const afdragAar = parseFloat(inpAfdragAar.value) || 2;
+
+      // Udregninger ganges med antal kamre
+      const totalInvestment = (invChamber + invParts) * numChambers;
+      const aarligtAfdrag = totalInvestment / (afdragAar > 0 ? afdragAar : 1);
+
+      // Indtægter
+      const rentalRevenue = rentPrice * rentMonths * numChambers;
+      const setupRevenue = setupFee * rentalsPerYear * numChambers;
+      const totalRevenue = rentalRevenue + setupRevenue;
+
+      // Udgifter
+      const setupCost = rentalsPerYear * (extHours * extHourlyRate) * numChambers;
+      const totalCleaningCost = rentalsPerYear * turnaroundCost * numChambers;
+      const maintenanceTotal = maintenance * numChambers;
+
+      const totalOpCost = maintenanceTotal + totalCleaningCost + setupCost;
+
+      // Overskud EFTER afdrag
+      const profit = totalRevenue - totalOpCost - aarligtAfdrag;
+
+      // Break-even beregning for total investering
+      const rawYearlyProfit = totalRevenue - totalOpCost;
+      const rawMonthlyProfit = rawYearlyProfit / 12;
+      let monthsToBreakEven = (rawMonthlyProfit > 0) ? Math.ceil(totalInvestment / rawMonthlyProfit) : 0;
+
+      // Opdater DOM
+      document.getElementById('outInvestment').innerText = formatDKK(totalInvestment);
+      document.getElementById('outRevenue').innerText = formatDKK(rentalRevenue);
+      document.getElementById('outSetupRevenue').innerText = formatDKK(setupRevenue);
+      document.getElementById('outSetupCost').innerText = "-" + formatDKK(setupCost);
+      document.getElementById('outCleaning').innerText = "-" + formatDKK(totalCleaningCost);
+      document.getElementById('outMaintenance').innerText = "-" + formatDKK(maintenanceTotal);
+      document.getElementById('outAfdrag').innerText = "-" + formatDKK(aarligtAfdrag);
+      document.getElementById('outProfit').innerText = formatDKK(profit);
+
+      if (monthsToBreakEven > 0) {
+        document.getElementById('outBreakeven').innerText = monthsToBreakEven + ' mdr.';
+      } else {
+        document.getElementById('outBreakeven').innerText = 'Dækker ikke driften';
+      }
+
+      // Opdater Charts
+      updateCharts(rentPrice, setupRevenue, totalOpCost, aarligtAfdrag, numChambers, totalRevenue, afdragAar);
+    }
+
+    // Tilføj Event Listeners til alle inputs
+    const inputs = document.querySelectorAll('#rental-sim-app input');
+    inputs.forEach(input => { input.addEventListener('input', calculate); });
+
+    // Kør initielt
+    calculate();
+  </script>
+
+</body>
+</html>

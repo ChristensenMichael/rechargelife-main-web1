@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Skjult for Google og andre søgemaskiner (kun til internt brug) -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+
+  <title>IHHT Beregner (Internt) | RechargeLife</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+
+  <!-- Google Fonts: Belleza & Inter (RechargeLife header/footer) + Montserrat & Playfair Display (IHHT beregner) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (matcher rechargelife-main-web1) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rl-darkblue': '#013F58',
+            'rl-lightblue': '#B6CCD7',
+            'rl-taupe': '#94857B',
+            'rl-lightbg': '#E0DFD8',
+            'rl-black': '#151F28',
+          },
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+            'serif': ['Belleza', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global box-sizing for beregneren */
+    .section-frame, .section-frame * { box-sizing: border-box; }
+
+    body {
+      background-color: #E3E2DD;
+      margin: 0;
+    }
+
+    .ihht-main {
+      font-family: 'Montserrat', sans-serif;
+      padding: 60px 20px;
+      flex: 1 0 auto;
+      width: 100%;
+    }
+
+    .section-frame {
+      border: 3px solid #013F58;
+      padding: 60px 40px;
+      margin-bottom: 40px;
+      position: relative;
+      background-color: rgba(227, 226, 221, 0.3);
+      max-width: 1000px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-frame-title {
+      position: absolute;
+      top: -25px;
+      left: 40px;
+      background-color: #E3E2DD;
+      padding: 0 20px;
+      font-weight: 700;
+      font-size: 28px;
+      color: #013F58;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .intro-text {
+      font-size: 16px;
+      color: #E0DFD8;
+      background-color: #013F58;
+      padding: 30px;
+      border-radius: 4px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(1, 63, 88, 0.1);
+      width: 100%;
+    }
+    .intro-text strong {
+      color: #FFFFFF;
+      font-size: 18px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* INSTRUKTIONER */
+    .instruction-box {
+      background-color: #FFFFFF;
+      border: 2px solid #013F58;
+      padding: 30px;
+      border-radius: 6px;
+      margin-bottom: 25px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(1, 63, 88, 0.08);
+    }
+    .instruction-box h4 {
+      margin: 0 0 15px 0;
+      color: #013F58;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .instruction-box ol {
+      margin: 0;
+      padding-left: 22px;
+      list-style-type: decimal;
+      color: #333;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+    .instruction-box li { margin-bottom: 12px; }
+    .instruction-box li strong { color: #013F58; }
+
+    /* DASHBOARD */
+    .dashboard-box {
+      background-color: #FFFFFF;
+      border: 3px solid #013F58;
+      padding: 40px 30px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      align-items: stretch;
+      box-shadow: 0 8px 20px rgba(1, 63, 88, 0.12);
+      width: 100%;
+    }
+
+    /* VENSTRE: KONTROLLER */
+    .controls-area {
+      flex: 1.5;
+      min-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .control-group {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 6px;
+      border: 1px solid #dfe6e9;
+    }
+    .control-group label {
+      display: block;
+      font-weight: 700;
+      color: #013F58;
+      margin-bottom: 12px;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 15px;
+      width: 100%;
+      align-items: center;
+    }
+    .ihht-main input[type="number"] {
+      padding: 12px 15px;
+      border: 2px solid #013F58;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #013F58;
+      outline: none;
+      width: 110px;
+      text-align: center;
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .ihht-main input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: #cdd1d3;
+      border-radius: 5px;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      flex-grow: 1;
+    }
+    .ihht-main input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #013F58;
+      cursor: pointer;
+      transition: transform 0.1s;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    }
+    .ihht-main input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: #012b3c;
+    }
+
+    /* GEAR KNAPPER */
+    .gear-buttons { display: flex; gap: 15px; }
+    .gear-btn {
+      flex: 1;
+      padding: 12px 0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #013F58;
+      background: #FFFFFF;
+      border: 2px solid #013F58;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .gear-btn:hover { background: rgba(1, 63, 88, 0.05); }
+    .gear-btn.active {
+      background: #013F58;
+      color: #FFFFFF;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    /* HØJRE: RESULTATER */
+    .result-area {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(1, 63, 88, 0.03);
+      border: 2px solid rgba(1, 63, 88, 0.1);
+      border-radius: 6px;
+      padding: 30px;
+    }
+
+    .result-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #013F58;
+      margin: 0 0 25px 0;
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background-color: #013F58;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border: 5px solid #E3E2DD;
+      box-shadow: 0 6px 15px rgba(1, 63, 88, 0.2);
+      margin-bottom: 25px;
+      transition: all 0.3s ease;
+    }
+    .score-circle .val { font-size: 46px; line-height: 1; }
+    .score-circle .lbl {
+      font-size: 14px;
+      text-transform: uppercase;
+      font-weight: normal;
+      margin-top: 5px;
+      opacity: 0.9;
+      letter-spacing: 1px;
+    }
+
+    .actual-alt-box { text-align: center; margin-bottom: 15px; }
+    .actual-alt-lbl {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #666;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .actual-alt-val {
+      font-size: 28px;
+      font-weight: 700;
+      color: #013F58;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 2px solid transparent;
+    }
+
+    /* MOBIL */
+    @media (max-width: 768px) {
+      .ihht-main { padding: 36px 15px; }
+      .section-frame { padding: 40px 15px 25px 15px; margin-top: 10px; }
+      .section-frame-title { left: 15px; font-size: 18px; top: -15px; }
+      .dashboard-box { flex-direction: column; padding: 25px 15px; gap: 25px; }
+      .input-row { flex-wrap: wrap; }
+      .ihht-main input[type="range"] { width: 100%; order: -1; margin-bottom: 10px; }
+      .ihht-main input[type="number"] { width: 100%; }
+      .result-area { border-top: 3px solid rgba(1, 63, 88, 0.1); border-left: none; padding-top: 30px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased text-rl-black">
+
+  <!-- SIMPEL HEADER MED HURTIG VEJ TILBAGE TIL HOVEDMENUEN -->
+  <header class="bg-rl-darkblue shadow-md sticky top-0 z-50 h-20 flex items-center border-b border-white/10">
+    <nav class="container mx-auto px-6 flex items-center justify-between w-full max-w-6xl" aria-label="Topnavigation">
+      <a href="index.html" class="flex items-center group py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md">
+        <img src="pictures/Recharge%20Life_Large_Transparent_Variant%201.png" alt="RechargeLife logo" class="h-12 md:h-14 w-auto object-contain object-left transition-transform duration-300 group-hover:scale-105">
+      </a>
+      <div class="flex items-center gap-4 sm:gap-6 text-sm text-white">
+        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-white/10 text-rl-lightblue text-xs uppercase tracking-wider font-semibold">
+          Internt personaleværktøj
+        </span>
+        <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-white/25 text-white hover:bg-white hover:text-rl-darkblue transition font-medium">
+          <span aria-hidden="true">&larr;</span>
+          <span>Tilbage til hovedmenuen</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HOVEDINDHOLD: IHHT BEREGNER -->
+  <main class="ihht-main">
+    <div class="section-frame">
+      <div class="section-frame-title">IHHT Beregner</div>
+
+      <div class="intro-text">
+        <strong>Gensidig Justering</strong>
+        Denne beregner anvendes til præcis justering af iltkoncentration og simuleret højde under IHHT (Intermittent Hypoxic-Hyperoxic Training). Parametrene er indbyrdes afhængige: Træk i højde-skyderen for at beregne det optimale udstyrs-setup, eller juster manuelt på Flow og Gear for at aflæse den eksakte højde og iltprocent, indstillingerne resulterer i.
+      </div>
+
+      <div class="instruction-box">
+        <h4>Opstart og Sikkerhed</h4>
+        <ol>
+          <li><strong>Strøm:</strong> Tilsluttes maskinen til 230V. Tænd på hovedkontakten (1) på forsiden.</li>
+          <li><strong>Hygiejne:</strong> Rengør maske og slanger/kanyle grundigt inden brug, eller benyt klientens personlige udstyr.</li>
+          <li><strong>Vandreservoir:</strong> Kontrollér, at reservoiret er påfyldt destilleret vand til det angivne niveau for at sikre korrekt befugtning.</li>
+          <li><strong>Montering og tæthed:</strong> Sørg for, at alle slanger er monteret korrekt, og at systemet er helt tæt, så luftstrømmen ledes uforstyrret til og fra masken.</li>
+          <li><strong>Indeklima:</strong> Sørg for god udluftning i lokalet, da udstyret løbende påvirker det generelle iltniveau i rummet.</li>
+          <li><strong>Korrekt kropsholdning:</strong> For at opnå den mest effektive behandling bør personen sidde tilbagelænet eller ligge ned. Dette sikrer frie luftveje og optimal lungekapacitet uden unødig spænding.</li>
+          <li><strong>Overvågning (SpO2):</strong> Benyt altid et pulsoximeter på fingeren under hele sessionen. Dette sikrer, at iltmætningen i blodet bevares på et trygt og effektivt niveau.</li>
+          <li><strong>Opstart:</strong> Når alt udstyr og klienten er på plads, trykkes på ON/OFF-knappen på selve displayet for at starte luftstrømmen.</li>
+          <li><strong>Protokol og justering:</strong> Tilpas højden efter den individuelle protokol, og gå altid forsigtigt til værks. Bemærk, at pulsen ikke bør stige markant. Opleves en uhensigtsmæssig pulsstigning, skal højden straks justeres til et lavere, mere skånsomt niveau.</li>
+          <li><strong>Efter brug:</strong> Tryk på ON/OFF knappen og lad maskinen stå imens maske og kanyle gøres klar til næste behandling.</li>
+        </ol>
+      </div>
+
+      <div class="dashboard-box">
+
+        <!-- VENSTRE KONTROLLER -->
+        <div class="controls-area">
+          <div class="control-group">
+            <label for="alt-input">Ønsket Højde (Meter)</label>
+            <div class="input-row">
+              <input type="range" id="alt-slider" min="500" max="7500" step="10" value="2500" aria-label="Ønsket Højde skyder">
+              <input type="number" id="alt-input" min="500" max="7500" step="10" value="2500">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Gear på Generatoren</label>
+            <div class="gear-buttons">
+              <button type="button" class="gear-btn" id="btn-gear-1" onclick="handleGearChange(1)">1</button>
+              <button type="button" class="gear-btn active" id="btn-gear-2" onclick="handleGearChange(2)">2</button>
+              <button type="button" class="gear-btn" id="btn-gear-3" onclick="handleGearChange(3)">3</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="flow-input">Ilt / Flow (L/min)</label>
+            <div class="input-row">
+              <input type="range" id="flow-slider" min="2" max="10" step="0.5" value="6" aria-label="Ilt og Flow skyder">
+              <input type="number" id="flow-input" min="2" max="10" step="0.5" value="6">
+            </div>
+          </div>
+        </div>
+
+        <!-- HØJRE RESULTAT -->
+        <div class="result-area">
+          <h3 class="result-title">Fysisk Resultat</h3>
+
+          <div class="score-circle" id="purity-circle">
+            <span class="val" id="res-purity">15.3</span>
+            <span class="lbl">O2 %</span>
+          </div>
+
+          <div class="actual-alt-box">
+            <div class="actual-alt-lbl">Opnået Højde</div>
+            <div class="actual-alt-val" id="res-actual-alt">2500m</div>
+          </div>
+
+          <div id="res-badge" class="status-badge" style="background-color: rgba(249, 168, 37, 0.15); border-color: #f9a825; color: #8f6200;">High</div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- SIMPEL FOOTER MED LINK TILBAGE TIL HOVEDMENUEN -->
+  <footer class="bg-rl-darkblue text-white py-6 border-t border-white/10 text-xs mt-auto">
+    <div class="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-rl-lightbg/80 text-center sm:text-left">
+        &copy; 2026 Re Charge Life ApS (RechargeLife) &middot; CVR: 45890589 &middot; Kun til internt brug
+      </p>
+      <a href="index.html" class="text-white hover:underline font-medium">
+        Tilbage til hovedmenuen &rarr;
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // 1. DATA OG KALIBRERINGS-PROFILER
+    const altData = [
+      { p: 19.6, a: 500 }, { p: 18.4, a: 1000 }, { p: 17.3, a: 1500 },
+      { p: 15.3, a: 2500 }, { p: 14.0, a: 3200 }, { p: 12.7, a: 4000 },
+      { p: 12.0, a: 4500 }, { p: 10.5, a: 5500 }, { p: 8.5, a: 7000 }
+    ];
+
+    // Punkter for Flow til Iltprocent (sorteret stigende flow)
+    const gearProfiles = {
+      1: [ { f: 6, p: 12.7 }, { f: 8, p: 10.5 }, { f: 10, p: 8.5 } ],
+      2: [ { f: 4, p: 17.3 }, { f: 6, p: 15.3 }, { f: 10, p: 12.0 } ],
+      3: [ { f: 2, p: 19.6 }, { f: 4, p: 18.4 }, { f: 10, p: 14.0 } ]
+    };
+
+    // State
+    let currentGear = 2;
+    let currentFlow = 6;
+
+    // 2. MATEMATISKE MOTORER (Interpolation)
+
+    // Omsæt Højde -> Iltprocent (Purity)
+    function getPurityForAltitude(alt) {
+      const d = altData;
+      if (alt <= d[0].a) {
+        let m = (d[1].p - d[0].p) / (d[1].a - d[0].a);
+        return d[0].p + (alt - d[0].a) * m;
+      }
+      if (alt >= d[d.length-1].a) {
+        let len = d.length;
+        let m = (d[len-1].p - d[len-2].p) / (d[len-1].a - d[len-2].a);
+        return d[len-1].p + (alt - d[len-1].a) * m;
+      }
+      for (let i = 0; i < d.length - 1; i++) {
+        if (alt >= d[i].a && alt <= d[i+1].a) {
+          let m = (d[i+1].p - d[i].p) / (d[i+1].a - d[i].a);
+          return d[i].p + (alt - d[i].a) * m;
+        }
+      }
+    }
+
+    // Omsæt Iltprocent (Purity) -> Højde
+    function getAltitudeForPurity(purity) {
+      const d = altData; // Sorteret Purity faldende (19.6 -> 8.5)
+      if (purity >= d[0].p) {
+        let m = (d[1].a - d[0].a) / (d[1].p - d[0].p);
+        return d[0].a + (purity - d[0].p) * m;
+      }
+      if (purity <= d[d.length-1].p) {
+        let len = d.length;
+        let m = (d[len-1].a - d[len-2].a) / (d[len-1].p - d[len-2].p);
+        return d[len-1].a + (purity - d[len-1].p) * m;
+      }
+      for (let i = 0; i < d.length - 1; i++) {
+        if (purity <= d[i].p && purity >= d[i+1].p) {
+          let m = (d[i+1].a - d[i].a) / (d[i+1].p - d[i].p);
+          return d[i].a + (purity - d[i].p) * m;
+        }
+      }
+      return 0;
+    }
+
+    // Omsæt (Gear + Target Purity) -> Krævet Flow
+    function getFlowForPurity(gear, p) {
+      const pts = gearProfiles[gear];
+      if (p >= pts[0].p) {
+        let m = (pts[1].f - pts[0].f) / (pts[1].p - pts[0].p);
+        return pts[0].f + (p - pts[0].p) * m;
+      }
+      if (p <= pts[pts.length-1].p) {
+        let len = pts.length;
+        let m = (pts[len-1].f - pts[len-2].f) / (pts[len-1].p - pts[len-2].p);
+        return pts[len-1].f + (p - pts[len-1].p) * m;
+      }
+      for(let i = 0; i < pts.length - 1; i++) {
+        if (p <= pts[i].p && p >= pts[i+1].p) {
+          let m = (pts[i+1].f - pts[i].f) / (pts[i+1].p - pts[i].p);
+          return pts[i].f + (p - pts[i].p) * m;
+        }
+      }
+    }
+
+    // Omsæt (Gear + Flow) -> Resultat Iltprocent (Purity)
+    function getPurityForFlow(gear, f) {
+      const pts = gearProfiles[gear];
+      if (f <= pts[0].f) {
+        let m = (pts[1].p - pts[0].p) / (pts[1].f - pts[0].f);
+        return pts[0].p + (f - pts[0].f) * m;
+      }
+      if (f >= pts[pts.length-1].f) {
+        let len = pts.length;
+        let m = (pts[len-1].p - pts[len-2].p) / (pts[len-1].f - pts[len-2].f);
+        return pts[len-1].p + (f - pts[len-1].f) * m;
+      }
+      for(let i = 0; i < pts.length - 1; i++) {
+        if (f >= pts[i].f && f <= pts[i+1].f) {
+          let m = (pts[i+1].p - pts[i].p) / (pts[i+1].f - pts[i].f);
+          return pts[i].p + (f - pts[i].f) * m;
+        }
+      }
+    }
+
+    // Farve/Zone Logik
+    function getZone(alt) {
+      if(alt < 1000) return { name: 'Low', bg: 'rgba(46, 125, 50, 0.15)', border: '#2e7d32', text: '#1b5e20', circle: '#2e7d32' };
+      if(alt < 2500) return { name: 'Medium', bg: 'rgba(1, 63, 88, 0.1)', border: '#013F58', text: '#013F58', circle: '#013F58' };
+      if(alt < 5500) return { name: 'High', bg: 'rgba(249, 168, 37, 0.15)', border: '#f9a825', text: '#8f6200', circle: '#fb8c00' };
+      return { name: 'Extreme', bg: 'rgba(198, 40, 40, 0.15)', border: '#c62828', text: '#8e0000', circle: '#c62828' };
+    }
+
+    // 3. LOGIK FOR HØJDE-INPUT (Find Bedste Setup)
+    function findBestSettingsForAlt(targetAlt) {
+      let targetP = getPurityForAltitude(targetAlt);
+      let bestGear = 1;
+      let bestFlow = 2;
+      let minDiff = Infinity;
+
+      for(let g of [1, 2, 3]) {
+        let exactFlow = getFlowForPurity(g, targetP);
+        let roundedFlow = Math.round(exactFlow * 2) / 2; // Snap til 0.5 step
+
+        let penalty = 0;
+        if (roundedFlow < 2) penalty = (2 - roundedFlow) * 1000;
+        if (roundedFlow > 10) penalty = (roundedFlow - 10) * 1000;
+        let clampedFlow = Math.max(2, Math.min(10, roundedFlow));
+
+        let achievedP = getPurityForFlow(g, clampedFlow);
+        let achievedAlt = getAltitudeForPurity(achievedP);
+
+        let diff = Math.abs(achievedAlt - targetAlt) + penalty;
+        if (diff < minDiff) {
+          minDiff = diff;
+          bestGear = g;
+          bestFlow = clampedFlow;
+        }
+      }
+      return { gear: bestGear, flow: bestFlow };
+    }
+
+    // 4. OPKALD FRA UI
+    const altInput = document.getElementById('alt-input');
+    const altSlider = document.getElementById('alt-slider');
+    const flowInput = document.getElementById('flow-input');
+    const flowSlider = document.getElementById('flow-slider');
+
+    // NÅR MAN ÆNDRER HØJDE -> Beregn Gear & Flow
+    function handleAltitudeChange(val) {
+      val = parseFloat(val);
+      if(isNaN(val)) return;
+
+      let best = findBestSettingsForAlt(val);
+      currentGear = best.gear;
+      currentFlow = best.flow;
+
+      updateUI(false);
+    }
+
+    // NÅR MAN GIVER SLIP PÅ HØJDE -> Snap Højdeslideren til det opnåelige fysiske tal
+    function snapAltitudeUI() {
+      let actualP = getPurityForFlow(currentGear, currentFlow);
+      let actualAlt = getAltitudeForPurity(actualP);
+
+      altInput.value = Math.round(actualAlt);
+      altSlider.value = Math.round(actualAlt);
+    }
+
+    // NÅR MAN ÆNDRER GEAR ELLER FLOW -> Beregn Højde
+    function handleGearChange(g) {
+      currentGear = g;
+      updateUI(true);
+    }
+
+    function handleFlowChange(val) {
+      val = parseFloat(val);
+      if(isNaN(val)) return;
+      currentFlow = val;
+      updateUI(true);
+    }
+
+    // Hovedfunktion til at opdatere al grafik
+    function updateUI(forceAltSync) {
+      document.querySelectorAll('.gear-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('btn-gear-' + currentGear).classList.add('active');
+
+      flowInput.value = currentFlow.toFixed(1);
+      flowSlider.value = currentFlow;
+
+      let actualP = getPurityForFlow(currentGear, currentFlow);
+      let actualAlt = getAltitudeForPurity(actualP);
+
+      if (forceAltSync) {
+        altInput.value = Math.round(actualAlt);
+        altSlider.value = Math.round(actualAlt);
+      }
+
+      document.getElementById('res-purity').textContent = actualP.toFixed(1);
+      document.getElementById('res-actual-alt').textContent = Math.round(actualAlt) + "m";
+
+      let zone = getZone(actualAlt);
+      let badge = document.getElementById('res-badge');
+      badge.textContent = zone.name;
+      badge.style.backgroundColor = zone.bg;
+      badge.style.borderColor = zone.border;
+      badge.style.color = zone.text;
+      document.getElementById('purity-circle').style.backgroundColor = zone.circle;
+    }
+
+    // 5. EVENT LISTENERS
+    altSlider.addEventListener('input', (e) => {
+      altInput.value = e.target.value;
+      handleAltitudeChange(e.target.value);
+    });
+
+    altInput.addEventListener('input', (e) => {
+      altSlider.value = e.target.value;
+      handleAltitudeChange(e.target.value);
+    });
+
+    altSlider.addEventListener('change', snapAltitudeUI);
+    altInput.addEventListener('change', snapAltitudeUI);
+
+    flowSlider.addEventListener('input', (e) => {
+      flowInput.value = e.target.value;
+      handleFlowChange(e.target.value);
+    });
+
+    flowInput.addEventListener('input', (e) => {
+      flowSlider.value = e.target.value;
+      handleFlowChange(e.target.value);
+    });
+
+    // Init
+    updateUI(true);
+  </script>
+
+</body>
+</html>

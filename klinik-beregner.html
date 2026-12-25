@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Skjult for Google og andre søgemaskiner (kun til internt brug) -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+
+  <title>KlinikBeregner – Økonomisk Simulator (Internt) | RechargeLife</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+
+  <!-- Google Fonts: Belleza & Inter (RechargeLife header/footer) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (matcher rechargelife-main-web1) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rl-darkblue': '#013F58',
+            'rl-lightblue': '#B6CCD7',
+            'rl-taupe': '#94857B',
+            'rl-lightbg': '#E0DFD8',
+            'rl-black': '#151F28',
+          },
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+            'serif': ['Belleza', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js til simulatorens graf -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      background-color: #E3E2DD;
+      margin: 0;
+    }
+
+    .klinik-main {
+      flex: 1 0 auto;
+      width: 100%;
+      padding: 40px 15px 60px;
+    }
+
+    /* ISOLERET STYLING: Påvirker KUN elementer inde i #ouch-sim-app */
+    #ouch-sim-app {
+      --brand-color: #0056b3;
+      --brand-light: #eef5fc;
+      --card-bg: #ffffff;
+      --text-main: #333333;
+      --border-color: #e0e0e0;
+
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-main);
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 15px;
+      box-sizing: border-box;
+    }
+    #ouch-sim-app *, #ouch-sim-app *::before, #ouch-sim-app *::after {
+      box-sizing: border-box;
+    }
+    #ouch-sim-app .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 25px;
+      width: 100%;
+    }
+    @media (max-width: 768px) {
+      #ouch-sim-app .grid-container { grid-template-columns: 1fr; }
+    }
+    #ouch-sim-app .sim-card {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      border: 1px solid var(--border-color);
+      width: 100%;
+      text-align: left;
+    }
+    #ouch-sim-app h2 {
+      margin: 0 0 20px 0;
+      color: var(--brand-color);
+      font-size: 1.35rem;
+      border-bottom: 2px solid var(--brand-color);
+      padding-bottom: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    #ouch-sim-app .input-group {
+      margin-bottom: 16px;
+    }
+    #ouch-sim-app .input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+    #ouch-sim-app .input-group input,
+    #ouch-sim-app .input-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 1rem;
+      background-color: #fff;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+      margin: 0;
+    }
+    #ouch-sim-app .input-group input:focus,
+    #ouch-sim-app .input-group select:focus {
+      outline: none;
+      border-color: var(--brand-color);
+      box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+    }
+    #ouch-sim-app .type-selector {
+      background-color: var(--brand-light);
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      border: 1px solid #d0e3f5;
+    }
+    #ouch-sim-app .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 1rem;
+    }
+    #ouch-sim-app .result-row.total {
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-bottom: none;
+      color: var(--brand-color);
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 2px solid var(--border-color);
+    }
+    #ouch-sim-app .result-row.negative {
+      color: #d9534f;
+    }
+    #ouch-sim-app .divider {
+      height: 1px;
+      background-color: var(--border-color);
+      margin: 16px 0;
+    }
+    #ouch-sim-app .help-text {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    #ouch-sim-app .chart-container {
+      position: relative;
+      height: 380px;
+      width: 100%;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased text-rl-black">
+
+  <!-- SIMPEL HEADER MED HURTIG VEJ TILBAGE TIL HOVEDMENUEN -->
+  <header class="bg-rl-darkblue shadow-md sticky top-0 z-50 h-20 flex items-center border-b border-white/10">
+    <nav class="container mx-auto px-6 flex items-center justify-between w-full max-w-6xl" aria-label="Topnavigation">
+      <a href="index.html" class="flex items-center group py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md">
+        <img src="pictures/Recharge%20Life_Large_Transparent_Variant%201.png" alt="RechargeLife logo" class="h-12 md:h-14 w-auto object-contain object-left transition-transform duration-300 group-hover:scale-105">
+      </a>
+      <div class="flex items-center gap-4 sm:gap-6 text-sm text-white">
+        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-white/10 text-rl-lightblue text-xs uppercase tracking-wider font-semibold">
+          Internt personaleværktøj
+        </span>
+        <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-white/25 text-white hover:bg-white hover:text-rl-darkblue transition font-medium">
+          <span aria-hidden="true">&larr;</span>
+          <span>Tilbage til hovedmenuen</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HOVEDINDHOLD: KLINIKBEREGNER -->
+  <main class="klinik-main">
+    <!-- Hele simulatoren er indkapslet i id="ouch-sim-app" for ikke at forstyrre sidens menu/top -->
+    <div id="ouch-sim-app">
+      <div class="grid-container">
+        <div class="sim-card">
+          <h2>Input Parametre</h2>
+          <div class="input-group type-selector">
+            <label for="inpKammerType">Kammertype</label>
+            <select id="inpKammerType">
+              <option value="mono">Monokammer (1 person)</option>
+              <option value="multi" selected>Multikammer (2 personer)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="inpPris">Pris pr. person (kr.)</label>
+            <input type="number" id="inpPris" value="550" step="10">
+          </div>
+          <div class="input-group">
+            <label for="inpAfskrivning">Leasing/Afskrivning pr. mdr (kr.)</label>
+            <input type="number" id="inpAfskrivning" value="35000" step="100">
+          </div>
+          <div class="divider"></div>
+          <div class="input-group">
+            <label for="inpOuch">Løntimer Ouch (f.eks. Jens)</label>
+            <input type="number" id="inpOuch" value="40" step="1">
+          </div>
+          <div class="input-group">
+            <label for="inpRl">Løntimer RechargeLife (personale inkl. klinikejer)</label>
+            <input type="number" id="inpRl" value="80" step="1">
+            <div class="help-text">Samlet timetal for RechargeLife-teamet (her sat til 40t + 40t kliniktimer).</div>
+          </div>
+          <div class="input-group">
+            <label for="inpBelaegning">Belægningsprocent</label>
+            <input type="number" id="inpBelaegning" value="1.2" step="0.1" max="2.0">
+            <div class="help-text">1.0 = gennemsnitligt 1 person i kammeret per session.</div>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <h2>Økonomisk Overblik pr. måned</h2>
+          <div class="result-row"><span>Beregnet Behandlingstimer:</span><span id="outBehTimer">0</span></div>
+          <div class="result-row"><span>Total Omsætning:</span><span id="outOmsaetning">0 kr.</span></div>
+          <div class="divider"></div>
+          <div class="result-row negative"><span>Faste omk. (Drift, markedsføring mv.):</span><span id="outFaste">-7.542 kr.</span></div>
+          <div class="result-row negative"><span>Afskrivninger (Leasing/udstyr):</span><span id="outAfskrivninger">-35.000 kr.</span></div>
+          <div class="result-row negative"><span>Samlede Lønudgifter Ouch:</span><span id="outLonOuch">0 kr.</span></div>
+          <div class="result-row negative"><span>Samlede Lønudgifter RechargeLife:</span><span id="outLonRl">0 kr.</span></div>
+          <div class="result-row total">
+            <span>Resultat til deling:</span>
+            <span id="outResultatTilDeling">0 kr.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-card">
+        <h2>Forventet Fælles Resultat vs. Behandlingstimer</h2>
+        <div class="help-text">
+          Grafen illustrerer det samlede "Resultat til deling" efter alle driftsomkostninger, leasing og samlede lønudgifter (både Ouch og RechargeLife) som funktion af behandlingstimer i måneden.
+        </div>
+        <div class="chart-container">
+          <canvas id="profitChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIMPEL FOOTER MED LINK TILBAGE TIL HOVEDMENUEN -->
+  <footer class="bg-rl-darkblue text-white py-6 border-t border-white/10 text-xs mt-auto">
+    <div class="container mx-auto px-6 max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-rl-lightbg/80 text-center sm:text-left">
+        &copy; 2026 Re Charge Life ApS (RechargeLife) &middot; CVR: 45890589 &middot; Kun til internt brug
+      </p>
+      <a href="index.html" class="text-white hover:underline font-medium">
+        Tilbage til hovedmenuen &rarr;
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const fasteOmkMd = 90500 / 12;
+    const timeprisLon = 250.0;
+    const timeFaktor = 1.333333333;
+
+    const kammerType = document.getElementById('inpKammerType');
+    const inpPris = document.getElementById('inpPris');
+    const inpAfskrivning = document.getElementById('inpAfskrivning');
+    const inpBelaegning = document.getElementById('inpBelaegning');
+    const inpOuch = document.getElementById('inpOuch');
+    const inpRl = document.getElementById('inpRl');
+
+    let profitChart = null;
+
+    kammerType.addEventListener('change', function() {
+      if (this.value === 'mono') {
+        inpPris.value = 650;
+        inpAfskrivning.value = 28500;
+        inpBelaegning.value = 1.0;
+        inpBelaegning.max = 1.0;
+      } else {
+        inpPris.value = 550;
+        inpAfskrivning.value = 35000;
+        inpBelaegning.value = 1.2;
+        inpBelaegning.max = 2.0;
+      }
+      calculate();
+    });
+
+    function formatDKK(number) { return Math.round(number).toLocaleString('da-DK') + ' kr.'; }
+
+    function calculateResultForHours(totalLoentimer, prisPrPerson, afskrivninger, belaegning) {
+      const behandlingstimer = totalLoentimer / timeFaktor;
+      const omsaetning = behandlingstimer * belaegning * prisPrPerson;
+      const totalLøn = totalLoentimer * timeprisLon;
+      const totaleUdgifter = totalLøn + fasteOmkMd + afskrivninger;
+      return omsaetning - totaleUdgifter;
+    }
+
+    function updateChart(prisPrPerson, afskrivninger, belaegning, ouchT, rlT) {
+      const labels = [];
+      const dataPoints = [];
+      const breakEvenLine = [];
+
+      for (let t = 40; t <= 320; t += 20) {
+        const behT = t / timeFaktor;
+        labels.push(behT.toFixed(0) + ' t');
+        dataPoints.push(calculateResultForHours(t, prisPrPerson, afskrivninger, belaegning));
+        breakEvenLine.push(0);
+      }
+
+      if (profitChart) {
+        profitChart.destroy();
+      }
+
+      const ctx = document.getElementById('profitChart').getContext('2d');
+      profitChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Resultat til deling (kr.)',
+              data: dataPoints,
+              borderColor: '#0056b3',
+              backgroundColor: 'rgba(0, 86, 179, 0.1)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.1
+            },
+            {
+              label: 'Break-even (0 kr.)',
+              data: breakEvenLine,
+              borderColor: '#d9534f',
+              borderWidth: 1.5,
+              borderDash: [5, 5],
+              fill: false,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: false,
+              title: { display: true, text: 'Resultat til deling (kr.)', font: { weight: 'bold' } }
+            },
+            x: {
+              title: { display: true, text: 'Behandlingstimer pr. måned', font: { weight: 'bold' } }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top'
+            }
+          }
+        }
+      });
+    }
+
+    function calculate() {
+      const prisPrPerson = parseFloat(inpPris.value) || 0;
+      const afskrivninger = parseFloat(inpAfskrivning.value) || 0;
+      const ouchTimer = parseFloat(inpOuch.value) || 0;
+      const rlTimer = parseFloat(inpRl.value) || 0;
+
+      let belaegning = parseFloat(inpBelaegning.value) || 0;
+      if (kammerType.value === 'mono' && belaegning > 1.0) {
+        belaegning = 1.0;
+        inpBelaegning.value = 1.0;
+      }
+
+      const totalLoentimer = ouchTimer + rlTimer;
+      const behandlingstimer = totalLoentimer / timeFaktor;
+      const omsaetning = behandlingstimer * belaegning * prisPrPerson;
+
+      const udgiftOuch = ouchTimer * timeprisLon;
+      const udgiftRl = rlTimer * timeprisLon;
+
+      const totaleUdgifter = udgiftOuch + udgiftRl + fasteOmkMd + afskrivninger;
+      const resultatTilDeling = omsaetning - totaleUdgifter;
+
+      document.getElementById('outBehTimer').innerText = behandlingstimer.toFixed(1);
+      document.getElementById('outOmsaetning').innerText = formatDKK(omsaetning);
+      document.getElementById('outFaste').innerText = "-" + formatDKK(fasteOmkMd);
+      document.getElementById('outAfskrivninger').innerText = "-" + formatDKK(afskrivninger);
+      document.getElementById('outLonOuch').innerText = "-" + formatDKK(udgiftOuch);
+      document.getElementById('outLonRl').innerText = "-" + formatDKK(udgiftRl);
+      document.getElementById('outResultatTilDeling').innerText = formatDKK(resultatTilDeling);
+
+      updateChart(prisPrPerson, afskrivninger, belaegning, ouchTimer, rlTimer);
+    }
+
+    const inputs = document.querySelectorAll('#ouch-sim-app input, #ouch-sim-app select');
+    inputs.forEach(input => { input.addEventListener('input', calculate); });
+
+    calculate();
+  </script>
+
+</body>
+</html>
