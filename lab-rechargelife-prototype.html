@@ -1509,10 +1509,571 @@
   color: var(--muted);
 }
 
+
+/* =========================================================================
+   FANEBJÆLKE (Pandonia Overblik vs. Metabolisk Sundhed / Attia)
+   ========================================================================= */
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(148, 133, 123, 0.24);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.lab-tab-btn {
+  flex: 1;
+  min-width: 210px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lab-tab-btn:hover {
+  color: var(--petrol);
+  background: var(--petrol-soft);
+}
+
+.lab-tab-btn.active {
+  background: var(--petrol);
+  color: var(--white);
+  box-shadow: 0 3px 10px rgba(1, 63, 88, 0.2);
+}
+
+.lab-tab-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(1, 63, 88, 0.12);
+  color: var(--petrol);
+}
+
+.lab-tab-btn.active .lab-tab-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+
+#attiaSection {
+  display: none;
+}
+
+/* =========================================================================
+   METABOLISK SUNDHED (ATTIA) – Scoped styling med RechargeLife-finesser
+   ========================================================================= */
+.attia-frame {
+  border: 3px solid var(--petrol);
+  padding: 44px 32px 36px;
+  margin-bottom: 32px;
+  position: relative;
+  background-color: rgba(224, 223, 216, 0.28);
+  border-radius: var(--radius);
+}
+
+.attia-frame-title {
+  position: absolute;
+  top: -18px;
+  left: 32px;
+  background-color: var(--sand-light);
+  padding: 0 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--petrol);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.attia-intro {
+  font-size: 0.94rem;
+  color: var(--sand);
+  background-color: var(--petrol);
+  padding: 22px 26px;
+  border-radius: 10px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 12px rgba(1, 63, 88, 0.12);
+}
+
+.attia-intro strong, .attia-intro em {
+  color: var(--white);
+}
+
+.attia-sync-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--blue-gray-soft);
+  border: 1px solid rgba(1, 63, 88, 0.22);
+  border-radius: 10px;
+  padding: 11px 16px;
+  margin-bottom: 22px;
+  font-size: 0.84rem;
+  color: var(--petrol);
+}
+
+.attia-dashboard {
+  background-color: var(--white);
+  border: 2.5px solid var(--petrol);
+  padding: 26px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: stretch;
+  box-shadow: 0 8px 20px rgba(1, 63, 88, 0.1);
+}
+
+.attia-score-area {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.attia-score-area h3 {
+  font-family: 'Playfair Display', 'Belleza', serif;
+  font-size: 1.65rem;
+  color: var(--petrol);
+  margin: 0 0 14px 0;
+}
+
+.attia-circle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.attia-score-circle {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background-color: var(--petrol);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 2rem;
+  border: 4px solid var(--sand);
+  box-shadow: 0 4px 10px rgba(1, 63, 88, 0.22);
+  transition: background-color 0.3s;
+  flex-shrink: 0;
+}
+
+.attia-score-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 2px;
+  opacity: 0.9;
+}
+
+.attia-status-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attia-status-badge {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  width: fit-content;
+}
+
+.attia-controls {
+  flex: 1.15;
+  min-width: 260px;
+  background-color: rgba(1, 63, 88, 0.04);
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(1, 63, 88, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.attia-controls h4 {
+  margin: 0 0 12px 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  color: var(--petrol);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.attia-control-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.attia-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1.5px solid var(--petrol);
+  border-radius: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--petrol);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.18s ease;
+  opacity: 0.55;
+  background-color: transparent;
+}
+
+.attia-toggle-btn .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--petrol);
+  background: transparent;
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+
+.attia-toggle-btn.is-on {
+  background-color: var(--petrol);
+  color: var(--white);
+  opacity: 1;
+}
+
+.attia-toggle-btn.is-on .dot {
+  border-color: var(--white);
+  background-color: var(--white);
+}
+
+.attia-sex-box {
+  background-color: var(--petrol);
+  color: var(--sand);
+  padding: 16px 24px;
+  border-radius: 10px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  border: 2px solid var(--sand);
+  box-shadow: 0 4px 12px rgba(1, 63, 88, 0.14);
+}
+
+.attia-sex-box label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.attia-sex-box select {
+  padding: 9px 18px;
+  border: 2px solid var(--sand);
+  background-color: var(--sand-light);
+  color: var(--petrol);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.attia-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .attia-card-grid { grid-template-columns: 1fr; }
+}
+
+.attia-card {
+  border: 2px solid var(--petrol);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow);
+}
+
+.attia-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.attia-card h2 {
+  font-family: 'Playfair Display', 'Belleza', serif;
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--petrol);
+  line-height: 1.2;
+}
+
+.attia-card-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: block;
+  margin-top: 2px;
+}
+
+.attia-source-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--status-opt-bg);
+  color: var(--status-opt);
+  border: 1px solid rgba(46, 111, 94, 0.28);
+  white-space: nowrap;
+  display: none;
+}
+
+.attia-source-pill.visible {
+  display: inline-block;
+}
+
+.attia-card.is-collapsed {
+  opacity: 0.62;
+  filter: grayscale(75%);
+  cursor: pointer;
+  padding: 18px 22px;
+  background: var(--sand-light);
+}
+
+.attia-card.is-collapsed:hover {
+  opacity: 0.92;
+  filter: grayscale(15%);
+  box-shadow: 0 4px 12px rgba(1, 63, 88, 0.14);
+}
+
+.attia-card.is-collapsed .attia-card-content {
+  display: none;
+}
+
+.attia-card.is-collapsed .attia-card-head {
+  margin-bottom: 0;
+}
+
+.attia-card-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0 0 16px 0;
+}
+
+.attia-input-group {
+  margin-bottom: 16px;
+}
+
+.attia-input-group label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--petrol);
+  margin-bottom: 4px;
+}
+
+.attia-input-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.attia-card input[type="number"],
+.attia-card select {
+  padding: 8px 11px;
+  border: 1px solid rgba(1, 63, 88, 0.45);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--sand-light);
+  outline: none;
+}
+
+.attia-card input[type="number"] { flex: 3; }
+.attia-card select { flex: 2; cursor: pointer; }
+
+.attia-card input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 7px;
+  background: #cdd1d3;
+  border-radius: 4px;
+  margin: 8px 0 10px 0;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.attia-card input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--petrol);
+  cursor: pointer;
+  transition: transform 0.1s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.attia-card input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: var(--petrol-dark);
+}
+
+.attia-result-box {
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-left: 5px solid var(--petrol);
+  border-radius: 8px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.attia-result-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.84rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.attia-green { background: rgba(46, 111, 94, 0.11); border-color: #2E6F5E; color: #1b5e20; }
+.attia-yellow { background: rgba(249, 168, 37, 0.15); border-color: #d48c1c; color: #7a5200; }
+.attia-red { background: rgba(158, 71, 66, 0.11); border-color: #9E4742; color: #7e2824; }
+
+.attia-scale-wrap {
+  position: relative;
+  margin: 18px 0 12px 0;
+  padding-top: 13px;
+}
+
+.attia-scale-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #2E6F5E 0%, #66bb6a 28%, #f9a825 48%, #fb8c00 62%, #9E4742 100%);
+  width: 100%;
+  position: relative;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.attia-scale-bar-reverse {
+  background: linear-gradient(90deg, #9E4742 0%, #fb8c00 38%, #f9a825 52%, #66bb6a 72%, #2E6F5E 100%);
+}
+
+.attia-scale-marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid var(--petrol);
+  transition: left 0.28s ease;
+  z-index: 2;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+}
+
+.attia-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--petrol);
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+.attia-whr-guide {
+  background-color: var(--sand-light);
+  border: 1px solid rgba(1, 63, 88, 0.28);
+  border-radius: 8px;
+  padding: 11px 12px;
+  margin-bottom: 16px;
+}
+
+.attia-whr-guide h4 {
+  margin: 0 0 6px 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--petrol);
+}
+
+.attia-guide-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.attia-guide-content ul {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .attia-frame { padding: 32px 14px 24px; }
+  .attia-frame-title { font-size: 1rem; left: 16px; top: -14px; }
+  .attia-dashboard { flex-direction: column; padding: 18px 14px; }
+  .attia-control-list { flex-direction: column; }
+  .attia-toggle-btn { width: 100%; justify-content: flex-start; padding: 10px 14px; }
+  .attia-sex-box { flex-direction: column; text-align: center; padding: 16px 14px; }
+  .attia-sex-box select { width: 100%; }
+}
+
 @media print {
  header { background: var(--white) !important; color: var(--ink) !important; border-bottom: 2px solid var(--petrol); }
  .brand-title { color: var(--petrol) !important; }
- .data-toolbar, .import-drawer, .datasets-drawer, #reviewCard, .controls-bar, .no-print { display: none !important; }
+ .data-toolbar, .lab-tabs, .import-drawer, .datasets-drawer, #reviewCard, .controls-bar, .no-print { display: none !important; }
  .card, .marker-card { box-shadow: none !important; break-inside: avoid; }
  }
  </style>
@@ -1631,6 +2192,17 @@
  </section>
 
  <!-- Main Dashboard (altid synligt – viser tomt edderkoppespind når data mangler) -->
+ <!-- Fane-navigation mellem Pandonia-overblik og Metabolisk Sundhed (Attia) -->
+ <nav class="lab-tabs no-print" role="tablist" aria-label="Visning">
+ <button type="button" class="lab-tab-btn active" id="tabBtnPandonia" role="tab" aria-selected="true" data-tab="pandonia">
+ Pandonia Overblik &amp; Bloddata
+ </button>
+ <button type="button" class="lab-tab-btn" id="tabBtnAttia" role="tab" aria-selected="false" data-tab="attia">
+ Metabolisk Sundhed (Attia)
+ <span class="lab-tab-badge" id="attiaTabScoreBadge">–</span>
+ </button>
+ </nav>
+
  <div id="dashboardSection">
  <!-- Overview + Radar Card -->
  <section class="card">
@@ -1745,6 +2317,251 @@
  </div>
  <div class="chart-box">
  <canvas id="trendChart"></canvas>
+ </div>
+ </section>
+ </div>
+
+ <!-- =================================================================== -->
+ <!-- FANE 2: METABOLISK SUNDHED (PETER ATTIA) INTEGRERET MED PANDONIA    -->
+ <!-- =================================================================== -->
+ <div id="attiaSection">
+ <section class="attia-frame">
+ <div class="attia-frame-title">Metabolisk Sundhed</div>
+
+ <div class="attia-intro">
+ <strong>Tidlige tegn på metabolisk ubalance (Dr. Peter Attia / Outlive):</strong><br>
+ Fokus på forebyggende nøgletal for insulinfølsomhed, lipidprofil, leverfunktion og muskelmasse. Indlæser du en Pandonia-rapport i fanen <em>Pandonia Overblik</em>, udfyldes dine blodtal automatisk herunder – så skal du kun supplere med talje-hofte-mål og grebsstyrke.
+ </div>
+
+ <div class="attia-sync-bar no-print" id="attiaSyncBar">
+ <span id="attiaSyncText">Ingen Pandonia-rapport indlæst endnu – du kan frit indtaste eller justere tallene manuelt herunder.</span>
+ <div class="btn-row">
+ <select id="attiaDateSelect" title="Skift Pandonia-måledato" style="display:none;"></select>
+ <button type="button" class="btn btn-secondary btn-sm" id="attiaResyncBtn" style="display:none;">Genindlæs fra Pandonia</button>
+ </div>
+ </div>
+
+ <div class="attia-dashboard">
+ <div class="attia-score-area">
+ <h3>Cardio-metabolsk Score</h3>
+ <div class="attia-circle-wrap">
+ <div id="attia-overall-circle" class="attia-score-circle">
+ <span id="attia-overall-number">XX</span>
+ <span class="attia-score-label">Point</span>
+ </div>
+ <div class="attia-status-col">
+ <div id="attia-overall-badge" class="attia-status-badge" style="background-color:rgba(1,63,88,0.12);color:#013F58;">Afventer input</div>
+ <div style="font-size:0.8rem;color:var(--petrol);font-weight:600;" id="attia-active-count">Indlæs en rapport eller justér tallene herunder</div>
+ </div>
+ </div>
+ </div>
+
+ <div class="attia-controls">
+ <h4>Medtag i beregning:</h4>
+ <div class="attia-control-list">
+ <div class="attia-toggle-btn" id="attia-btn-ratio" onclick="attiaToggleCard('ratio')"><div class="dot"></div> Triglycerid / HDL</div>
+ <div class="attia-toggle-btn" id="attia-btn-hba1c" onclick="attiaToggleCard('hba1c')"><div class="dot"></div> HbA1c</div>
+ <div class="attia-toggle-btn" id="attia-btn-alt" onclick="attiaToggleCard('alt')"><div class="dot"></div> ALAT / ALT</div>
+ <div class="attia-toggle-btn" id="attia-btn-whr" onclick="attiaToggleCard('whr')"><div class="dot"></div> Talje-Hofte-Ratio</div>
+ <div class="attia-toggle-btn" id="attia-btn-apob" onclick="attiaToggleCard('apob')"><div class="dot"></div> ApoB</div>
+ <div class="attia-toggle-btn" id="attia-btn-grip" onclick="attiaToggleCard('grip')"><div class="dot"></div> Håndgrebsstyrke</div>
+ </div>
+ <div class="btn-row">
+ <button type="button" class="btn btn-danger btn-sm" onclick="attiaResetAll()">Nulstil beregner</button>
+ <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">Print / PDF</button>
+ </div>
+ </div>
+ </div>
+
+ <div class="attia-sex-box">
+ <label for="attia-global-sex">Trin 1: Vælg biologisk køn (justerer måleguide &amp; grænser)</label>
+ <select id="attia-global-sex" onchange="attiaHandleSexChange(this.value)">
+ <option value="male">Mand</option>
+ <option value="female">Kvinde</option>
+ </select>
+ </div>
+
+ <div class="attia-card-grid">
+ <!-- KORT 1: TG / HDL -->
+ <div class="attia-card" id="attia-card-ratio" onclick="attiaHandleCardClick(event, 'ratio')">
+ <div class="attia-card-head">
+ <h2>Triglycerid / HDL<span class="attia-card-sub">Insulinfølsomhed &amp; lipidbalance</span></h2>
+ <span class="attia-source-pill" id="attia-src-ratio">Fra Pandonia</span>
+ </div>
+ <div class="attia-card-content">
+ <p class="attia-card-desc">Forholdet mellem triglycerider og HDL-kolesterol er en af de stærkeste hverdagsmarkører for insulinfølsomhed og lipidomsætning.</p>
+ <div class="attia-input-group">
+ <label for="attia-tg-input">Triglycerid (TG):</label>
+ <input type="range" id="attia-tg-slider" min="0.20" max="3.00" step="0.01" value="0.68" oninput="attiaSyncVal('tg', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-tg-input" step="0.01" value="0.68" oninput="attiaSyncVal('tg', 'number')">
+ <select id="attia-tg-unit" onchange="attiaHandleUnitChange('tg', this.value)">
+ <option value="mmol">mmol/L</option><option value="mgdl">mg/dL</option>
+ </select>
+ </div>
+ </div>
+ <div class="attia-input-group">
+ <label for="attia-hdl-input">HDL-kolesterol:</label>
+ <input type="range" id="attia-hdl-slider" min="0.50" max="3.00" step="0.01" value="1.79" oninput="attiaSyncVal('hdl', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-hdl-input" step="0.01" value="1.79" oninput="attiaSyncVal('hdl', 'number')">
+ <select id="attia-hdl-unit" onchange="attiaHandleUnitChange('hdl', this.value)">
+ <option value="mmol">mmol/L</option><option value="mgdl">mg/dL</option>
+ </select>
+ </div>
+ </div>
+ <div id="attia-ratio-result" class="attia-result-box"></div>
+ </div>
+ </div>
+
+ <!-- KORT 2: HbA1c -->
+ <div class="attia-card" id="attia-card-hba1c" onclick="attiaHandleCardClick(event, 'hba1c')">
+ <div class="attia-card-head">
+ <h2>HbA1c<span class="attia-card-sub">Langtidsblodsukker</span></h2>
+ <span class="attia-source-pill" id="attia-src-hba1c">Fra Pandonia</span>
+ </div>
+ <div class="attia-card-content">
+ <p class="attia-card-desc">Afspejler det gennemsnitlige blodsukker over 8–12 uger. Attias tilgang fokuserer på at opdage et langsomt opadgående glukose-kryb tidligt.</p>
+ <div class="attia-input-group">
+ <label for="attia-hba1c-input">Værdi:</label>
+ <input type="range" id="attia-hba1c-slider" min="20" max="55" step="1" value="34" oninput="attiaSyncVal('hba1c', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-hba1c-input" step="0.1" value="34" oninput="attiaSyncVal('hba1c', 'number')">
+ <select id="attia-hba1c-unit" onchange="attiaHandleUnitChange('hba1c', this.value)">
+ <option value="mmol">mmol/mol</option><option value="pct">%</option>
+ </select>
+ </div>
+ </div>
+ <div id="attia-hba1c-result" class="attia-result-box"></div>
+ </div>
+ </div>
+
+ <!-- KORT 3: ALAT / ALT -->
+ <div class="attia-card" id="attia-card-alt" onclick="attiaHandleCardClick(event, 'alt')">
+ <div class="attia-card-head">
+ <h2>ALAT / ALT<span class="attia-card-sub">Leverfunktion (kønsspecifik)</span></h2>
+ <span class="attia-source-pill" id="attia-src-alt">Fra Pandonia</span>
+ </div>
+ <div class="attia-card-content">
+ <p class="attia-card-desc">Et svagt stigende ALAT kan være en tidlig indikator på belastning eller fedtlagring i leveren. Kvinder har lavere optimal grænseværdi end mænd.</p>
+ <div class="attia-input-group">
+ <label for="attia-alt-input">Værdi:</label>
+ <input type="range" id="attia-alt-slider" min="10" max="80" step="1" value="21" oninput="attiaSyncVal('alt', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-alt-input" step="1" value="21" oninput="attiaSyncVal('alt', 'number')">
+ <select id="attia-alt-unit" onchange="attiaHandleUnitChange('alt', this.value)">
+ <option value="ul">U/L</option><option value="ukat">µkat/L</option>
+ </select>
+ </div>
+ </div>
+ <div id="attia-alt-result" class="attia-result-box"></div>
+ </div>
+ </div>
+
+ <!-- KORT 4: Talje-Hofte-Ratio -->
+ <div class="attia-card" id="attia-card-whr" onclick="attiaHandleCardClick(event, 'whr')">
+ <div class="attia-card-head">
+ <h2>Talje-hofte-ratio<span class="attia-card-sub">Visceralt fedt (fysisk mål)</span></h2>
+ <span class="attia-source-pill" id="attia-src-whr">Gemt lokalt</span>
+ </div>
+ <div class="attia-card-content">
+ <p class="attia-card-desc">Fedt omkring organerne er metabolisk aktivt. Grænseværdierne og måleguiden tilpasses automatisk efter det valgte køn.</p>
+ <div class="attia-whr-guide">
+ <h4>Sådan måler du</h4>
+ <div class="attia-guide-content">
+ <svg width="56" height="84" viewBox="0 0 100 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <g id="attia-fig-male">
+ <path d="M18 15 C30 30, 33 45, 31 58 C29 75, 28 88, 28 105 L32 140 L45 140 L48 105 L52 105 L55 140 L68 140 L72 105 C72 88, 71 75, 69 58 C67 45, 70 30, 82 15 Z" stroke="#013F58" stroke-width="3" fill="rgba(1, 63, 88, 0.05)"></path>
+ <line x1="15" y1="58" x2="85" y2="58" stroke="#9E4742" stroke-width="2" stroke-dasharray="3 3"></line>
+ <circle cx="50" cy="58" r="3" fill="#9E4742"></circle>
+ <line x1="12" y1="98" x2="88" y2="98" stroke="#013F58" stroke-width="2" stroke-dasharray="3 3"></line>
+ <circle cx="50" cy="98" r="3" fill="#013F58"></circle>
+ </g>
+ <g id="attia-fig-female" style="display:none;">
+ <path d="M26 15 C34 30, 36 44, 34 58 C32 72, 19 86, 20 102 L26 140 L45 140 L48 105 L52 105 L55 140 L74 140 L80 102 C81 86, 68 72, 66 58 C64 44, 66 30, 74 15 Z" stroke="#013F58" stroke-width="3" fill="rgba(1, 63, 88, 0.05)"></path>
+ <line x1="18" y1="58" x2="82" y2="58" stroke="#9E4742" stroke-width="2" stroke-dasharray="3 3"></line>
+ <circle cx="50" cy="58" r="3" fill="#9E4742"></circle>
+ <line x1="8" y1="98" x2="92" y2="98" stroke="#013F58" stroke-width="2" stroke-dasharray="3 3"></line>
+ <circle cx="50" cy="98" r="3" fill="#013F58"></circle>
+ </g>
+ </svg>
+ <ul>
+ <li><strong>Talje:</strong> Mål lige over navlen efter rolig udånding.</li>
+ <li><strong>Hofte:</strong> Mål over det bredeste punkt på hofter/balder.</li>
+ </ul>
+ </div>
+ </div>
+ <div class="attia-input-group">
+ <label for="attia-waist-input">Taljemål:</label>
+ <input type="range" id="attia-waist-slider" min="50" max="130" step="0.5" value="82" oninput="attiaSyncVal('waist', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-waist-input" step="0.5" value="82" oninput="attiaSyncVal('waist', 'number')">
+ <select id="attia-waist-unit" onchange="attiaHandleUnitChange('waist', this.value)">
+ <option value="cm">cm</option><option value="inch">tommer</option>
+ </select>
+ </div>
+ </div>
+ <div class="attia-input-group">
+ <label for="attia-hip-input">Hoftemål:</label>
+ <input type="range" id="attia-hip-slider" min="60" max="140" step="0.5" value="100" oninput="attiaSyncVal('hip', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-hip-input" step="0.5" value="100" oninput="attiaSyncVal('hip', 'number')">
+ <select id="attia-hip-unit" onchange="attiaHandleUnitChange('hip', this.value)">
+ <option value="cm">cm</option><option value="inch">tommer</option>
+ </select>
+ </div>
+ </div>
+ <div id="attia-whr-result" class="attia-result-box"></div>
+ </div>
+ </div>
+
+ <!-- KORT 5: ApoB -->
+ <div class="attia-card" id="attia-card-apob" onclick="attiaHandleCardClick(event, 'apob')">
+ <div class="attia-card-head">
+ <h2>ApoB<span class="attia-card-sub">Apolipoprotein B</span></h2>
+ <span class="attia-source-pill" id="attia-src-apob">Fra Pandonia</span>
+ </div>
+ <div class="attia-card-content">
+ <p class="attia-card-desc">ApoB måler det samlede antal aterogene lipoproteinpartikler i blodet og er en central markør i forebyggende longevity-medicin.</p>
+ <div class="attia-input-group">
+ <label for="attia-apob-input">ApoB-værdi:</label>
+ <input type="range" id="attia-apob-slider" min="0.30" max="1.50" step="0.01" value="0.58" oninput="attiaSyncVal('apob', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-apob-input" step="0.01" value="0.58" oninput="attiaSyncVal('apob', 'number')">
+ <select id="attia-apob-unit" onchange="attiaHandleUnitChange('apob', this.value)">
+ <option value="gl">g/L</option><option value="mgdl">mg/dL</option>
+ </select>
+ </div>
+ </div>
+ <div id="attia-apob-result" class="attia-result-box"></div>
+ </div>
+ </div>
+
+ <!-- KORT 6: Håndgrebsstyrke -->
+ <div class="attia-card" id="attia-card-grip" onclick="attiaHandleCardClick(event, 'grip')">
+ <div class="attia-card-head">
+ <h2>Håndgrebsstyrke<span class="attia-card-sub">Muskelmasse &amp; fysisk kapacitet</span></h2>
+ <span class="attia-source-pill" id="attia-src-grip">Gemt lokalt</span>
+ </div>
+ <div class="attia-card-content">
+ <p class="attia-card-desc">Grebsstyrke er en veldokumenteret proxy for samlet muskelmasse og kroppens vigtigste lager til regulering af blodsukkeret.</p>
+ <div class="attia-input-group">
+ <label for="attia-grip-input">Maksimal grebsstyrke (bedste af 3 forsøg):</label>
+ <input type="range" id="attia-grip-slider" min="10" max="80" step="1" value="48" oninput="attiaSyncVal('grip', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-grip-input" step="1" value="48" oninput="attiaSyncVal('grip', 'number')">
+ <select id="attia-grip-unit" onchange="attiaHandleUnitChange('grip', this.value)">
+ <option value="kg">kg (kgf)</option><option value="lbs">lbs (pund)</option>
+ </select>
+ </div>
+ </div>
+ <div id="attia-grip-result" class="attia-result-box"></div>
+ </div>
+ </div>
+ </div>
+
+ <div class="analysis-disclaimer" style="margin-top:18px;">
+ Bemærk: Denne beregner er inspireret af forebyggende longevity-principper og er udelukkende til personligt overblik og forberedelse til samtale med læge – ikke medicinsk diagnostik eller behandling.
  </div>
  </section>
  </div>
@@ -3434,6 +4251,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  document.getElementById('rangeLegend').style.display = 'none';
  document.getElementById('trendCard').style.display = 'none';
  document.getElementById('analysisCard').style.display = 'none';
+ syncAttiaFromPandonia([], null, []);
 
  document.getElementById('markersContainer').innerHTML = `
  <div class="empty-markers-box">
@@ -3495,6 +4313,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  const prevAxis = olderDate ? computeAxisScores(olderSet) : null;
  renderRadar(curAxis.scores, prevAxis ? prevAxis.scores : null, selectedDate, olderDate);
  renderAnalysis(currentSet, prevRecordByCode, curAxis, selectedDate, olderDate);
+ syncAttiaFromPandonia(currentSet, selectedDate, dates);
 
  document.getElementById('overallScore').textContent = curAxis.overall ?? '–';
  document.getElementById('overviewDateTitle').textContent = `Overblik – ${formatDateDa(selectedDate)}`;
@@ -4187,6 +5006,546 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  document.getElementById('searchInput').addEventListener('input', renderDashboard);
  document.getElementById('onlyNonOptimal').addEventListener('change', renderDashboard);
  document.getElementById('trendMarkerSelect').addEventListener('change', (e) => renderTrendChart(e.target.value));
+
+ 
+ // =========================================================================
+ // FANE-SKIFT + METABOLISK SUNDHED (ATTIA) MED AUTO-SYNC FRA PANDONIA
+ // =========================================================================
+ const ATTIA_STORAGE_KEY = 'rechargelife_lab_attia_v1';
+ const attiaActiveState = { ratio: true, hba1c: true, alt: true, whr: true, apob: false, grip: false };
+ const attiaCardScores = { ratio: 100, hba1c: 100, alt: 100, whr: 100, apob: 100, grip: 100 };
+ let attiaIsPristine = true;
+ let attiaLastSyncedDate = null;
+
+ const attiaUnitConfigs = {
+ tg:    { mmol: { min: 0.20, max: 3.00, step: 0.01, val: 0.68 }, mgdl: { min: 18, max: 265, step: 1, val: 60 } },
+ hdl:   { mmol: { min: 0.50, max: 3.00, step: 0.01, val: 1.79 }, mgdl: { min: 19, max: 116, step: 1, val: 69 } },
+ hba1c: { mmol: { min: 20, max: 55, step: 1, val: 34 },          pct:  { min: 4.0, max: 7.2, step: 0.1, val: 5.3 } },
+ alt:   { ul:   { min: 10, max: 80, step: 1, val: 21 },          ukat: { min: 0.15, max: 1.35, step: 0.01, val: 0.35 } },
+ waist: { cm:   { min: 50, max: 130, step: 0.5, val: 82 },       inch: { min: 20, max: 52, step: 0.5, val: 32 } },
+ hip:   { cm:   { min: 60, max: 140, step: 0.5, val: 100 },      inch: { min: 24, max: 55, step: 0.5, val: 39 } },
+ apob:  { gl:   { min: 0.30, max: 1.50, step: 0.01, val: 0.58 }, mgdl: { min: 30, max: 150, step: 1, val: 58 } },
+ grip:  { kg:   { min: 10, max: 80, step: 1, val: 48 },          lbs:  { min: 22, max: 176, step: 1, val: 105 } }
+ };
+
+ function switchLabTab(tabName) {
+ const isAttia = (tabName === 'attia');
+ document.getElementById('dashboardSection').style.display = isAttia ? 'none' : 'block';
+ document.getElementById('attiaSection').style.display = isAttia ? 'block' : 'none';
+ document.getElementById('tabBtnPandonia').classList.toggle('active', !isAttia);
+ document.getElementById('tabBtnAttia').classList.toggle('active', isAttia);
+ document.getElementById('tabBtnPandonia').setAttribute('aria-selected', String(!isAttia));
+ document.getElementById('tabBtnAttia').setAttribute('aria-selected', String(isAttia));
+ }
+
+ document.querySelectorAll('.lab-tab-btn').forEach(btn => {
+ btn.addEventListener('click', () => switchLabTab(btn.dataset.tab));
+ });
+
+ function attiaSavePhysicalState() {
+ try {
+ const payload = {
+ sex: document.getElementById('attia-global-sex').value,
+ waist: document.getElementById('attia-waist-input').value,
+ waistUnit: document.getElementById('attia-waist-unit').value,
+ hip: document.getElementById('attia-hip-input').value,
+ hipUnit: document.getElementById('attia-hip-unit').value,
+ grip: document.getElementById('attia-grip-input').value,
+ gripUnit: document.getElementById('attia-grip-unit').value,
+ whrOn: attiaActiveState.whr,
+ gripOn: attiaActiveState.grip
+ };
+ localStorage.setItem(ATTIA_STORAGE_KEY, JSON.stringify(payload));
+ } catch (_) {}
+ }
+
+ function attiaLoadPhysicalState() {
+ try {
+ const raw = localStorage.getItem(ATTIA_STORAGE_KEY);
+ if (!raw) return;
+ const p = JSON.parse(raw);
+ if (p.sex) {
+ document.getElementById('attia-global-sex').value = p.sex;
+ document.getElementById('attia-fig-male').style.display = (p.sex === 'male') ? 'block' : 'none';
+ document.getElementById('attia-fig-female').style.display = (p.sex === 'female') ? 'block' : 'none';
+ }
+ if (p.waistUnit) document.getElementById('attia-waist-unit').value = p.waistUnit;
+ if (p.waist) {
+ document.getElementById('attia-waist-input').value = p.waist;
+ document.getElementById('attia-waist-slider').value = p.waist;
+ }
+ if (p.hipUnit) document.getElementById('attia-hip-unit').value = p.hipUnit;
+ if (p.hip) {
+ document.getElementById('attia-hip-input').value = p.hip;
+ document.getElementById('attia-hip-slider').value = p.hip;
+ }
+ if (p.gripUnit) document.getElementById('attia-grip-unit').value = p.gripUnit;
+ if (p.grip) {
+ document.getElementById('attia-grip-input').value = p.grip;
+ document.getElementById('attia-grip-slider').value = p.grip;
+ }
+ if (typeof p.whrOn === 'boolean') attiaActiveState.whr = p.whrOn;
+ if (typeof p.gripOn === 'boolean') attiaActiveState.grip = p.gripOn;
+ } catch (_) {}
+ }
+
+ function attiaApplyVisualState(id) {
+ const card = document.getElementById('attia-card-' + id);
+ const btn = document.getElementById('attia-btn-' + id);
+ if (!card || !btn) return;
+ if (attiaActiveState[id]) {
+ card.classList.remove('is-collapsed');
+ btn.classList.add('is-on');
+ } else {
+ card.classList.add('is-collapsed');
+ btn.classList.remove('is-on');
+ }
+ }
+
+ function attiaMarkInteracted() {
+ if (attiaIsPristine) {
+ attiaIsPristine = false;
+ attiaUpdateOverallScore();
+ }
+ }
+
+ function attiaHandleCardClick(e, id) {
+ if (!attiaActiveState[id]) attiaToggleCard(id);
+ }
+
+ function attiaToggleCard(id) {
+ attiaActiveState[id] = !attiaActiveState[id];
+ attiaApplyVisualState(id);
+ if (id === 'whr' || id === 'grip') attiaSavePhysicalState();
+ attiaUpdateOverallScore();
+ }
+
+ function attiaAutoEnable(id) {
+ if (!attiaActiveState[id]) {
+ attiaActiveState[id] = true;
+ attiaApplyVisualState(id);
+ }
+ }
+
+ function attiaHandleSexChange(selectedSex) {
+ attiaMarkInteracted();
+ document.getElementById('attia-fig-male').style.display = (selectedSex === 'male') ? 'block' : 'none';
+ document.getElementById('attia-fig-female').style.display = (selectedSex === 'female') ? 'block' : 'none';
+ attiaCalcALT();
+ attiaCalcWHR();
+ attiaCalcGrip();
+ attiaSavePhysicalState();
+ }
+
+ function attiaSyncVal(param, source) {
+ attiaMarkInteracted();
+ const cardId = (param === 'tg' || param === 'hdl') ? 'ratio' : (param === 'waist' || param === 'hip') ? 'whr' : param;
+ attiaAutoEnable(cardId);
+
+ const slider = document.getElementById('attia-' + param + '-slider');
+ const input = document.getElementById('attia-' + param + '-input');
+ if (source === 'slider') input.value = slider.value;
+ else slider.value = input.value;
+
+ if (param === 'tg' || param === 'hdl') attiaCalcRatio();
+ else if (param === 'hba1c') attiaCalcHbA1c();
+ else if (param === 'alt') attiaCalcALT();
+ else if (param === 'waist' || param === 'hip') { attiaCalcWHR(); attiaSavePhysicalState(); }
+ else if (param === 'apob') attiaCalcApoB();
+ else if (param === 'grip') { attiaCalcGrip(); attiaSavePhysicalState(); }
+ }
+
+ function attiaHandleUnitChange(param, newUnit) {
+ attiaMarkInteracted();
+ const cardId = (param === 'tg' || param === 'hdl') ? 'ratio' : (param === 'waist' || param === 'hip') ? 'whr' : param;
+ attiaAutoEnable(cardId);
+
+ const slider = document.getElementById('attia-' + param + '-slider');
+ const input = document.getElementById('attia-' + param + '-input');
+ let val = parseFloat(input.value);
+ const cfg = attiaUnitConfigs[param][newUnit];
+
+ slider.min = cfg.min; slider.max = cfg.max; slider.step = cfg.step; input.step = cfg.step;
+
+ if (!isNaN(val)) {
+ if (param === 'tg') val = (newUnit === 'mgdl') ? val * 88.57 : val / 88.57;
+ else if (param === 'hdl') val = (newUnit === 'mgdl') ? val * 38.67 : val / 38.67;
+ else if (param === 'hba1c') val = (newUnit === 'pct') ? (val / 10.929) + 2.15 : (val - 2.15) * 10.929;
+ else if (param === 'alt') val = (newUnit === 'ukat') ? val / 60 : val * 60;
+ else if (param === 'waist' || param === 'hip') val = (newUnit === 'inch') ? val / 2.54 : val * 2.54;
+ else if (param === 'apob') val = (newUnit === 'mgdl') ? val * 100 : val / 100;
+ else if (param === 'grip') val = (newUnit === 'lbs') ? val * 2.2046 : val / 2.2046;
+ } else {
+ val = cfg.val;
+ }
+
+ const dec = (cfg.step.toString().split('.')[1] || []).length;
+ slider.value = val.toFixed(dec);
+ input.value = val.toFixed(dec);
+ attiaSyncVal(param, 'number');
+ }
+
+ function attiaUpdateOverallScore() {
+ const keys = ['ratio', 'hba1c', 'alt', 'whr', 'apob', 'grip'];
+ const activeKeys = keys.filter(k => attiaActiveState[k]);
+
+ const nEl = document.getElementById('attia-overall-number');
+ const bEl = document.getElementById('attia-overall-badge');
+ const cEl = document.getElementById('attia-overall-circle');
+ const cntEl = document.getElementById('attia-active-count');
+ const tabBadge = document.getElementById('attiaTabScoreBadge');
+
+ if (attiaIsPristine) {
+ nEl.innerText = 'XX';
+ bEl.innerText = 'Afventer input';
+ bEl.style.backgroundColor = 'rgba(1,63,88,0.12)';
+ bEl.style.color = '#013F58';
+ cEl.style.backgroundColor = '#9aa5ab';
+ cntEl.innerText = 'Indlæs en rapport eller justér tallene herunder';
+ if (tabBadge) tabBadge.textContent = '–';
+ return;
+ }
+
+ if (!activeKeys.length) {
+ nEl.innerText = '–';
+ bEl.innerText = 'Ingen data valgt';
+ bEl.style.backgroundColor = 'rgba(1,63,88,0.12)';
+ bEl.style.color = '#013F58';
+ cEl.style.backgroundColor = '#9aa5ab';
+ cntEl.innerText = 'Vælg mindst én måling herover';
+ if (tabBadge) tabBadge.textContent = '–';
+ return;
+ }
+
+ const sum = activeKeys.reduce((acc, k) => acc + attiaCardScores[k], 0);
+ const avg = Math.round(sum / activeKeys.length);
+
+ nEl.innerText = avg;
+ if (tabBadge) tabBadge.textContent = String(avg);
+ cntEl.innerText = (activeKeys.length === 6) ? 'Baseret på alle 6 målinger' : `Baseret på ${activeKeys.length} af 6 målinger`;
+
+ if (avg >= 80) {
+ bEl.innerText = 'Optimal Sundhed';
+ bEl.style.backgroundColor = 'rgba(46,111,94,0.15)';
+ bEl.style.color = '#2E6F5E';
+ cEl.style.backgroundColor = '#2E6F5E';
+ } else if (avg >= 55) {
+ bEl.innerText = 'Plads til optimering';
+ bEl.style.backgroundColor = 'rgba(249,168,37,0.22)';
+ bEl.style.color = '#7a5200';
+ cEl.style.backgroundColor = '#d48c1c';
+ } else {
+ bEl.innerText = 'Forhøjet belastning';
+ bEl.style.backgroundColor = 'rgba(158,71,66,0.15)';
+ bEl.style.color = '#9E4742';
+ cEl.style.backgroundColor = '#9E4742';
+ }
+ }
+
+ function attiaMapToScale(val, grn, yel, min, max) {
+ if (val <= grn) return 4 + Math.max(0, val - min) / ((grn - min) || 1) * 28;
+ if (val <= yel) return 32 + (val - grn) / ((yel - grn) || 1) * 33;
+ return 65 + Math.min(1, (val - yel) / ((max - yel) || 1)) * 31;
+ }
+
+ function attiaShowResult(id, stat, tit, txt, pct, isRev = false) {
+ const el = document.getElementById(id);
+ el.className = 'attia-result-box ' + stat;
+ const bar = isRev ? 'attia-scale-bar attia-scale-bar-reverse' : 'attia-scale-bar';
+ const lbls = isRev ? '<span>Lav</span><span>Moderat</span><span>Optimal</span>' : '<span>Optimal</span><span>Moderat</span><span>Forhøjet</span>';
+ el.innerHTML = `<div class="attia-result-title">${tit}</div><div class="attia-scale-wrap"><div class="attia-scale-marker" style="left:${Math.max(4, Math.min(96, pct))}%"></div><div class="${bar}"></div><div class="attia-scale-labels">${lbls}</div></div><div>${txt}</div>`;
+ }
+
+ function attiaCalcRatio() {
+ let tg = parseFloat(document.getElementById('attia-tg-input').value);
+ let hdl = parseFloat(document.getElementById('attia-hdl-input').value);
+ if (isNaN(tg) || isNaN(hdl) || hdl === 0) return;
+ if (document.getElementById('attia-tg-unit').value === 'mgdl') tg /= 88.57;
+ if (document.getElementById('attia-hdl-unit').value === 'mgdl') hdl /= 38.67;
+ const r = tg / hdl;
+ const p = attiaMapToScale(r, 0.8, 1.3, 0.2, 2.5);
+ if (r < 0.8) {
+ attiaCardScores.ratio = 100 - Math.round((r / 0.8) * 15);
+ attiaShowResult('attia-ratio-result', 'attia-green', `Optimalt: ${fmtDa(+r.toFixed(2))}`, 'Stærk indikation på god insulinfølsomhed og gunstig lipidomsætning.', p);
+ } else if (r <= 1.3) {
+ attiaCardScores.ratio = 75 - Math.round(((r - 0.8) / 0.5) * 20);
+ attiaShowResult('attia-ratio-result', 'attia-yellow', `Opmærksomhed: ${fmtDa(+r.toFixed(2))}`, 'Acceptabelt niveau, men over det forebyggende mål (< 0,80).', p);
+ } else {
+ attiaCardScores.ratio = Math.max(10, 45 - Math.round(((r - 1.3) / 1.0) * 35));
+ attiaShowResult('attia-ratio-result', 'attia-red', `Forhøjet: ${fmtDa(+r.toFixed(2))}`, 'Kan indikere nedsat insulinfølsomhed og flere små LDL-partikler – værd at fokusere på i livsstil og opfølgning.', p);
+ }
+ attiaUpdateOverallScore();
+ }
+
+ function attiaCalcHbA1c() {
+ const v = parseFloat(document.getElementById('attia-hba1c-input').value);
+ if (isNaN(v)) return;
+ const iv = (document.getElementById('attia-hba1c-unit').value === 'pct') ? (v - 2.15) * 10.929 : v;
+ const p = attiaMapToScale(iv, 34, 38, 20, 52);
+ if (iv <= 34) {
+ attiaCardScores.hba1c = 100 - Math.round(Math.max(0, (iv - 26) / 8) * 15);
+ attiaShowResult('attia-hba1c-result', 'attia-green', `Optimalt (${fmtDa(v)})`, 'Stabilt langtidsblodsukker inden for det forebyggende longevity-mål.', p);
+ } else if (iv <= 38) {
+ attiaCardScores.hba1c = 75 - Math.round(((iv - 34) / 4) * 20);
+ attiaShowResult('attia-hba1c-result', 'attia-yellow', `Moderat (${fmtDa(v)})`, 'Let forhøjet i forhold til Attias forebyggende mål – godt sted at holde øje med udviklingen over tid.', p);
+ } else {
+ attiaCardScores.hba1c = Math.max(10, 45 - Math.round(((iv - 38) / 10) * 35));
+ attiaShowResult('attia-hba1c-result', 'attia-red', `Forhøjet (${fmtDa(v)})`, 'Forhøjet langtidsblodsukker – anbefales at drøfte med din læge som del af en forebyggende indsats.', p);
+ }
+ attiaUpdateOverallScore();
+ }
+
+ function attiaCalcALT() {
+ const v = parseFloat(document.getElementById('attia-alt-input').value);
+ if (isNaN(v)) return;
+ const iv = (document.getElementById('attia-alt-unit').value === 'ukat') ? v * 60 : v;
+ const sex = document.getElementById('attia-global-sex').value;
+ const g = sex === 'female' ? 20 : 25;
+ const y = sex === 'female' ? 30 : 40;
+ const p = attiaMapToScale(iv, g, y, 10, 75);
+ if (iv <= g) {
+ attiaCardScores.alt = 100 - Math.round((iv / g) * 15);
+ attiaShowResult('attia-alt-result', 'attia-green', `Optimal (${fmtDa(v)})`, 'Roligt leverenzym-niveau inden for den skærpede kønsspecifikke grænse.', p);
+ } else if (iv <= y) {
+ attiaCardScores.alt = 75 - Math.round(((iv - g) / (y - g)) * 20);
+ attiaShowResult('attia-alt-result', 'attia-yellow', `Let forhøjet (${fmtDa(v)})`, 'Over det stramme forebyggende mål (kan også påvirkes midlertidigt af hård træning eller alkohol).', p);
+ } else {
+ attiaCardScores.alt = Math.max(10, 45 - Math.round(((iv - y) / 30) * 35));
+ attiaShowResult('attia-alt-result', 'attia-red', `Forhøjet (${fmtDa(v)})`, 'Tydeligt forhøjet i forhold til forebyggende mål – relevant at følge op på sammen med din læge.', p);
+ }
+ attiaUpdateOverallScore();
+ }
+
+ function attiaCalcWHR() {
+ const w = parseFloat(document.getElementById('attia-waist-input').value);
+ const h = parseFloat(document.getElementById('attia-hip-input').value);
+ if (isNaN(w) || isNaN(h) || h === 0) return;
+ const r = w / h;
+ const s = document.getElementById('attia-global-sex').value;
+ const g = s === 'female' ? 0.75 : 0.85;
+ const y = s === 'female' ? 0.80 : 0.90;
+ const min = s === 'female' ? 0.6 : 0.65;
+ const max = s === 'female' ? 0.95 : 1.08;
+ const p = attiaMapToScale(r, g, y, min, max);
+ if (r < g) {
+ attiaCardScores.whr = 100 - Math.round(((r - min) / (g - min)) * 15);
+ attiaShowResult('attia-whr-result', 'attia-green', `Lav risiko: ${fmtDa(+r.toFixed(2))}`, 'Gunstig fedtfordeling med lav andel visceralt bugfedt.', p);
+ } else if (r <= y) {
+ attiaCardScores.whr = 75 - Math.round(((r - g) / (y - g)) * 20);
+ attiaShowResult('attia-whr-result', 'attia-yellow', `Moderat: ${fmtDa(+r.toFixed(2))}`, 'Let øget taljemål i forhold til hofte – godt fokusområde for kost og bevægelse.', p);
+ } else {
+ attiaCardScores.whr = Math.max(10, 45 - Math.round(((r - y) / 0.15) * 35));
+ attiaShowResult('attia-whr-result', 'attia-red', `Forhøjet: ${fmtDa(+r.toFixed(2))}`, 'Øget andel visceralt fedt omkring maven, som er forbundet med lavgradig inflammation.', p);
+ }
+ attiaUpdateOverallScore();
+ }
+
+ function attiaCalcApoB() {
+ const v = parseFloat(document.getElementById('attia-apob-input').value);
+ if (isNaN(v)) return;
+ const iv = (document.getElementById('attia-apob-unit').value === 'mgdl') ? v / 100 : v;
+ const p = attiaMapToScale(iv, 0.6, 0.8, 0.3, 1.3);
+ if (iv <= 0.6) {
+ attiaCardScores.apob = 100 - Math.round((iv / 0.6) * 15);
+ attiaShowResult('attia-apob-result', 'attia-green', `Optimalt (${fmtDa(v)})`, 'Lav koncentration af aterogene partikler i blodet.', p);
+ } else if (iv <= 0.8) {
+ attiaCardScores.apob = 75 - Math.round(((iv - 0.6) / 0.2) * 20);
+ attiaShowResult('attia-apob-result', 'attia-yellow', `Moderat (${fmtDa(v)})`, 'Over Attias skrappeste longevity-mål – værd at følge over tid.', p);
+ } else {
+ attiaCardScores.apob = Math.max(10, 45 - Math.round(((iv - 0.8) / 0.5) * 35));
+ attiaShowResult('attia-apob-result', 'attia-red', `Forhøjet (${fmtDa(v)})`, 'Forhøjet partikelantal – drøft gerne en samlet vurdering af karsundhed med din læge.', p);
+ }
+ attiaUpdateOverallScore();
+ }
+
+ function attiaCalcGrip() {
+ const v = parseFloat(document.getElementById('attia-grip-input').value);
+ if (isNaN(v)) return;
+ const iv = (document.getElementById('attia-grip-unit').value === 'lbs') ? v / 2.2046 : v;
+ const s = document.getElementById('attia-global-sex').value;
+ const g = s === 'female' ? 30 : 45;
+ const y = s === 'female' ? 22 : 35;
+ let p;
+ if (iv >= g) {
+ p = 65 + Math.min(1, (iv - g) / 25) * 31;
+ attiaCardScores.grip = 85 + Math.round(Math.min(1, (iv - g) / 25) * 15);
+ attiaShowResult('attia-grip-result', 'attia-green', `Fremragende (${fmtDa(v)})`, 'Robust grebsstyrke og stærk indikator for god muskelkapacitet.', p, true);
+ } else if (iv >= y) {
+ p = 32 + ((iv - y) / (g - y)) * 33;
+ attiaCardScores.grip = 55 + Math.round(((iv - y) / (g - y)) * 25);
+ attiaShowResult('attia-grip-result', 'attia-yellow', `Gennemsnitlig (${fmtDa(v)})`, 'Solidt udgangspunkt med godt potentiale via målrettet styrketræning.', p, true);
+ } else {
+ p = 4 + (iv / y) * 28;
+ attiaCardScores.grip = Math.round((iv / y) * 45);
+ attiaShowResult('attia-grip-result', 'attia-red', `Lav styrke (${fmtDa(v)})`, 'Indikerer lavere muskelkapacitet – styrketræning og proteinindtag er et oplagt fokusområde.', p, true);
+ }
+ attiaUpdateOverallScore();
+ }
+
+ function attiaSetFieldCanonical(param, value) {
+ const select = document.getElementById('attia-' + param + '-unit');
+ select.selectedIndex = 0;
+ const cfg = attiaUnitConfigs[param][select.value];
+ const slider = document.getElementById('attia-' + param + '-slider');
+ const input = document.getElementById('attia-' + param + '-input');
+ slider.min = Math.min(cfg.min, value);
+ slider.max = Math.max(cfg.max, value);
+ slider.step = cfg.step;
+ input.step = cfg.step;
+ slider.value = value;
+ input.value = value;
+ }
+
+ function setAttiaSourcePill(cardId, text) {
+ const pill = document.getElementById('attia-src-' + cardId);
+ if (!pill) return;
+ if (text) {
+ pill.textContent = text;
+ pill.classList.add('visible');
+ } else {
+ pill.classList.remove('visible');
+ }
+ }
+
+ function syncAttiaFromPandonia(currentSet, selectedDate, allDates) {
+ const syncText = document.getElementById('attiaSyncText');
+ const attiaDateSel = document.getElementById('attiaDateSelect');
+ const resyncBtn = document.getElementById('attiaResyncBtn');
+
+ if (!currentSet || !currentSet.length || !selectedDate) {
+ attiaLastSyncedDate = null;
+ syncText.textContent = 'Ingen Pandonia-rapport indlæst endnu – du kan frit indtaste eller justere tallene manuelt herunder.';
+ attiaDateSel.style.display = 'none';
+ resyncBtn.style.display = 'none';
+ ['ratio', 'hba1c', 'alt', 'apob'].forEach(id => setAttiaSourcePill(id, ''));
+ return;
+ }
+
+ // Synkronisér dato-dropdown i Attia-fanen med hoved-dropdown
+ if (allDates && allDates.length) {
+ attiaDateSel.innerHTML = allDates.map((d, idx) =>
+ `<option value="${d}">${idx === 0 ? 'Seneste: ' : 'Måling: '}${formatDateDa(d)}</option>`
+ ).join('');
+ attiaDateSel.value = selectedDate;
+ attiaDateSel.style.display = 'inline-block';
+ resyncBtn.style.display = 'inline-flex';
+ }
+
+ const byCode = new Map(currentSet.map(r => [String(r.code || '').toUpperCase(), r]));
+ const syncedNames = [];
+ const dateLbl = formatDateDa(selectedDate);
+
+ const tgRec = byCode.get('TG');
+ const hdlRec = byCode.get('HDL');
+ if (tgRec && hdlRec && Number.isFinite(tgRec.value) && Number.isFinite(hdlRec.value)) {
+ attiaSetFieldCanonical('tg', tgRec.value);
+ attiaSetFieldCanonical('hdl', hdlRec.value);
+ attiaActiveState.ratio = true;
+ attiaApplyVisualState('ratio');
+ setAttiaSourcePill('ratio', `Fra Pandonia ${dateLbl}`);
+ syncedNames.push('TG/HDL');
+ } else {
+ setAttiaSourcePill('ratio', '');
+ }
+
+ const hba1cRec = byCode.get('HBA1C') || byCode.get('HB1AC');
+ if (hba1cRec && Number.isFinite(hba1cRec.value)) {
+ attiaSetFieldCanonical('hba1c', hba1cRec.value);
+ attiaActiveState.hba1c = true;
+ attiaApplyVisualState('hba1c');
+ setAttiaSourcePill('hba1c', `Fra Pandonia ${dateLbl}`);
+ syncedNames.push('HbA1c');
+ } else {
+ setAttiaSourcePill('hba1c', '');
+ }
+
+ const altRec = byCode.get('ALT') || byCode.get('ALAT');
+ if (altRec && Number.isFinite(altRec.value)) {
+ attiaSetFieldCanonical('alt', altRec.value);
+ attiaActiveState.alt = true;
+ attiaApplyVisualState('alt');
+ setAttiaSourcePill('alt', `Fra Pandonia ${dateLbl}`);
+ syncedNames.push('ALAT');
+ } else {
+ setAttiaSourcePill('alt', '');
+ }
+
+ const apobRec = byCode.get('APOB');
+ if (apobRec && Number.isFinite(apobRec.value)) {
+ attiaSetFieldCanonical('apob', apobRec.value);
+ attiaActiveState.apob = true;
+ attiaApplyVisualState('apob');
+ setAttiaSourcePill('apob', `Fra Pandonia ${dateLbl}`);
+ syncedNames.push('ApoB');
+ } else {
+ setAttiaSourcePill('apob', '');
+ }
+
+ if (syncedNames.length) {
+ attiaIsPristine = false;
+ attiaLastSyncedDate = selectedDate;
+ syncText.innerHTML = `<strong>Synkroniseret fra Pandonia (${dateLbl}):</strong> ${syncedNames.join(', ')} er udfyldt automatisk. Supplér gerne med Talje-hofte og Håndgrebsstyrke.`;
+ } else {
+ syncText.textContent = `Målingen fra ${dateLbl} indeholdt ingen af de direkte Attia-blodmarkører – indtast eller justér tallene manuelt.`;
+ }
+
+ attiaCalcRatio();
+ attiaCalcHbA1c();
+ attiaCalcALT();
+ attiaCalcWHR();
+ attiaCalcApoB();
+ attiaCalcGrip();
+ attiaUpdateOverallScore();
+ }
+
+ function attiaResetAll() {
+ attiaIsPristine = true;
+ document.getElementById('attia-global-sex').value = 'male';
+ document.getElementById('attia-fig-male').style.display = 'block';
+ document.getElementById('attia-fig-female').style.display = 'none';
+
+ ['tg', 'hdl', 'hba1c', 'alt', 'waist', 'hip', 'apob', 'grip'].forEach(p => {
+ const select = document.getElementById('attia-' + p + '-unit');
+ select.selectedIndex = 0;
+ const cfg = attiaUnitConfigs[p][select.value];
+ const slider = document.getElementById('attia-' + p + '-slider');
+ const input = document.getElementById('attia-' + p + '-input');
+ slider.min = cfg.min; slider.max = cfg.max; slider.step = cfg.step; slider.value = cfg.val;
+ input.step = cfg.step; input.value = cfg.val;
+ });
+
+ attiaActiveState.ratio = true;
+ attiaActiveState.hba1c = true;
+ attiaActiveState.alt = true;
+ attiaActiveState.whr = true;
+ attiaActiveState.apob = false;
+ attiaActiveState.grip = false;
+ ['ratio', 'hba1c', 'alt', 'whr', 'apob', 'grip'].forEach(attiaApplyVisualState);
+ ['ratio', 'hba1c', 'alt', 'apob'].forEach(id => setAttiaSourcePill(id, ''));
+
+ try { localStorage.removeItem(ATTIA_STORAGE_KEY); } catch (_) {}
+
+ attiaCalcRatio(); attiaCalcHbA1c(); attiaCalcALT(); attiaCalcWHR(); attiaCalcApoB(); attiaCalcGrip();
+ attiaUpdateOverallScore();
+ }
+
+ document.getElementById('attiaDateSelect').addEventListener('change', (e) => {
+ const mainDateSel = document.getElementById('dateSelect');
+ mainDateSel.value = e.target.value;
+ renderDashboard();
+ });
+
+ document.getElementById('attiaResyncBtn').addEventListener('click', () => {
+ renderDashboard();
+ showStatus('Attia-beregneren er gensynkroniseret med valgte Pandonia-måling.');
+ });
+
+ // Klargør Attia-modulet ved opstart (før Pandonia-data evt. overskriver blodtal)
+ attiaResetAll();
+ attiaLoadPhysicalState();
+ ['ratio', 'hba1c', 'alt', 'whr', 'apob', 'grip'].forEach(attiaApplyVisualState);
+ attiaCalcWHR();
+ attiaCalcGrip();
 
  // Initialisering ved sideindlæsning: hent gemte datasæt og start automatisk med det seneste datasæt
  loadSavedDatasetsFromStorage();
