@@ -2584,6 +2584,85 @@
  return { state: 'neutral', symbol: '&#9679;', diff: rawDiff, label: 'Stabilt inden for optimalt interval' };
  }
 
+ // Pandonia SD & Penalization opslagstabeller (fra Pandonia-Biomarkers-MWH-290725.xlsx)
+ const PANDONIA_W1_TABLE = [
+ [0.0, 0.500], [0.5, 0.517], [1.0, 0.533], [1.5, 0.550], [2.0, 0.567],
+ [2.5, 0.583], [3.0, 0.600], [4.0, 0.617], [5.0, 0.633], [6.0, 0.650],
+ [7.0, 0.800]
+ ];
+
+ const PANDONIA_PEN_TABLE = [
+ [0.0, 1.0], [1.0, 1.0], [2.0, 1.0], [3.0, 1.1], [3.3, 1.5],
+ [3.6, 1.2], [3.9, 1.5], [4.2, 1.75], [4.5, 2.0], [4.8, 2.25],
+ [5.1, 3.0], [5.4, 3.33]
+ ];
+
+ const PANDONIA_SCORE_TABLE = [
+ [0.0, 100], [0.3, 100], [0.6, 99], [0.9, 98], [1.0, 97],
+ [2.0, 94], [3.0, 92], [3.3, 90], [3.6, 85], [3.9, 70],
+ [4.2, 65], [5.0, 60], [5.5, 50], [5.7, 40], [6.0, 30]
+ ];
+
+ // Tilvalgsmarkører (PSA, thyroid, ekstra hormoner) som holdes ude af Signaling-aksens score, når kernemarkører findes
+ const SIGNALING_ADDON_CODES = new Set(['PSA', 'TSH', 'FT4', 'T3', 'TPOAB', 'SHBG', 'FT']);
+
+ function pandoniaVLookup(val, table) {
+ let res = table[0][1];
+ for (let i = 0; i < table.length; i++) {
+ if (val >= table[i][0]) res = table[i][1];
+ else break;
+ }
+ return res;
+ }
+
+ function computePandoniaMarkerScore(r) {
+ const hasRef = Number.isFinite(r.refMin) && Number.isFinite(r.refMax) && r.refMax > r.refMin;
+ const hasOpt = Number.isFinite(r.optMin) && Number.isFinite(r.optMax) && r.optMax > r.optMin;
+
+ if (!Number.isFinite(r.value) || (!hasRef && !hasOpt)) {
+ return { score: 95, penalization: 1.0, numSd: 0 };
+ }
+
+ const oMin = hasOpt ? r.optMin : r.refMin;
+ const oMax = hasOpt ? r.optMax : r.refMax;
+ const rMin = hasRef ? r.refMin : oMin;
+ const rMax = hasRef ? r.refMax : oMax;
+
+ const muOpt = (oMin + oMax) / 2;
+ const sdOpt = (oMax - oMin) / 4;
+ const muRef = (rMin + rMax) / 2;
+ const sdRef = (rMax - rMin) / 4;
+
+ const nSdOpt = sdOpt > 0 ? Math.abs(muOpt - muRef) / sdOpt : 0;
+ const w1 = pandoniaVLookup(nSdOpt, PANDONIA_W1_TABLE);
+ const w2 = 1 - w1;
+ const sdComp = w1 * sdOpt + w2 * sdRef;
+
+ const numSd = sdComp > 0 ? Math.abs(muOpt - r.value) / sdComp : 0;
+ const penalization = pandoniaVLookup(numSd, PANDONIA_PEN_TABLE);
+ const score = pandoniaVLookup(numSd, PANDONIA_SCORE_TABLE);
+
+ return { score, penalization, numSd };
+ }
+
+ function computeAxisScoreFromRecords(items, axisId) {
+ if (!items || !items.length) return null;
+ let scoredItems = items;
+ if (axisId === 'Signaling') {
+ const coreItems = items.filter(r => !SIGNALING_ADDON_CODES.has(String(r.code || '').toUpperCase()));
+ if (coreItems.length > 0) scoredItems = coreItems;
+ }
+ let sumWeighted = 0;
+ let sumPen = 0;
+ for (const r of scoredItems) {
+ const ev = evaluateMarker(r);
+ const pen = Number.isFinite(ev.penalization) ? ev.penalization : 1.0;
+ sumWeighted += ev.score * pen;
+ sumPen += pen;
+ }
+ return sumPen > 0 ? Math.round(sumWeighted / sumPen) : null;
+ }
+
  function evaluateMarker(r, prevVal = NaN) {
  const hasRef = Number.isFinite(r.refMin) || Number.isFinite(r.refMax);
  const hasOpt = Number.isFinite(r.optMin) || Number.isFinite(r.optMax);
@@ -2612,19 +2691,18 @@
  optWidth = Math.max(2, toPct(oMax) - optLeft);
  }
 
+ const { score, penalization, numSd } = computePandoniaMarkerScore(r);
+
  if (hasRef && ((Number.isFinite(r.refMin) && r.value < r.refMin) || (Number.isFinite(r.refMax) && r.value > r.refMax))) {
  const dir = (Number.isFinite(r.refMin) && r.value < r.refMin) ? 'Under reference' : 'Over reference';
- const dist = (Number.isFinite(r.refMin) && r.value < r.refMin) ? (r.refMin - r.value) / span : (r.value - r.refMax) / span;
- const score = Math.max(40, Math.round(72 - Math.min(dist, 1) * 32));
- return { status: 'out', label: dir, score, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
+ return { status: 'out', label: dir, score, penalization, numSd, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
  }
 
  if (hasOpt && ((Number.isFinite(r.optMin) && r.value < r.optMin) || (Number.isFinite(r.optMax) && r.value > r.optMax))) {
- const score = 84;
- return { status: 'ref', label: 'Inden for klinisk ref.', score, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
+ return { status: 'ref', label: 'Inden for klinisk ref.', score, penalization, numSd, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
  }
 
- return { status: 'opt', label: hasOpt ? 'Optimal' : 'Inden for reference', score: 98, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
+ return { status: 'opt', label: hasOpt ? 'Optimal' : 'Inden for reference', score, penalization, numSd, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
  }
 
  // =========================================================================
@@ -3196,12 +3274,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  const scores = {};
  for (const ax of AXES) {
  const items = recordsForDate.filter(r => r.axis === ax.id);
- if (!items.length) {
- scores[ax.id] = null;
- } else {
- const avg = items.reduce((sum, r) => sum + evaluateMarker(r).score, 0) / items.length;
- scores[ax.id] = Math.round(avg);
- }
+ scores[ax.id] = computeAxisScoreFromRecords(items, ax.id);
  }
  const valid = Object.values(scores).filter(v => v !== null);
  const overall = valid.length ? Math.round(valid.reduce((a, b) => a + b, 0) / valid.length) : null;
@@ -3540,7 +3613,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  // Områdescore for valgt dato + delta mod forrige dato
  const axScoreNow = curAxis.scores[axisId] !== undefined
  ? curAxis.scores[axisId]
- : Math.round(items.reduce((s, r) => s + evaluateMarker(r).score, 0) / items.length);
+ : computeAxisScoreFromRecords(items, axisId);
  const axScorePrev = (prevAxis && prevAxis.scores[axisId] !== undefined) ? prevAxis.scores[axisId] : null;
  let scoreBadgeHtml = '';
  if (axScoreNow !== null && Number.isFinite(axScoreNow)) {
@@ -3729,8 +3802,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
 
  const points = ascDates.map(d => {
  const recs = allRecords.filter(r => r.date === d && r.axis === axisId);
- if (!recs.length) return null;
- return Math.round(recs.reduce((sum, r) => sum + evaluateMarker(r).score, 0) / recs.length);
+ return computeAxisScoreFromRecords(recs, axisId);
  });
 
  const pointRadii = ascDates.map(d => d === selectedDate ? 6 : 4);
