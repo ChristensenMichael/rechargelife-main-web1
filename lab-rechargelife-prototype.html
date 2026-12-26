@@ -1455,6 +1455,100 @@
   color: var(--muted);
 }
 
+
+/* Biologisk alder (PhenoAge) & TyG-indeks kort i Tab 1 */
+#longevityCard {
+ display: none;
+}
+
+.longevity-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 16px;
+ margin-top: 12px;
+}
+
+@media (max-width: 780px) {
+ .longevity-grid { grid-template-columns: 1fr; }
+}
+
+.longevity-tile {
+ background: var(--sand-light);
+ border: 1px solid rgba(148, 133, 123, 0.28);
+ border-radius: 12px;
+ padding: 16px 18px;
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+}
+
+.longevity-tile-head {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+}
+
+.longevity-tile-head h3 {
+ font-size: 1.22rem;
+ color: var(--petrol);
+ margin: 0;
+}
+
+.longevity-age-form {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ font-size: 0.8rem;
+ color: var(--muted);
+}
+
+.longevity-age-input {
+ width: 64px;
+ padding: 4px 8px;
+ border-radius: 999px;
+ border: 1px solid rgba(1, 63, 88, 0.4);
+ font-family: 'Inter', sans-serif;
+ font-size: 0.84rem;
+ font-weight: 600;
+ color: var(--petrol);
+ background: var(--white);
+ text-align: center;
+}
+
+.longevity-main-row {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: baseline;
+ gap: 10px 14px;
+}
+
+.longevity-big-val {
+ font-family: 'Belleza', serif;
+ font-size: 2.3rem;
+ line-height: 1;
+ color: var(--petrol);
+}
+
+.longevity-big-unit {
+ font-size: 0.9rem;
+ color: var(--muted);
+ margin-left: 3px;
+}
+
+.longevity-desc {
+ font-size: 0.82rem;
+ color: var(--muted);
+ margin: 0;
+ line-height: 1.45;
+}
+
+.longevity-meta {
+ font-size: 0.76rem;
+ color: var(--muted-soft);
+}
+
 /* Lokal bloddata-analyse (RechargeLife Analyse) */
 #analysisCard {
   display: none;
@@ -1953,6 +2047,7 @@
 
 .attia-card input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
+  appearance: none;
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -2262,6 +2357,49 @@
  </div>
  </section>
 
+ <!-- Biologisk alder (PhenoAge) & TyG-indeks (100 % lokalt fra Pandonia-tal) -->
+ <section class="card" id="longevityCard">
+ <div class="controls-bar" style="margin-bottom:4px;">
+ <div>
+ <h2 class="section-title">Biologisk alder &amp; Longevity-indeks</h2>
+ <p class="section-desc" id="longevitySubtitle" style="margin-bottom:0;">Beregnes automatisk fra dine Pandonia-blodtal – uden ekstra prøver.</p>
+ </div>
+ </div>
+ <div class="longevity-grid">
+ <div class="longevity-tile">
+ <div class="longevity-tile-head">
+ <h3>PhenoAge (Biologisk alder)</h3>
+ <label class="longevity-age-form no-print">
+ Din alder:
+ <input type="number" id="phenoAgeInput" class="longevity-age-input" min="18" max="110" step="1" placeholder="år" />
+ år
+ </label>
+ </div>
+ <div class="longevity-main-row" id="phenoMainRow">
+ <span class="longevity-big-val">–</span>
+ </div>
+ <p class="longevity-desc" id="phenoDesc">
+ Morgan Levines validerede algoritme ud fra 9 standard-blodmarkører (ALB, Crea, GLU, CRP, LYMP%, MCV, RDW-CV, ALP, WBC) og kronologisk alder.
+ </p>
+ <div class="longevity-meta" id="phenoMeta"></div>
+ </div>
+
+ <div class="longevity-tile">
+ <div class="longevity-tile-head">
+ <h3>TyG-indeks (Insulinfølsomhed)</h3>
+ <span class="status-chip opt" id="tygStatusChip" style="margin-top:0;">Afventer data</span>
+ </div>
+ <div class="longevity-main-row" id="tygMainRow">
+ <span class="longevity-big-val">–</span>
+ </div>
+ <p class="longevity-desc" id="tygDesc">
+ Triglycerid-Glukose-indeks: ln(TG [mg/dL] &times; Glukose [mg/dL] / 2). Et stærkt valideret mål for metabolisk fleksibilitet og insulinfølsomhed (mål: &lt; 8,5).
+ </p>
+ <div class="longevity-meta" id="tygMeta"></div>
+ </div>
+ </div>
+ </section>
+
  <!-- RechargeLife Analyse (100 % lokal analyse af bloddata) -->
  <section class="card" id="analysisCard">
  <div class="controls-bar" style="margin-bottom:6px;">
@@ -2366,6 +2504,8 @@
  <div class="attia-toggle-btn" id="attia-btn-whr" onclick="attiaToggleCard('whr')"><div class="dot"></div> Talje-Hofte-Ratio</div>
  <div class="attia-toggle-btn" id="attia-btn-apob" onclick="attiaToggleCard('apob')"><div class="dot"></div> ApoB</div>
  <div class="attia-toggle-btn" id="attia-btn-grip" onclick="attiaToggleCard('grip')"><div class="dot"></div> Håndgrebsstyrke</div>
+ <div class="attia-toggle-btn" id="attia-btn-bri" onclick="attiaToggleCard('bri')"><div class="dot"></div> BRI &amp; Talje-højde (WHtR)</div>
+ <div class="attia-toggle-btn" id="attia-btn-tyg" onclick="attiaToggleCard('tyg')"><div class="dot"></div> TyG-indeks</div>
  </div>
  <div class="btn-row">
  <button type="button" class="btn btn-danger btn-sm" onclick="attiaResetAll()">Nulstil beregner</button>
@@ -2559,6 +2699,70 @@
  <div id="attia-grip-result" class="attia-result-box"></div>
  </div>
  </div>
+
+ <!-- KORT 7: BRI & Talje-højde-ratio (WHtR) -->
+ <div class="attia-card" id="attia-card-bri" onclick="attiaHandleCardClick(event, 'bri')">
+ <div class="attia-card-head">
+ <h2>BRI &amp; Talje-højde (WHtR)<span class="attia-card-sub">Moderne afløser for BMI (visceralt fedt)</span></h2>
+ <span class="attia-source-pill" id="attia-src-bri">Gemt lokalt</span>
+ </div>
+ <div class="attia-card-content">
+ <p class="attia-card-desc">I modsætning til BMI skelner <strong>Talje-højde-ratio (WHtR)</strong> og <strong>Body Roundness Index (BRI)</strong> langt bedre mellem muskelmasse og visceralt bugfedt. Tommelfingerregel: hold taljen under halvdelen af din højde (&lt; 0,50).</p>
+ <div class="attia-input-group">
+ <label for="attia-height-input">Højde:</label>
+ <input type="range" id="attia-height-slider" min="140" max="215" step="0.5" value="180" oninput="attiaSyncVal('height', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-height-input" step="0.5" value="180" oninput="attiaSyncVal('height', 'number')">
+ <select id="attia-height-unit" onchange="attiaHandleUnitChange('height', this.value)">
+ <option value="cm">cm</option><option value="inch">tommer</option>
+ </select>
+ </div>
+ </div>
+ <div class="attia-input-group">
+ <label for="attia-waist2-input">Taljemål (synkroniseret med Talje-hofte):</label>
+ <input type="range" id="attia-waist2-slider" min="50" max="130" step="0.5" value="82" oninput="attiaSyncVal('waist2', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-waist2-input" step="0.5" value="82" oninput="attiaSyncVal('waist2', 'number')">
+ <select id="attia-waist2-unit" onchange="attiaHandleUnitChange('waist2', this.value)">
+ <option value="cm">cm</option><option value="inch">tommer</option>
+ </select>
+ </div>
+ </div>
+ <div id="attia-bri-result" class="attia-result-box"></div>
+ </div>
+ </div>
+
+ <!-- KORT 8: TyG-indeks -->
+ <div class="attia-card" id="attia-card-tyg" onclick="attiaHandleCardClick(event, 'tyg')">
+ <div class="attia-card-head">
+ <h2>TyG-indeks<span class="attia-card-sub">Triglycerid &times; Faste-glukose</span></h2>
+ <span class="attia-source-pill" id="attia-src-tyg">Fra Pandonia</span>
+ </div>
+ <div class="attia-card-content">
+ <p class="attia-card-desc">Et veldokumenteret og følsomt surrogatmål for insulinresistens, når faste-insulin ikke er målt. Udfyldes automatisk fra Pandonia (TG og GLU).</p>
+ <div class="attia-input-group">
+ <label for="attia-tygtg-input">Triglycerid (TG):</label>
+ <input type="range" id="attia-tygtg-slider" min="0.20" max="3.00" step="0.01" value="0.68" oninput="attiaSyncVal('tygtg', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-tygtg-input" step="0.01" value="0.68" oninput="attiaSyncVal('tygtg', 'number')">
+ <select id="attia-tygtg-unit" onchange="attiaHandleUnitChange('tygtg', this.value)">
+ <option value="mmol">mmol/L</option><option value="mgdl">mg/dL</option>
+ </select>
+ </div>
+ </div>
+ <div class="attia-input-group">
+ <label for="attia-tygglu-input">Faste-glukose (GLU):</label>
+ <input type="range" id="attia-tygglu-slider" min="3.00" max="9.00" step="0.05" value="4.94" oninput="attiaSyncVal('tygglu', 'slider')">
+ <div class="attia-input-row">
+ <input type="number" id="attia-tygglu-input" step="0.05" value="4.94" oninput="attiaSyncVal('tygglu', 'number')">
+ <select id="attia-tygglu-unit" onchange="attiaHandleUnitChange('tygglu', this.value)">
+ <option value="mmol">mmol/L</option><option value="mgdl">mg/dL</option>
+ </select>
+ </div>
+ </div>
+ <div id="attia-tyg-result" class="attia-result-box"></div>
+ </div>
+ </div>
  </div>
 
  <div class="analysis-disclaimer" style="margin-top:18px;">
@@ -2740,6 +2944,10 @@
  { code: 'WBC', value: 3.91, unit: '10^9/L', optMin: 3.6, optMax: 6.0, refMin: 3.5, refMax: 10.0, date: '2026-06-11' },
  { code: 'LYMP%', value: 51.8, unit: '%', optMin: 25, optMax: 40, refMin: 25, refMax: 45, date: '2026-06-11' },
  { code: 'Crea', value: 106.08, unit: 'µmol/L', optMin: 75.1, optMax: 97.2, refMin: 60, refMax: 105, date: '2026-06-11' },
+ { code: 'ALB', value: 42.5, unit: 'g/L', optMin: 40.0, optMax: 49.0, refMin: 36.0, refMax: 49.0, date: '2026-06-11' },
+ { code: 'ALP', value: 56.5, unit: 'U/L', optMin: 45.0, optMax: 100.0, refMin: 35.0, refMax: 105.0, date: '2026-06-11' },
+ { code: 'MCV', value: 93.4, unit: 'fL', optMin: 80.0, optMax: 100.0, refMin: 80.0, refMax: 100.0, date: '2026-06-11' },
+ { code: 'RDW-CV', value: 12.7, unit: '%', optMin: 11.7, optMax: 13.0, refMin: 11.7, refMax: 15.0, date: '2026-06-11' },
  { code: 'BUN', value: 6.07, unit: 'mmol/L', optMin: 3.57, optMax: 5.36, refMin: 3.5, refMax: 8.1, date: '2026-06-11' },
 
  // 2026-07-02
@@ -2759,6 +2967,10 @@
  { code: 'WBC', value: 3.44, unit: '10^9/L', optMin: 3.6, optMax: 6.0, refMin: 3.5, refMax: 10.0, date: '2026-07-02' },
  { code: 'LYMP%', value: 54.9, unit: '%', optMin: 25, optMax: 40, refMin: 25, refMax: 45, date: '2026-07-02' },
  { code: 'Crea', value: 106.08, unit: 'µmol/L', optMin: 75.1, optMax: 97.2, refMin: 60, refMax: 105, date: '2026-07-02' },
+ { code: 'ALB', value: 42.0, unit: 'g/L', optMin: 40.0, optMax: 49.0, refMin: 36.0, refMax: 49.0, date: '2026-07-02' },
+ { code: 'ALP', value: 53.5, unit: 'U/L', optMin: 45.0, optMax: 100.0, refMin: 35.0, refMax: 105.0, date: '2026-07-02' },
+ { code: 'MCV', value: 92.4, unit: 'fL', optMin: 80.0, optMax: 100.0, refMin: 80.0, refMax: 100.0, date: '2026-07-02' },
+ { code: 'RDW-CV', value: 12.7, unit: '%', optMin: 11.7, optMax: 13.0, refMin: 11.7, refMax: 15.0, date: '2026-07-02' },
  { code: 'BUN', value: 5.71, unit: 'mmol/L', optMin: 3.57, optMax: 5.36, refMin: 3.5, refMax: 8.1, date: '2026-07-02' },
 
  // 2026-08-19
@@ -2778,6 +2990,10 @@
  { code: 'WBC', value: 3.36, unit: '10^9/L', optMin: 3.6, optMax: 6.0, refMin: 3.5, refMax: 10.0, date: '2026-08-19' },
  { code: 'LYMP%', value: 51.3, unit: '%', optMin: 25, optMax: 40, refMin: 25, refMax: 45, date: '2026-08-19' },
  { code: 'Crea', value: 114.92, unit: 'µmol/L', optMin: 75.1, optMax: 97.2, refMin: 60, refMax: 105, date: '2026-08-19' },
+ { code: 'ALB', value: 45.5, unit: 'g/L', optMin: 40.0, optMax: 49.0, refMin: 36.0, refMax: 49.0, date: '2026-08-19' },
+ { code: 'ALP', value: 51.0, unit: 'U/L', optMin: 45.0, optMax: 100.0, refMin: 35.0, refMax: 105.0, date: '2026-08-19' },
+ { code: 'MCV', value: 92.5, unit: 'fL', optMin: 80.0, optMax: 100.0, refMin: 80.0, refMax: 100.0, date: '2026-08-19' },
+ { code: 'RDW-CV', value: 12.8, unit: '%', optMin: 11.7, optMax: 13.0, refMin: 11.7, refMax: 15.0, date: '2026-08-19' },
  { code: 'BUN', value: 6.78, unit: 'mmol/L', optMin: 3.57, optMax: 5.36, refMin: 3.5, refMax: 8.1, date: '2026-08-19' }
  ];
 
@@ -2813,6 +3029,180 @@
  const el = document.getElementById('rlLoader');
  if (el) el.classList.remove('active');
  }
+
+ 
+ const AGE_STORAGE_KEY = 'rechargelife_lab_age_v1';
+
+ function getStoredAge() {
+ try {
+ const v = parseFloat(localStorage.getItem(AGE_STORAGE_KEY));
+ return (Number.isFinite(v) && v >= 18 && v <= 110) ? v : null;
+ } catch (_) { return null; }
+ }
+
+ function setStoredAge(val) {
+ try {
+ if (Number.isFinite(val) && val >= 18 && val <= 110) {
+ localStorage.setItem(AGE_STORAGE_KEY, String(val));
+ } else {
+ localStorage.removeItem(AGE_STORAGE_KEY);
+ }
+ } catch (_) {}
+ }
+
+ // Morgan Levine (2018) PhenoAge beregnet fra 9 standard-blodmarkører + kronologisk alder
+ function computePhenoAgeForSet(records, ageYears) {
+ if (!records || !records.length) return { ok: false, missing: ['Alle 9 markører'] };
+ const byCode = new Map(records.map(r => [String(r.code || '').toUpperCase(), r.value]));
+ const req = [
+ { keys: ['ALB'], label: 'ALB' },
+ { keys: ['CREA'], label: 'Crea' },
+ { keys: ['GLU'], label: 'GLU' },
+ { keys: ['CRP', 'HS-CRP'], label: 'CRP' },
+ { keys: ['LYMP%'], label: 'LYMP%' },
+ { keys: ['MCV'], label: 'MCV' },
+ { keys: ['RDW-CV', 'RDW'], label: 'RDW-CV' },
+ { keys: ['ALP'], label: 'ALP' },
+ { keys: ['WBC'], label: 'WBC' }
+ ];
+ const vals = {};
+ const missing = [];
+ for (const item of req) {
+ let found = NaN;
+ for (const k of item.keys) {
+ if (byCode.has(k) && Number.isFinite(byCode.get(k))) {
+ found = byCode.get(k);
+ break;
+ }
+ }
+ if (!Number.isFinite(found)) missing.push(item.label);
+ else vals[item.label] = found;
+ }
+ if (missing.length) return { ok: false, missing };
+ if (!Number.isFinite(ageYears) || ageYears < 18 || ageYears > 110) {
+ return { ok: false, missing: [], needsAge: true };
+ }
+
+ // CRP i Levine-formlen er mg/dL (Pandonia bruger mg/L -> divider med 10, min 0.01 mg/dL)
+ const crpMgDl = Math.max(0.01, vals['CRP'] / 10.0);
+ const xb = -19.9067
+ - 0.0336 * vals['ALB']
+ + 0.0095 * vals['Crea']
+ + 0.1953 * vals['GLU']
+ + 0.0954 * Math.log(crpMgDl)
+ - 0.0120 * vals['LYMP%']
+ + 0.0268 * vals['MCV']
+ + 0.3306 * vals['RDW-CV']
+ + 0.00188 * vals['ALP']
+ + 0.0554 * vals['WBC']
+ + 0.0804 * ageYears;
+
+ const M = 1 - Math.exp((-1.51714 * Math.exp(xb)) / 0.0076927);
+ if (!(M > 0 && M < 1)) return { ok: false, missing: [] };
+ const phenoAge = 141.50225 + (Math.log(-0.00553 * Math.log(1 - M)) / 0.090165);
+ if (!Number.isFinite(phenoAge)) return { ok: false, missing: [] };
+ return { ok: true, phenoAge: +phenoAge.toFixed(1), diff: +(phenoAge - ageYears).toFixed(1) };
+ }
+
+ function computeTyGForSet(records) {
+ if (!records || !records.length) return null;
+ const byCode = new Map(records.map(r => [String(r.code || '').toUpperCase(), r.value]));
+ const tg = byCode.get('TG');
+ const glu = byCode.get('GLU');
+ if (!Number.isFinite(tg) || !Number.isFinite(glu) || tg <= 0 || glu <= 0) return null;
+ const tyg = Math.log((tg * 88.57) * (glu * 18.018) / 2.0);
+ return Number.isFinite(tyg) ? { tyg: +tyg.toFixed(2), tg, glu } : null;
+ }
+
+ function renderLongevityCard(currentSet, olderSet, selectedDate, olderDate) {
+ const card = document.getElementById('longevityCard');
+ if (!card) return;
+ if (!currentSet || !currentSet.length) {
+ card.style.display = 'none';
+ return;
+ }
+ card.style.display = 'block';
+ document.getElementById('longevitySubtitle').textContent =
+ `Beregnet automatisk fra målingen ${formatDateDa(selectedDate)} – 100 % lokalt i browseren.`;
+
+ // 1. PhenoAge
+ const ageInput = document.getElementById('phenoAgeInput');
+ const ageVal = parseFloat(ageInput.value);
+ const phenoRes = computePhenoAgeForSet(currentSet, ageVal);
+ const phenoMain = document.getElementById('phenoMainRow');
+ const phenoMeta = document.getElementById('phenoMeta');
+
+ if (phenoRes.ok) {
+ const diff = phenoRes.diff;
+ let chipCls = 'opt';
+ let chipTxt = '';
+ if (diff <= -1.0) {
+ chipCls = 'opt';
+ chipTxt = `${fmtDa(Math.abs(diff))} år yngre end kalenderalder`;
+ } else if (diff <= 1.5) {
+ chipCls = 'ref';
+ chipTxt = `På niveau med kalenderalder (${diff >= 0 ? '+' : ''}${fmtDa(diff)} år)`;
+ } else {
+ chipCls = 'out';
+ chipTxt = `+${fmtDa(diff)} år over kalenderalder`;
+ }
+ phenoMain.innerHTML =
+ `<div><span class="longevity-big-val">${fmtDa(phenoRes.phenoAge)}</span><span class="longevity-big-unit">år</span></div>` +
+ `<span class="status-chip ${chipCls}" style="margin-top:0;">${chipTxt}</span>`;
+
+ if (olderDate && olderSet && olderSet.length) {
+ const prevPheno = computePhenoAgeForSet(olderSet, ageVal);
+ if (prevPheno.ok) {
+ const delta = +(phenoRes.phenoAge - prevPheno.phenoAge).toFixed(1);
+ const dir = delta < 0 ? `fald på ${fmtDa(Math.abs(delta))} år` : (delta > 0 ? `stigning på +${fmtDa(delta)} år` : 'uændret');
+ phenoMeta.textContent = `Forrige måling (${formatDateDa(olderDate)}): ${fmtDa(prevPheno.phenoAge)} år (${dir}).`;
+ } else {
+ phenoMeta.textContent = 'Alle 9 PhenoAge-markører fundet i den valgte måling.';
+ }
+ } else {
+ phenoMeta.textContent = 'Alle 9 PhenoAge-markører fundet i den valgte måling.';
+ }
+ } else if (phenoRes.needsAge) {
+ phenoMain.innerHTML = `<span class="longevity-big-val" style="color:var(--muted-soft);">–</span><span class="status-chip ref" style="margin-top:0;">Indtast din alder ovenfor</span>`;
+ phenoMeta.textContent = 'Alle 9 nødvendige blodmarkører er klar – indtast blot din kronologiske alder i feltet.';
+ } else {
+ phenoMain.innerHTML = `<span class="longevity-big-val" style="color:var(--muted-soft);">–</span><span class="status-chip ref" style="margin-top:0;">Mangler markører</span>`;
+ phenoMeta.textContent = `Mangler følgende markører for at beregne PhenoAge: ${phenoRes.missing.join(', ')}.`;
+ }
+
+ // 2. TyG-indeks
+ const tygRes = computeTyGForSet(currentSet);
+ const tygMain = document.getElementById('tygMainRow');
+ const tygChip = document.getElementById('tygStatusChip');
+ const tygMeta = document.getElementById('tygMeta');
+
+ if (tygRes) {
+ let cls = 'opt', lbl = 'Optimal (< 8,5)';
+ if (tygRes.tyg >= 8.8) { cls = 'out'; lbl = 'Forhøjet (≥ 8,8)'; }
+ else if (tygRes.tyg >= 8.5) { cls = 'ref'; lbl = 'Opmærksomhed (8,5–8,8)'; }
+
+ tygChip.className = `status-chip ${cls}`;
+ tygChip.textContent = lbl;
+ tygMain.innerHTML = `<div><span class="longevity-big-val">${fmtDa(tygRes.tyg)}</span><span class="longevity-big-unit">indeks</span></div>`;
+
+ const parts = [`TG: ${fmtDa(tygRes.tg)} mmol/L · GLU: ${fmtDa(tygRes.glu)} mmol/L`];
+ if (olderDate && olderSet && olderSet.length) {
+ const prevTyg = computeTyGForSet(olderSet);
+ if (prevTyg) {
+ const d = +(tygRes.tyg - prevTyg.tyg).toFixed(2);
+ const s = d > 0 ? `+${fmtDa(d)}` : fmtDa(d);
+ parts.push(`Forrige (${formatDateDa(olderDate)}): ${fmtDa(prevTyg.tyg)} (${s})`);
+ }
+ }
+ tygMeta.textContent = parts.join(' · ');
+ } else {
+ tygChip.className = 'status-chip ref';
+ tygChip.textContent = 'Mangler TG / GLU';
+ tygMain.innerHTML = `<span class="longevity-big-val" style="color:var(--muted-soft);">–</span>`;
+ tygMeta.textContent = 'Kræver både Triglycerider (TG) og Glukose (GLU) i målingen.';
+ }
+ }
+
 
  function renderAnalysis(currentSet, prevRecordByCode, curAxis, selectedDate, olderDate) {
  const card = document.getElementById('analysisCard');
@@ -3294,7 +3684,15 @@
  if (!str) return { min: null, max: null };
  const s = String(str).trim().replace(/,/g, '.');
  const m = s.match(/([\d.]+)\s*[-–—]\s*([\d.]+)/);
- if (m) return { min: parseFloat(m[1]), max: parseFloat(m[2]) };
+ if (m) {
+ let rMin = parseFloat(m[1]);
+ let rMax = parseFloat(m[2]);
+ if (Number.isFinite(rMin) && Number.isFinite(rMax) && rMin > rMax) {
+ if (rMin / 10 <= rMax) rMin = +(rMin / 10).toFixed(3);
+ else if (rMin / 100 <= rMax) rMin = +(rMin / 100).toFixed(3);
+ }
+ return { min: rMin, max: rMax };
+ }
  const lt = s.match(/^[<≤]\s*([\d.]+)/);
  if (lt) return { min: 0, max: parseFloat(lt[1]) };
  const gt = s.match(/^[>≥]\s*([\d.]+)/);
@@ -3338,6 +3736,7 @@
  unit = unit
  .replace(/%9/g, '%')
  .replace(/^\s*pct\.?\s*$/i, '%')
+ .replace(/(?:h|u|µ|μ)\s*m?mol\s*\/\s*l/gi, 'µmol/L')
  .replace(/umol/gi, 'µmol')
  .replace(/10\s*\^\s*9\/L/i, '10^9/L')
  .replace(/10\s*\^\s*12\/L/i, '10^12/L');
@@ -3623,8 +4022,47 @@
  // =========================================================================
  // PANDONIA PDF-PARSER + TABEL-MAPPER (CSV / Excel / Google Sheets)
  // =========================================================================
-function parsePandoniaTableFromItems(items, opts = {}) {
- const { yAscending = false, rowTol = 5 } = opts;
+function fixOcrDecimalIfNeeded(rawVal, val, opt, ref) {
+ if (!Number.isFinite(val)) return { value: val, corrected: false };
+ // Ret kun hvis OCR-teksten mangler decimaltegn (. eller ,)
+ if (/[.,]/.test(String(rawVal || ''))) return { value: val, corrected: false };
+
+ const rMin = Number.isFinite(ref.min) ? ref.min : (Number.isFinite(opt.min) ? opt.min : null);
+ const rMax = Number.isFinite(ref.max) ? ref.max : (Number.isFinite(opt.max) ? opt.max : null);
+ if (!Number.isFinite(rMax) || rMax <= 0) return { value: val, corrected: false };
+
+ // Hvis værdien allerede er i et plausibelt område, rør den ikke
+ if (val <= rMax * 2.2) return { value: val, corrected: false };
+
+ const lowFloor = Number.isFinite(rMin) ? rMin * 0.45 : 0;
+ const highCeil = rMax * 1.65;
+ const mid = ((Number.isFinite(rMin) ? rMin : 0) + rMax) / 2;
+
+ let bestCand = null;
+ let bestDist = Infinity;
+ let bestInside = false;
+
+ for (const div of [10, 100, 1000]) {
+ const cand = +(val / div).toFixed(3);
+ if (cand >= lowFloor && cand <= highCeil) {
+ const inside = (rMin === null || cand >= rMin) && cand <= rMax;
+ const dist = Math.abs(cand - mid);
+ if ((inside && !bestInside) || (inside === bestInside && dist < bestDist)) {
+ bestCand = cand;
+ bestDist = dist;
+ bestInside = inside;
+ }
+ }
+ }
+
+ if (bestCand !== null) {
+ return { value: bestCand, corrected: true };
+ }
+ return { value: val, corrected: false };
+ }
+
+ function parsePandoniaTableFromItems(items, opts = {}) {
+ const { yAscending = false, rowTol = 5, isOcr = false } = opts;
  if (!items || !items.length) return null;
 
  const joined = items.map(i => i.text).join(' ');
@@ -3700,6 +4138,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  }
 
  const extracted = [];
+ let autoFixedCount = 0;
  for (let i = headerIdx + 1; i < rows.length; i++) {
  const row = rows[i];
  const rowText = row.cells.map(c => c.text).join(' ');
@@ -3733,8 +4172,13 @@ function parsePandoniaTableFromItems(items, opts = {}) {
 
  for (const dCol of dateCols) {
  const rawVal = assigned.get(dCol.label);
- const val = parseDanishNumber(rawVal);
+ let val = parseDanishNumber(rawVal);
  if (!Number.isFinite(val)) continue;
+ if (isOcr) {
+ const fixed = fixOcrDecimalIfNeeded(rawVal, val, opt, ref);
+ val = fixed.value;
+ if (fixed.corrected) autoFixedCount++;
+ }
  extracted.push(enrichRecord({
  code,
  value: val,
@@ -3749,7 +4193,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  }
 
  if (!extracted.length) return null;
- return { records: extracted, dateCount: dateCols.length };
+ return { records: extracted, dateCount: dateCols.length, autoFixedCount };
  }
 
  async function parsePandoniaPDF(pdfDoc) {
@@ -3871,15 +4315,58 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  .filter(w => w.text !== '');
  }
 
+ function preprocessCanvasForOcr(canvas) {
+ const ctx = canvas.getContext('2d', { willReadFrequently: true });
+ const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+ const d = imgData.data;
+ // Gråtone + blød kontrastforstærkning så små decimalpunktummer står knivskarpt
+ const contrast = 1.55;
+ const pivot = 160;
+ for (let i = 0; i < d.length; i += 4) {
+ const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+ let v = (lum - pivot) * contrast + pivot;
+ if (v > 235) v = 255;
+ else if (v < 0) v = 0;
+ d[i] = d[i + 1] = d[i + 2] = v;
+ }
+ ctx.putImageData(imgData, 0, 0);
+ return canvas;
+ }
+
  async function ocrPdfPage(page) {
- const viewport = page.getViewport({ scale: 2.0 });
+ const viewport = page.getViewport({ scale: 3.0 });
  const canvas = document.createElement('canvas');
  const ctx = canvas.getContext('2d');
  canvas.width = viewport.width;
  canvas.height = viewport.height;
  await page.render({ canvasContext: ctx, viewport }).promise;
+ preprocessCanvasForOcr(canvas);
  const res = await Tesseract.recognize(canvas, 'eng');
  return { text: res.data.text, words: extractOcrWords(res.data) };
+ }
+
+ async function ocrImageFile(file) {
+ const url = URL.createObjectURL(file);
+ try {
+ const img = await new Promise((resolve, reject) => {
+ const el = new Image();
+ el.onload = () => resolve(el);
+ el.onerror = reject;
+ el.src = url;
+ });
+ const scale = img.naturalWidth < 1600 ? 2.0 : 1.0;
+ const canvas = document.createElement('canvas');
+ canvas.width = Math.round(img.naturalWidth * scale);
+ canvas.height = Math.round(img.naturalHeight * scale);
+ const ctx = canvas.getContext('2d');
+ ctx.imageSmoothingEnabled = true;
+ ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+ preprocessCanvasForOcr(canvas);
+ const res = await Tesseract.recognize(canvas, 'eng');
+ return { text: res.data.text, words: extractOcrWords(res.data) };
+ } finally {
+ URL.revokeObjectURL(url);
+ }
  }
 
  async function handleFiles(fileList) {
@@ -3889,6 +4376,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  try {
  let extracted = [];
  let needsReview = false;
+ let totalAutoFixed = 0;
  const datasetLabel = files.length === 1
  ? files[0].name.replace(/\.[^.]+$/, '')
  : `${files[0].name.replace(/\.[^.]+$/, '')} (+${files.length - 1})`;
@@ -3923,9 +4411,10 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  showStatus(`Billedbaseret PDF ("${file.name}") – aflæser Complete Results-tabellen med lokal OCR...`);
  const lastPage = await pdf.getPage(pdf.numPages);
  const ocrRes = await ocrPdfPage(lastPage);
- const ocrTable = parsePandoniaTableFromItems(ocrRes.words, { yAscending: true, rowTol: 14 });
+ const ocrTable = parsePandoniaTableFromItems(ocrRes.words, { yAscending: true, rowTol: 20, isOcr: true });
  if (ocrTable && ocrTable.records.length) {
  extracted = extracted.concat(ocrTable.records);
+ totalAutoFixed += (ocrTable.autoFixedCount || 0);
  needsReview = true;
  continue;
  }
@@ -3947,13 +4436,13 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  } else if (['png', 'jpg', 'jpeg'].includes(ext)) {
  showLoader(`Scanner billedet "${file.name}" med lokal OCR...`);
  showStatus(`Scanner billedet "${file.name}" med lokal OCR (kan tage 5–15 sek.)...`);
- const res = await Tesseract.recognize(file, 'eng');
- const ocrWords = extractOcrWords(res.data);
- const ocrTable = parsePandoniaTableFromItems(ocrWords, { yAscending: true, rowTol: 14 });
+ const imgOcr = await ocrImageFile(file);
+ const ocrTable = parsePandoniaTableFromItems(imgOcr.words, { yAscending: true, rowTol: 18, isOcr: true });
  if (ocrTable && ocrTable.records.length) {
  extracted = extracted.concat(ocrTable.records);
+ totalAutoFixed += (ocrTable.autoFixedCount || 0);
  } else {
- extracted = extracted.concat(parseTextLines(res.data.text, fallbackDate));
+ extracted = extracted.concat(parseTextLines(imgOcr.text, fallbackDate));
  }
  needsReview = true;
  }
@@ -3967,7 +4456,8 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  hideLoader();
  if (needsReview) {
  const uniqueDates = [...new Set(extracted.map(r => r.date))].sort();
- showStatus(`Fandt ${extracted.length} målinger fordelt på ${uniqueDates.length} dato(er). Kontrollér venligst tallene herunder før de gemmes.`);
+ const fixNote = totalAutoFixed > 0 ? ` (${totalAutoFixed} manglende decimaler rettet automatisk ud fra referenceintervallet)` : '';
+ showStatus(`Fandt ${extracted.length} målinger fordelt på ${uniqueDates.length} dato(er)${fixNote}. Kontrollér venligst tallene herunder før de gemmes.`);
  openReviewTable(extracted, null, datasetLabel);
  } else {
  await importRecordsWithConflictCheck(datasetLabel, extracted);
@@ -4252,6 +4742,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  document.getElementById('rangeLegend').style.display = 'none';
  document.getElementById('trendCard').style.display = 'none';
  document.getElementById('analysisCard').style.display = 'none';
+ document.getElementById('longevityCard').style.display = 'none';
  syncAttiaFromPandonia([], null, []);
 
  document.getElementById('markersContainer').innerHTML = `
@@ -4313,6 +4804,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  const curAxis = computeAxisScores(currentSet);
  const prevAxis = olderDate ? computeAxisScores(olderSet) : null;
  renderRadar(curAxis.scores, prevAxis ? prevAxis.scores : null, selectedDate, olderDate);
+ renderLongevityCard(currentSet, olderSet, selectedDate, olderDate);
  renderAnalysis(currentSet, prevRecordByCode, curAxis, selectedDate, olderDate);
  syncAttiaFromPandonia(currentSet, selectedDate, dates);
 
@@ -5013,8 +5505,8 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  // FANE-SKIFT + METABOLISK SUNDHED (ATTIA) MED AUTO-SYNC FRA PANDONIA
  // =========================================================================
  const ATTIA_STORAGE_KEY = 'rechargelife_lab_attia_v1';
- const attiaActiveState = { ratio: true, hba1c: true, alt: true, whr: true, apob: false, grip: false };
- const attiaCardScores = { ratio: 100, hba1c: 100, alt: 100, whr: 100, apob: 100, grip: 100 };
+ const attiaActiveState = { ratio: true, hba1c: true, alt: true, whr: true, apob: false, grip: false, bri: true, tyg: true };
+ const attiaCardScores = { ratio: 100, hba1c: 100, alt: 100, whr: 100, apob: 100, grip: 100, bri: 100, tyg: 100 };
  let attiaIsPristine = true;
  let attiaLastSyncedDate = null;
 
@@ -5026,7 +5518,11 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  waist: { cm:   { min: 50, max: 130, step: 0.5, val: 82 },       inch: { min: 20, max: 52, step: 0.5, val: 32 } },
  hip:   { cm:   { min: 60, max: 140, step: 0.5, val: 100 },      inch: { min: 24, max: 55, step: 0.5, val: 39 } },
  apob:  { gl:   { min: 0.30, max: 1.50, step: 0.01, val: 0.58 }, mgdl: { min: 30, max: 150, step: 1, val: 58 } },
- grip:  { kg:   { min: 10, max: 80, step: 1, val: 48 },          lbs:  { min: 22, max: 176, step: 1, val: 105 } }
+ grip:   { kg:   { min: 10, max: 80, step: 1, val: 48 },          lbs:  { min: 22, max: 176, step: 1, val: 105 } },
+ height: { cm:   { min: 140, max: 215, step: 0.5, val: 180 },    inch: { min: 55, max: 85, step: 0.5, val: 71 } },
+ waist2: { cm:   { min: 50, max: 130, step: 0.5, val: 82 },      inch: { min: 20, max: 52, step: 0.5, val: 32 } },
+ tygtg:  { mmol: { min: 0.20, max: 3.00, step: 0.01, val: 0.68 }, mgdl: { min: 18, max: 265, step: 1, val: 60 } },
+ tygglu: { mmol: { min: 3.00, max: 9.00, step: 0.05, val: 4.94 }, mgdl: { min: 54, max: 162, step: 1, val: 89 } }
  };
 
  function switchLabTab(tabName) {
@@ -5053,8 +5549,11 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  hipUnit: document.getElementById('attia-hip-unit').value,
  grip: document.getElementById('attia-grip-input').value,
  gripUnit: document.getElementById('attia-grip-unit').value,
+ height: document.getElementById('attia-height-input').value,
+ heightUnit: document.getElementById('attia-height-unit').value,
  whrOn: attiaActiveState.whr,
- gripOn: attiaActiveState.grip
+ gripOn: attiaActiveState.grip,
+ briOn: attiaActiveState.bri
  };
  localStorage.setItem(ATTIA_STORAGE_KEY, JSON.stringify(payload));
  } catch (_) {}
@@ -5085,8 +5584,19 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  document.getElementById('attia-grip-input').value = p.grip;
  document.getElementById('attia-grip-slider').value = p.grip;
  }
+ if (p.waistUnit) document.getElementById('attia-waist2-unit').value = p.waistUnit;
+ if (p.waist) {
+ document.getElementById('attia-waist2-input').value = p.waist;
+ document.getElementById('attia-waist2-slider').value = p.waist;
+ }
+ if (p.heightUnit) document.getElementById('attia-height-unit').value = p.heightUnit;
+ if (p.height) {
+ document.getElementById('attia-height-input').value = p.height;
+ document.getElementById('attia-height-slider').value = p.height;
+ }
  if (typeof p.whrOn === 'boolean') attiaActiveState.whr = p.whrOn;
  if (typeof p.gripOn === 'boolean') attiaActiveState.grip = p.gripOn;
+ if (typeof p.briOn === 'boolean') attiaActiveState.bri = p.briOn;
  } catch (_) {}
  }
 
@@ -5117,7 +5627,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  function attiaToggleCard(id) {
  attiaActiveState[id] = !attiaActiveState[id];
  attiaApplyVisualState(id);
- if (id === 'whr' || id === 'grip') attiaSavePhysicalState();
+ if (id === 'whr' || id === 'grip' || id === 'bri') attiaSavePhysicalState();
  attiaUpdateOverallScore();
  }
 
@@ -5138,9 +5648,29 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  attiaSavePhysicalState();
  }
 
+ function mirrorWaistPair(fromParam, toParam) {
+ const uFrom = document.getElementById('attia-' + fromParam + '-unit').value;
+ const uToSel = document.getElementById('attia-' + toParam + '-unit');
+ const valFrom = parseFloat(document.getElementById('attia-' + fromParam + '-input').value);
+ if (!Number.isFinite(valFrom)) return;
+ if (uToSel.value !== uFrom) {
+ uToSel.value = uFrom;
+ const cfg = attiaUnitConfigs[toParam][uFrom];
+ const sTo = document.getElementById('attia-' + toParam + '-slider');
+ const iTo = document.getElementById('attia-' + toParam + '-input');
+ sTo.min = cfg.min; sTo.max = cfg.max; sTo.step = cfg.step; iTo.step = cfg.step;
+ }
+ document.getElementById('attia-' + toParam + '-slider').value = valFrom;
+ document.getElementById('attia-' + toParam + '-input').value = valFrom;
+ }
+
  function attiaSyncVal(param, source) {
  attiaMarkInteracted();
- const cardId = (param === 'tg' || param === 'hdl') ? 'ratio' : (param === 'waist' || param === 'hip') ? 'whr' : param;
+ const cardId = (param === 'tg' || param === 'hdl') ? 'ratio'
+ : (param === 'waist' || param === 'hip') ? 'whr'
+ : (param === 'height' || param === 'waist2') ? 'bri'
+ : (param === 'tygtg' || param === 'tygglu') ? 'tyg'
+ : param;
  attiaAutoEnable(cardId);
 
  const slider = document.getElementById('attia-' + param + '-slider');
@@ -5151,14 +5681,22 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  if (param === 'tg' || param === 'hdl') attiaCalcRatio();
  else if (param === 'hba1c') attiaCalcHbA1c();
  else if (param === 'alt') attiaCalcALT();
- else if (param === 'waist' || param === 'hip') { attiaCalcWHR(); attiaSavePhysicalState(); }
+ else if (param === 'waist') { mirrorWaistPair('waist', 'waist2'); attiaCalcWHR(); attiaCalcBRI(); attiaSavePhysicalState(); }
+ else if (param === 'hip') { attiaCalcWHR(); attiaSavePhysicalState(); }
+ else if (param === 'waist2') { mirrorWaistPair('waist2', 'waist'); attiaCalcBRI(); attiaCalcWHR(); attiaSavePhysicalState(); }
+ else if (param === 'height') { attiaCalcBRI(); attiaSavePhysicalState(); }
+ else if (param === 'tygtg' || param === 'tygglu') attiaCalcTyG();
  else if (param === 'apob') attiaCalcApoB();
  else if (param === 'grip') { attiaCalcGrip(); attiaSavePhysicalState(); }
  }
 
  function attiaHandleUnitChange(param, newUnit) {
  attiaMarkInteracted();
- const cardId = (param === 'tg' || param === 'hdl') ? 'ratio' : (param === 'waist' || param === 'hip') ? 'whr' : param;
+ const cardId = (param === 'tg' || param === 'hdl') ? 'ratio'
+ : (param === 'waist' || param === 'hip') ? 'whr'
+ : (param === 'height' || param === 'waist2') ? 'bri'
+ : (param === 'tygtg' || param === 'tygglu') ? 'tyg'
+ : param;
  attiaAutoEnable(cardId);
 
  const slider = document.getElementById('attia-' + param + '-slider');
@@ -5173,7 +5711,9 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  else if (param === 'hdl') val = (newUnit === 'mgdl') ? val * 38.67 : val / 38.67;
  else if (param === 'hba1c') val = (newUnit === 'pct') ? (val / 10.929) + 2.15 : (val - 2.15) * 10.929;
  else if (param === 'alt') val = (newUnit === 'ukat') ? val / 60 : val * 60;
- else if (param === 'waist' || param === 'hip') val = (newUnit === 'inch') ? val / 2.54 : val * 2.54;
+ else if (param === 'waist' || param === 'hip' || param === 'height' || param === 'waist2') val = (newUnit === 'inch') ? val / 2.54 : val * 2.54;
+ else if (param === 'tygtg') val = (newUnit === 'mgdl') ? val * 88.57 : val / 88.57;
+ else if (param === 'tygglu') val = (newUnit === 'mgdl') ? val * 18.018 : val / 18.018;
  else if (param === 'apob') val = (newUnit === 'mgdl') ? val * 100 : val / 100;
  else if (param === 'grip') val = (newUnit === 'lbs') ? val * 2.2046 : val / 2.2046;
  } else {
@@ -5187,7 +5727,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  }
 
  function attiaUpdateOverallScore() {
- const keys = ['ratio', 'hba1c', 'alt', 'whr', 'apob', 'grip'];
+ const keys = ['ratio', 'hba1c', 'alt', 'whr', 'apob', 'grip', 'bri', 'tyg'];
  const activeKeys = keys.filter(k => attiaActiveState[k]);
 
  const nEl = document.getElementById('attia-overall-number');
@@ -5223,7 +5763,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
 
  nEl.innerText = avg;
  if (tabBadge) tabBadge.textContent = String(avg);
- cntEl.innerText = (activeKeys.length === 6) ? 'Baseret på alle 6 målinger' : `Baseret på ${activeKeys.length} af 6 målinger`;
+ cntEl.innerText = (activeKeys.length === keys.length) ? `Baseret på alle ${keys.length} målinger` : `Baseret på ${activeKeys.length} af ${keys.length} målinger`;
 
  if (avg >= 80) {
  bEl.innerText = 'Optimal Sundhed';
@@ -5383,6 +5923,62 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  attiaUpdateOverallScore();
  }
 
+ 
+ function attiaCalcBRI() {
+ let h = parseFloat(document.getElementById('attia-height-input').value);
+ let w = parseFloat(document.getElementById('attia-waist2-input').value);
+ if (isNaN(h) || isNaN(w) || h <= 0) return;
+ if (document.getElementById('attia-height-unit').value === 'inch') h *= 2.54;
+ if (document.getElementById('attia-waist2-unit').value === 'inch') w *= 2.54;
+
+ const whtr = w / h;
+ const ratioTerm = w / (Math.PI * h);
+ const ecc = Math.sqrt(Math.max(0, 1 - ratioTerm * ratioTerm));
+ const bri = 364.2 - 365.5 * ecc;
+
+ const p = attiaMapToScale(whtr, 0.49, 0.55, 0.38, 0.68);
+ const headline = `WHtR: ${fmtDa(+whtr.toFixed(2))} · BRI: ${fmtDa(+bri.toFixed(2))}`;
+
+ if (whtr < 0.40) {
+ attiaCardScores.bri = 82;
+ attiaShowResult('attia-bri-result', 'attia-yellow', `Lavt taljemål (${headline})`, 'Meget lavt taljemål i forhold til højde – vær opmærksom på tilstrækkelig muskelmasse og energiindtag.', p);
+ } else if (whtr < 0.50) {
+ attiaCardScores.bri = 100 - Math.round(Math.max(0, (whtr - 0.42) / 0.08) * 14);
+ attiaShowResult('attia-bri-result', 'attia-green', `Optimalt (${headline})`, 'Taljen ligger under halvdelen af din højde – stærk indikator for lav andel visceralt fedt.', p);
+ } else if (whtr <= 0.55) {
+ attiaCardScores.bri = 75 - Math.round(((whtr - 0.50) / 0.05) * 20);
+ attiaShowResult('attia-bri-result', 'attia-yellow', `Moderat (${headline})`, 'Lige over 0,50-målet – mindre reduktion i taljemål vil typisk forbedre metabolisk sundhed mærkbart.', p);
+ } else {
+ attiaCardScores.bri = Math.max(10, 45 - Math.round(((whtr - 0.55) / 0.12) * 35));
+ attiaShowResult('attia-bri-result', 'attia-red', `Forhøjet (${headline})`, 'Øget central fedtlagring i forhold til højde – vigtigt fokusområde for hjerte-kar- og metabolisk sundhed.', p);
+ }
+ attiaUpdateOverallScore();
+ }
+
+ function attiaCalcTyG() {
+ let tg = parseFloat(document.getElementById('attia-tygtg-input').value);
+ let glu = parseFloat(document.getElementById('attia-tygglu-input').value);
+ if (isNaN(tg) || isNaN(glu) || tg <= 0 || glu <= 0) return;
+ if (document.getElementById('attia-tygtg-unit').value === 'mmol') tg *= 88.57;
+ if (document.getElementById('attia-tygglu-unit').value === 'mmol') glu *= 18.018;
+
+ const tyg = Math.log((tg * glu) / 2.0);
+ const p = attiaMapToScale(tyg, 8.5, 8.8, 7.5, 9.6);
+
+ if (tyg < 8.5) {
+ attiaCardScores.tyg = 100 - Math.round(Math.max(0, (tyg - 7.8) / 0.7) * 15);
+ attiaShowResult('attia-tyg-result', 'attia-green', `Optimalt: ${fmtDa(+tyg.toFixed(2))}`, 'Gunstigt TyG-indeks (< 8,5), som peger på god insulinfølsomhed og lav metabolisk belastning.', p);
+ } else if (tyg <= 8.8) {
+ attiaCardScores.tyg = 75 - Math.round(((tyg - 8.5) / 0.3) * 20);
+ attiaShowResult('attia-tyg-result', 'attia-yellow', `Opmærksomhed: ${fmtDa(+tyg.toFixed(2))}`, 'I gråzonen (8,5–8,8) – værd at følge udviklingen i triglycerider og faste-blodsukker.', p);
+ } else {
+ attiaCardScores.tyg = Math.max(10, 45 - Math.round(((tyg - 8.8) / 0.8) * 35));
+ attiaShowResult('attia-tyg-result', 'attia-red', `Forhøjet: ${fmtDa(+tyg.toFixed(2))}`, 'Forhøjet TyG-indeks (> 8,8), som i forskningen er tæt koblet til nedsat insulinfølsomhed.', p);
+ }
+ attiaUpdateOverallScore();
+ }
+
+
  function attiaSetFieldCanonical(param, value) {
  const select = document.getElementById('attia-' + param + '-unit');
  select.selectedIndex = 0;
@@ -5418,7 +6014,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  syncText.textContent = 'Ingen Pandonia-rapport indlæst endnu – du kan frit indtaste eller justere tallene manuelt herunder.';
  attiaDateSel.style.display = 'none';
  resyncBtn.style.display = 'none';
- ['ratio', 'hba1c', 'alt', 'apob'].forEach(id => setAttiaSourcePill(id, ''));
+ ['ratio', 'hba1c', 'alt', 'apob', 'tyg'].forEach(id => setAttiaSourcePill(id, ''));
  return;
  }
 
@@ -5482,6 +6078,18 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  setAttiaSourcePill('apob', '');
  }
 
+ const gluRec = byCode.get('GLU');
+ if (tgRec && gluRec && Number.isFinite(tgRec.value) && Number.isFinite(gluRec.value)) {
+ attiaSetFieldCanonical('tygtg', tgRec.value);
+ attiaSetFieldCanonical('tygglu', gluRec.value);
+ attiaActiveState.tyg = true;
+ attiaApplyVisualState('tyg');
+ setAttiaSourcePill('tyg', `Fra Pandonia ${dateLbl}`);
+ syncedNames.push('TyG');
+ } else {
+ setAttiaSourcePill('tyg', '');
+ }
+
  if (syncedNames.length) {
  attiaIsPristine = false;
  attiaLastSyncedDate = selectedDate;
@@ -5496,6 +6104,8 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  attiaCalcWHR();
  attiaCalcApoB();
  attiaCalcGrip();
+ attiaCalcBRI();
+ attiaCalcTyG();
  attiaUpdateOverallScore();
  }
 
@@ -5505,7 +6115,7 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  document.getElementById('attia-fig-male').style.display = 'block';
  document.getElementById('attia-fig-female').style.display = 'none';
 
- ['tg', 'hdl', 'hba1c', 'alt', 'waist', 'hip', 'apob', 'grip'].forEach(p => {
+ ['tg', 'hdl', 'hba1c', 'alt', 'waist', 'hip', 'apob', 'grip', 'height', 'waist2', 'tygtg', 'tygglu'].forEach(p => {
  const select = document.getElementById('attia-' + p + '-unit');
  select.selectedIndex = 0;
  const cfg = attiaUnitConfigs[p][select.value];
@@ -5521,12 +6131,14 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  attiaActiveState.whr = true;
  attiaActiveState.apob = false;
  attiaActiveState.grip = false;
- ['ratio', 'hba1c', 'alt', 'whr', 'apob', 'grip'].forEach(attiaApplyVisualState);
- ['ratio', 'hba1c', 'alt', 'apob'].forEach(id => setAttiaSourcePill(id, ''));
+ attiaActiveState.bri = true;
+ attiaActiveState.tyg = true;
+ ['ratio', 'hba1c', 'alt', 'whr', 'apob', 'grip', 'bri', 'tyg'].forEach(attiaApplyVisualState);
+ ['ratio', 'hba1c', 'alt', 'apob', 'tyg'].forEach(id => setAttiaSourcePill(id, ''));
 
  try { localStorage.removeItem(ATTIA_STORAGE_KEY); } catch (_) {}
 
- attiaCalcRatio(); attiaCalcHbA1c(); attiaCalcALT(); attiaCalcWHR(); attiaCalcApoB(); attiaCalcGrip();
+ attiaCalcRatio(); attiaCalcHbA1c(); attiaCalcALT(); attiaCalcWHR(); attiaCalcApoB(); attiaCalcGrip(); attiaCalcBRI(); attiaCalcTyG();
  attiaUpdateOverallScore();
  }
 
@@ -5544,9 +6156,23 @@ function parsePandoniaTableFromItems(items, opts = {}) {
  // Klargør Attia-modulet ved opstart (før Pandonia-data evt. overskriver blodtal)
  attiaResetAll();
  attiaLoadPhysicalState();
- ['ratio', 'hba1c', 'alt', 'whr', 'apob', 'grip'].forEach(attiaApplyVisualState);
+ ['ratio', 'hba1c', 'alt', 'whr', 'apob', 'grip', 'bri', 'tyg'].forEach(attiaApplyVisualState);
  attiaCalcWHR();
  attiaCalcGrip();
+ attiaCalcBRI();
+ attiaCalcTyG();
+
+ // Hent gemt kronologisk alder til PhenoAge
+ const savedAge = getStoredAge();
+ const phenoAgeEl = document.getElementById('phenoAgeInput');
+ if (savedAge !== null && phenoAgeEl) phenoAgeEl.value = savedAge;
+ if (phenoAgeEl) {
+ phenoAgeEl.addEventListener('input', () => {
+ const v = parseFloat(phenoAgeEl.value);
+ setStoredAge(v);
+ renderDashboard();
+ });
+ }
 
  // Initialisering ved sideindlæsning: hent gemte datasæt og start automatisk med det seneste datasæt
  loadSavedDatasetsFromStorage();

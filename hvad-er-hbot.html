@@ -155,7 +155,8 @@
             <a href="behandlinger.html#hjerne-neuro" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Hjerne og neuro</a>
             <a href="behandlinger.html#smerter-inflammation" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Smerter, nerve og inflammation</a>
             <a href="behandlinger.html#longevity-energi" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Longevity, energi og biohacking</a>
-            <a href="behandlinger.html#sport-restitution" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition">Sport og restitution</a>
+            <a href="behandlinger.html#sport-restitution" class="px-5 py-3 text-rl-darkblue hover:bg-rl-lightbg/50 focus:bg-rl-lightbg/50 focus:outline-none transition border-b border-rl-lightbg/30">Sport og restitution</a>
+            <a href="https://lab.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="px-5 py-3 bg-[#FAF9F6] text-rl-darkblue font-semibold hover:bg-rl-lightbg/70 focus:bg-rl-lightbg/70 focus:outline-none transition">RechargeLife Lab (værktøjer) ↗</a>
           </div>
         </div>
       </div>
@@ -194,6 +195,7 @@
       <a href="behandlinger.html" class="mobile-nav-link block py-3 border-b border-white/10">Behandlingsområder</a>
       <a href="priser.html" class="mobile-nav-link block py-3 border-b border-white/10">Priser og booking</a>
       <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-3 border-b border-white/10">Hjemmeleje ↗</a>
+      <a href="https://lab.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-3 border-b border-white/10">RechargeLife Lab (værktøjer) ↗</a>
       <a href="om-os.html" class="mobile-nav-link block py-3 border-b border-white/10">Om os og kontakt</a>
       <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-3 text-rl-lightblue">Erhverv (B2B) ↗</a>
     </div>
@@ -382,6 +384,7 @@
             <li><a href="hvad-er-hbot.html" class="hover:text-white transition">Hvad er HBOT?</a></li>
             <li><a href="priser.html" class="hover:text-white transition">Priser og booking</a></li>
             <li><a href="hbot-tjek.html" class="hover:text-white transition">HBOT sikkerhedstjek</a></li>
+            <li><a href="https://lab.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">RechargeLife Lab (værktøjer) ↗</a></li>
             <li><a href="faq.html" class="hover:text-white transition">Ofte stillede spørgsmål (FAQ)</a></li>
           </ul>
         </div>
@@ -446,6 +449,7 @@
         <span class="uppercase tracking-widest text-rl-lightblue font-semibold shrink-0">RechargeLife-universet</span>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
           <a href="index.html" class="text-white font-medium">Klinik i Hillerød (2,0 ATA)</a>
+          <a href="https://lab.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">RechargeLife Lab – bloddata &amp; biologisk alder ↗</a>
           <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">RecoveryExpressen – hjemmeleje (1,5 ATA) ↗</a>
           <a href="https://recoveryexpressen.dk/timer.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Gratis HBOT-timer ↗</a>
           <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Erhverv og turnkey B2B ↗</a>
@@ -460,66 +464,66 @@
   </footer>
 
   <script>
-  (function () {
-    const btn = document.getElementById('mobile-menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    if (!btn || !menu || btn.dataset.rlNavBound) return;
-    btn.dataset.rlNavBound = 'true';
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (!btn || !menu || btn.dataset.rlNavBound) return;
+      btn.dataset.rlNavBound = 'true';
 
-    btn.addEventListener('click', () => {
-      const isHidden = menu.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isHidden));
-      if (isHidden) {
-        menu.setAttribute('inert', '');
-      } else {
-        menu.removeAttribute('inert');
-      }
-    });
-
-    menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        menu.classList.add('hidden');
-        menu.setAttribute('inert', '');
-        btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', () => {
+        const isHidden = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isHidden));
+        if (isHidden) {
+          menu.setAttribute('inert', '');
+        } else {
+          menu.removeAttribute('inert');
+        }
       });
-    });
-  })();
+
+      menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          menu.setAttribute('inert', '');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
   </script>
   <script>
-  (function () {
-    const form = document.getElementById('rl-newsletter-form');
-    if (!form || form.dataset.bound) return;
-    form.dataset.bound = 'true';
+    (function () {
+      const form = document.getElementById('rl-newsletter-form');
+      if (!form || form.dataset.bound) return;
+      form.dataset.bound = 'true';
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const emailInput = document.getElementById('rl-newsletter-email');
-      const btn = document.getElementById('rl-newsletter-btn');
-      const errorEl = document.getElementById('rl-newsletter-error');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('rl-newsletter-email');
+        const btn = document.getElementById('rl-newsletter-btn');
+        const errorEl = document.getElementById('rl-newsletter-error');
 
-      btn.disabled = true;
-      btn.textContent = 'Sender...';
-      errorEl.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = 'Sender...';
+        errorEl.classList.add('hidden');
 
-      try {
-        const res = await fetch('/api/nyhedsbrev', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: emailInput.value.trim() })
-        });
+        try {
+          const res = await fetch('/api/nyhedsbrev', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: emailInput.value.trim() })
+          });
 
-        if (res.ok) {
-          window.location.href = 'https://rechargelife.dk/tak-nyhedsbrev.html';
-        } else {
-          throw new Error('Fejl');
+          if (res.ok) {
+            window.location.href = 'https://rechargelife.dk/tak-nyhedsbrev.html';
+          } else {
+            throw new Error('Fejl');
+          }
+        } catch (err) {
+          errorEl.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Få kode';
         }
-      } catch (err) {
-        errorEl.classList.remove('hidden');
-        btn.disabled = false;
-        btn.textContent = 'Få kode';
-      }
-    });
-  })();
+      });
+    })();
   </script>
 <script>
 (function () {
@@ -705,5 +709,6 @@
 <!-- /PARTIAL:_modal -->
 </body>
 </html>
+
 
 
