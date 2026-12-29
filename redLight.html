@@ -1,313 +1,968 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="da" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Forhindrer indeksering i Google og andre søgemaskiner -->
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="googlebot" content="noindex, nofollow">
-  <title>Prisoversigt – Rødlyspaneler | RechargeLife</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Skjult for Google og andre søgemaskiner (fjern/rediger når siden skal indekseres) -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+
+  <title>RedBoost Rødlyspaneler | RechargeLife</title>
+  <meta name="description" content="Pris- og produktoversigt over RedBoost rød- og nær-infrarøde LED-paneler (300H, 300S, SkinBoost, 1500 og 6000) – testet af Teknologisk Institut." />
+  <link rel="icon" href="favicon.png" type="image/png" />
+
+  <!-- Fonts: Belleza & Inter (matcher rechargelife.dk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (matcher rechargelife-main-web1) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'rl-darkblue': '#013F58',
+            'rl-lightblue': '#B6CCD7',
+            'rl-taupe': '#94857B',
+            'rl-taupe-dark': '#6B5E55',
+            'rl-lightbg': '#E0DFD8',
+            'rl-black': '#151F28',
+          },
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+            'serif': ['Belleza', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --primary: #013F58;
-      --bg: #FAF9F6;
-      --accent: #B6CCD7;
-      --text: #1A2B34;
-      --muted: #5A6D77;
-      --card-bg: #FFFFFF;
-      --border: #E2E8EC;
+    body.modal-open {
+      overflow: hidden;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    /* Udfoldelige bokse (accordions) */
+    details.info-box summary {
+      list-style: none;
+    }
+    details.info-box summary::-webkit-details-marker {
+      display: none;
+    }
+    details.info-box summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: #013F58;
+      line-height: 1;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    details.info-box[open] summary {
+      background-color: rgba(182, 204, 215, 0.28);
+      border-bottom: 1px solid #E0DFD8;
+    }
+    details.info-box[open] summary::after {
+      content: "−";
     }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem 4rem;
+    /* Scrollbare tabeller på mobil */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 600px;
     }
-
-    header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 2px solid var(--accent);
+    table.data-table th,
+    table.data-table td {
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid #E0DFD8;
+      vertical-align: top;
     }
-
-    .brand {
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-    }
-
-    h1 {
-      font-size: 2rem;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .vat-toggle {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .vat-btn {
-      background: var(--card-bg);
-      border: 1px solid var(--primary);
-      color: var(--primary);
-      padding: 0.5rem 1.25rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
+    table.data-table th {
+      background-color: #FAF9F6;
+      color: #013F58;
       font-weight: 600;
+      white-space: nowrap;
+    }
+    table.data-table tr:hover td {
+      background-color: #FAF9F6;
+    }
+
+    /* Spec-tabel i modal */
+    table.spec-kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.spec-kv-table th,
+    table.spec-kv-table td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid #E0DFD8;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.spec-kv-table th {
+      width: 38%;
+      color: #013F58;
+      background-color: #FAF9F6;
+      font-weight: 600;
+    }
+
+    /* Modal faner */
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.85rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #6B5E55;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: #013F58;
+    }
+    .tab-btn.active {
+      color: #013F58;
+      border-bottom-color: #013F58;
+    }
+
+    /* Momsvælger */
+    .vat-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
+    .vat-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
     .vat-btn.active {
-      background: var(--primary);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: #013F58;
+      border-color: #FFFFFF;
+      font-weight: 600;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3rem;
+    /* Status-ribbons */
+    .card.sold-out .product-img {
+      filter: grayscale(60%);
+      opacity: 0.65;
     }
 
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(1, 63, 88, 0.05);
-    }
-
-    .card.featured {
-      border: 2px solid var(--primary);
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--primary);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      margin-bottom: 0.75rem;
-      width: fit-content;
-    }
-
-    .card h2 {
-      font-size: 1.3rem;
-      color: var(--primary);
-      margin-bottom: 0.35rem;
-    }
-
-    .desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-    }
-
-    .price-block {
-      margin: 1rem 0 1.25rem;
-      padding: 1rem;
-      background: var(--bg);
-      border-radius: 8px;
-    }
-
-    .price-original {
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-decoration: line-through;
-      margin-bottom: 0.15rem;
-    }
-
-    .price-main {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .price-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
-    .specs {
-      list-style: none;
-      font-size: 0.88rem;
-    }
-
-    .specs li {
-      padding: 0.35rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .specs li:last-child {
-      border-bottom: none;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="brand">RechargeLife</div>
-      <h1>Rødlyspaneler – Prisoversigt</h1>
-      <p class="subtitle">RedBoost-serien i samarbejde med CryoVital</p>
-    </header>
+<body class="bg-[#FAF9F6] text-rl-black font-sans antialiased min-h-screen flex flex-col">
 
-    <div class="vat-toggle">
-      <button class="vat-btn active" id="btn-incl" onclick="setVatMode('incl')">Priser inkl. moms (Privat)</button>
-      <button class="vat-btn" id="btn-excl" onclick="setVatMode('excl')">Priser ekskl. moms (Erhverv)</button>
+  <!-- ======= LIGHTWEIGHT HEADER (som potens.html, privatlivspolitik.html og montoer.html) ======= -->
+  <header class="bg-rl-darkblue shadow-md sticky top-0 z-50 h-20 flex items-center border-b border-white/10">
+    <nav class="container mx-auto px-6 flex items-center justify-between w-full max-w-7xl" aria-label="Topnavigation">
+      <a href="index.html" class="flex items-center group py-2 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md">
+        <img
+          src="pictures/Recharge%20Life_Large_Transparent_Variant%201.png"
+          alt="RechargeLife logo"
+          width="200"
+          height="64"
+          decoding="async"
+          class="h-12 md:h-16 w-auto object-contain object-left transition-transform duration-300 group-hover:scale-105"
+        />
+      </a>
+      <div class="flex items-center gap-4 sm:gap-6 text-sm text-white">
+        <a href="index.html" class="inline-flex items-center gap-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm whitespace-nowrap">
+          <span aria-hidden="true">&larr;</span>
+          <span>Gå til hovedsiden</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- ======= HERO (matcher potens.html) ======= -->
+    <section class="bg-rl-darkblue text-white py-14 md:py-20">
+      <div class="container mx-auto max-w-6xl px-6 text-center">
+        <p class="uppercase tracking-[0.2em] text-xs text-rl-lightblue mb-3">
+          RechargeLife &middot; Fotobiomodulation (PBM)
+        </p>
+        <h1 class="font-serif text-3xl sm:text-5xl leading-tight mb-4">
+          RedBoost Rødlyspaneler
+        </h1>
+        <p class="text-rl-lightbg text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-6 font-light">
+          Rød- og nær-infrarøde LED-paneler til hjemmebrug, restitution og klinik – testet for bølgelængder og irradians af Teknologisk Institut.
+        </p>
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-rl-lightblue mb-8">
+          <span>&#10003; Testet af Teknologisk Institut (Rapport 291141)</span>
+          <span>&#10003; Lav EMF &amp; flicker-fri</span>
+          <span>&#10003; Personlig rådgivning hos RechargeLife</span>
+        </div>
+
+        <!-- Momsvælger -->
+        <div class="flex flex-wrap justify-center items-center gap-3 no-print" role="group" aria-label="Visning af moms">
+          <button type="button" class="vat-btn active" id="btn-incl" onclick="setVatMode('incl')">
+            Priser inkl. moms (Privat)
+          </button>
+          <button type="button" class="vat-btn" id="btn-excl" onclick="setVatMode('excl')">
+            Priser ekskl. moms (Erhverv)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= PRODUKTKORT ======= -->
+    <section class="container mx-auto max-w-7xl px-6 py-12 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="product-grid"></div>
+
+      <p class="text-center text-xs text-rl-taupe-dark mt-8 leading-relaxed">
+        Alle priser er vejledende udsalgspriser i DKK. Kontakt os gerne ved spørgsmål til valg af panel, leveringstid, demovarer eller gulvstander.
+      </p>
+
+      <!-- ======= UDFOLDELIGE SEKTIONER ======= -->
+      <div class="mt-12 space-y-4 max-w-6xl mx-auto" aria-label="Sammenligning og teknisk dokumentation">
+
+        <!-- 1. Sammenligningstabel -->
+        <details class="info-box bg-white border border-rl-lightbg rounded-2xl overflow-hidden shadow-sm">
+          <summary class="px-6 py-5 font-serif text-xl text-rl-darkblue cursor-pointer flex items-center justify-between gap-4 select-none">
+            <span>Sammenlign alle RedBoost-paneler side om side</span>
+          </summary>
+          <div class="p-6">
+            <p class="text-sm text-rl-black/75 mb-4">Hurtigt overblik over størrelse, bølgelængder, styring, status og vejledende priser.</p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Størrelse</th>
+                    <th>Bølgelængder</th>
+                    <th>Styring &amp; Puls</th>
+                    <th>Status</th>
+                    <th>Pris inkl. moms</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2. Teknologisk Institut Rapport 291141 -->
+        <details class="info-box bg-white border border-rl-lightbg rounded-2xl overflow-hidden shadow-sm">
+          <summary class="px-6 py-5 font-serif text-xl text-rl-darkblue cursor-pointer flex items-center justify-between gap-4 select-none">
+            <span>Dokumentation: Teknologisk Institut – Rapport nr. 291141 (Test af LED-panel)</span>
+          </summary>
+          <div class="p-6 space-y-6">
+            <p class="text-sm text-rl-black/85 leading-relaxed">
+              I februar 2025 har <strong>Teknologisk Institut</strong> (Cirkulære Ressourcer, Aarhus) foretaget uafhængige spektroskopiske målinger (Renishaw InVia Qontor Raman-mikroskop) og irradiansmålinger (ThorLabs PM100D / S130VC) på RedBoost-serien (testet på model RB1500T).
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-[#FAF9F6] border border-rl-lightbg rounded-xl p-4">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-rl-taupe-dark">Målte røde toppe</div>
+                <div class="font-serif text-xl text-rl-darkblue mt-1">628 &plusmn; 5 nm &amp; 658 &plusmn; 4 nm</div>
+                <div class="text-xs text-rl-black/65 mt-0.5">Oplyst: 630 &amp; 660 nm (verificeret)</div>
+              </div>
+              <div class="bg-[#FAF9F6] border border-rl-lightbg rounded-xl p-4">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-rl-taupe-dark">Målte NIR-toppe</div>
+                <div class="font-serif text-xl text-rl-darkblue mt-1">805, 823 &amp; 846 nm</div>
+                <div class="text-xs text-rl-black/65 mt-0.5">Oplyst: 810, 830 &amp; 850 nm (verificeret)</div>
+              </div>
+              <div class="bg-[#FAF9F6] border border-rl-lightbg rounded-xl p-4">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-rl-taupe-dark">Estimeret optisk effekt</div>
+                <div class="font-serif text-xl text-rl-darkblue mt-1">210 W reel lyseffekt</div>
+                <div class="text-xs text-rl-black/65 mt-0.5">Målt ved 100 % Rød + 100 % NIR</div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-lg text-rl-darkblue mb-1">Målt irradians ved forskellige afstande (Tabel 1 i rapporten)</h3>
+              <p class="text-xs text-rl-black/65 mb-3">Målt vinkelret fra centrum af panelet med kalibreret silicium-detektor (&plusmn;5 % maks. usikkerhed). Bemærk: 50 %-punkterne fra målingen er 653 nm og 832 nm.</p>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Afstand (cm)</th>
+                      <th>Rød (653 nm) mW/cm&sup2;</th>
+                      <th>NIR (832 nm) mW/cm&sup2;</th>
+                      <th>Total irradians (mW/cm&sup2;)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>15 cm</td><td>37,6</td><td>29,3</td><td><strong>66,9</strong></td></tr>
+                    <tr><td>30 cm</td><td>36,8</td><td>28,1</td><td><strong>64,9</strong></td></tr>
+                    <tr><td>45 cm</td><td>32,8</td><td>24,6</td><td><strong>57,4</strong></td></tr>
+                    <tr><td>60 cm</td><td>29,8</td><td>22,7</td><td><strong>52,5</strong></td></tr>
+                    <tr><td>75 cm</td><td>27,0</td><td>20,8</td><td><strong>47,8</strong></td></tr>
+                    <tr><td>90 cm</td><td>24,4</td><td>18,7</td><td><strong>43,1</strong></td></tr>
+                    <tr><td>105 cm</td><td>22,1</td><td>16,8</td><td><strong>38,8</strong></td></tr>
+                    <tr><td>120 cm</td><td>19,9</td><td>15,1</td><td><strong>35,0</strong></td></tr>
+                    <tr><td>135 cm</td><td>18,07</td><td>13,68</td><td><strong>31,75</strong></td></tr>
+                    <tr><td>150 cm</td><td>16,56</td><td>12,54</td><td><strong>29,10</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <a
+                href="dokumenter/Teknologisk-Institut-Rapport-291141-Test-af-LED-Panel.pdf"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 border border-rl-darkblue text-rl-darkblue hover:bg-rl-darkblue hover:text-white px-5 py-2.5 rounded-full text-sm font-semibold transition"
+              >
+                Hent fuld PDF-rapport (Rapport 291141) &rarr;
+              </a>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= MODAL FOR DETALJERET PRODUKTINFO (scrollbart indhold med faner) ======= -->
+  <div
+    id="product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+    onclick="handleBackdropClick(event)"
+  >
+    <div class="bg-white w-full max-w-3xl max-h-[88vh] rounded-2xl shadow-2xl border border-rl-lightbg flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-[#FAF9F6] border-b border-rl-lightbg flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-badge" class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-rl-lightblue/45 text-rl-darkblue px-2.5 py-0.5 rounded-full"></span>
+          <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl text-rl-darkblue mt-1"></h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal()"
+          aria-label="Luk vindue"
+          class="w-9 h-9 rounded-full bg-white border border-rl-lightbg text-rl-black hover:bg-rl-lightbg/60 text-xl leading-none flex items-center justify-center shrink-0 cursor-pointer"
+        >&times;</button>
+      </div>
+
+      <div class="flex gap-1 px-6 bg-white border-b border-rl-lightbg overflow-x-auto" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overblik</button>
+        <button type="button" class="tab-btn" data-tab="specs" onclick="switchTab('specs')">Specifikationer</button>
+        <button type="button" class="tab-btn" data-tab="usage" onclick="switchTab('usage')">Anvendelse &amp; Betjening</button>
+        <button type="button" class="tab-btn" data-tab="docs" onclick="switchTab('docs')">Vejledning &amp; Test</button>
+      </div>
+
+      <div id="modal-body" class="p-6 overflow-y-auto flex-1 text-sm leading-relaxed text-rl-black/85 space-y-3"></div>
+
+      <div class="px-6 py-4 bg-[#FAF9F6] border-t border-rl-lightbg flex flex-wrap items-center justify-between gap-4">
+        <div id="modal-price-summary" class="font-semibold text-rl-darkblue text-lg"></div>
+        <a
+          id="modal-cta-link"
+          href="mailto:kontakt@rechargelife.dk"
+          class="inline-flex items-center gap-2 bg-rl-darkblue hover:bg-rl-black text-white px-5 py-2.5 rounded-full text-sm font-semibold transition"
+        >
+          Bestil eller spørg RechargeLife &rarr;
+        </a>
+      </div>
     </div>
-
-    <div class="grid" id="product-grid"></div>
-
-    <footer>
-      <p>Alle priser er i DKK. Alle RedBoost-paneler er testet af Teknologisk Institut (Rapport 291141). Kontakt RechargeLife for bestilling og rådgivning.</p>
-    </footer>
   </div>
 
+  <!-- ======= FOOTER (matcher _footer.html / potens.html) ======= -->
+  <footer class="bg-rl-darkblue text-white pt-16 pb-12 border-t border-white/10 mt-auto">
+    <div class="container mx-auto px-6 max-w-7xl">
+      <h2 class="sr-only">Sidefod og klinikinformation</h2>
+
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 mb-12 text-xs text-rl-lightbg/90 leading-relaxed">
+        <strong class="text-white uppercase tracking-wider">Vigtig information:</strong> Rød- og nær-infrarøde LED-paneler (PBM) er beregnet til supplerende velvære, restitution og hudpleje i hjemmet eller klinikken og erstatter ikke lægelig rådgivning, diagnose eller behandling. Individuelle oplevelser kan variere. Personer med lysfølsomhed, øjen- eller hudsygdomme eller som tager lysfølsom medicin bør rådføre sig med egen læge før brug.
+        <span class="block mt-1 text-rl-lightbg/80">Senest opdateret: december 2026.</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 text-sm text-rl-lightbg/90 font-light mb-12">
+        <div>
+          <h3 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">RechargeLife</h3>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="hover:text-white transition">Forside</a></li>
+            <li><a href="om-os.html" class="hover:text-white transition">Om os og kontakt</a></li>
+            <li><a href="hvad-er-hbot.html" class="hover:text-white transition">Hvad er HBOT?</a></li>
+            <li><a href="priser.html" class="hover:text-white transition">Priser og booking</a></li>
+            <li><a href="faq.html" class="hover:text-white transition">Ofte stillede spørgsmål (FAQ)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Behandlinger</h3>
+          <ul class="space-y-3">
+            <li><a href="behandlinger.html#kirurgi-saarheling" class="hover:text-white transition">Kirurgi og sårheling</a></li>
+            <li><a href="behandlinger.html#hjerne-neuro" class="hover:text-white transition">Hjerne og neuro</a></li>
+            <li><a href="behandlinger.html#smerter-inflammation" class="hover:text-white transition">Smerter, nerve og inflammation</a></li>
+            <li><a href="behandlinger.html#longevity-energi" class="hover:text-white transition">Longevity, energi og biohacking</a></li>
+            <li><a href="behandlinger.html#sport-restitution" class="hover:text-white transition">Sport og restitution</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-lg mb-4 text-white uppercase tracking-widest">Klinik og vilkår</h3>
+          <ul class="space-y-3">
+            <li>Baldersvej 9, 3400 Hillerød</li>
+            <li><a href="tel:+4531443772" class="hover:text-white transition">+45 31 44 37 72</a></li>
+            <li><a href="mailto:kontakt@rechargelife.dk" class="hover:text-white transition">kontakt@rechargelife.dk</a></li>
+            <li><a href="privatlivspolitik.html" class="hover:text-white transition">Privatlivspolitik</a></li>
+            <li><a href="cookie.html" class="hover:text-white transition">Cookiepolitik</a></li>
+            <li><a href="terms.html" class="hover:text-white transition">Handelsbetingelser</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RechargeLife-økosystem -->
+      <div class="py-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-rl-lightbg/85">
+        <span class="uppercase tracking-widest text-rl-lightblue font-semibold shrink-0">RechargeLife-universet</span>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href="index.html" class="text-white font-medium">Klinik i Hillerød (2,0 ATA)</a>
+          <a href="https://lab.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">RechargeLife Lab – bloddata &amp; biologisk alder &#8599;</a>
+          <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">RecoveryExpressen – hjemmeleje (1,5 ATA) &#8599;</a>
+          <a href="https://recoveryexpressen.dk/timer.html" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Gratis HBOT-timer &#8599;</a>
+          <a href="https://b2b.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Erhverv og turnkey B2B &#8599;</a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 text-xs text-rl-lightbg/80 flex flex-col sm:flex-row justify-between gap-2">
+        <span>&copy; 2026 Re Charge Life ApS (RechargeLife). CVR: 45890589.</span>
+        <span>Baldersvej 9, 3400 Hillerød</span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    // JUSTER PRISER ELLER SÆT EN SAMLET RABATPROCENT HER (f.eks. 5 eller 10):
+    // JUSTER EVT. SAMLET RABATPROCENT HER (0 = standardpriser):
     const globalDiscountPercent = 0;
 
+    // Gyldige stockStatus-værdier: "in_stock" | "partial" | "sold_out" | "inquiry"
+    // Billedstier matcher pictures/-mappen i rechargelife-main-web1
     const products = [
       {
+        id: "rb300h",
         name: "RedBoost 300H",
-        badge: "Kompakt Standard",
-        description: "Kompakt panel til målrettet behandling af ansigt, led, knæ, nakke og kæbe.",
-        priceExclVat: 2156, // 2.695 kr. inkl. moms
+        badge: "Kompakt · Manuel",
+        image: "pictures/redboost-1.png",
+        stockStatus: "in_stock",
+        stockLabel: "På lager (Hvid – standard)",
+        sizeShort: "32 × 22 cm",
+        wavelengthShort: "660 nm + 850 nm",
+        controlShort: "Manuel (knapper på siden)",
+        shortDesc: "Enkelt, kompakt rød- og nær-infrarødt panel med manuel styring til målrettet behandling af ansigt, led, knæ, ankel og kæbe.",
+        priceExclVat: 2156,       // 2.695 kr. inkl. moms
+        originalPriceExclVat: null,
         featured: false,
-        specs: [
-          "Mål: 32 × 22 cm",
-          "Bølgelængder: 660 nm (rød) + 850 nm (NIR)",
-          "Manuel betjening på siden",
+        highlights: [
+          "Mål: 32 × 22 cm – nem at flytte og placere",
+          "660 nm (rød) + 850 nm (nær-infrarød)",
+          "Manuel betjening med tænd/sluk-knapper på siden",
           "Beskyttelsesbriller medfølger"
-        ]
+        ],
+        overviewHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Kompakt og fleksibel fotobiomodulation</h3>
+          <p>RedBoost 300H er det mest enkle og kompakte panel i RedBoost-serien. Det er ideelt til fokuseret lysbehandling på specifikke områder af kroppen – såsom ansigt, kæbe, led, knæ, fødder, ankler eller områder med muskelspændinger.</p>
+          <p>På trods af det kompakte format (32 &times; 22 cm) leverer RedBoost 300H samme høje lysintensitet (irradians) som de større paneler i serien. Kombinationen af 660 nm rødlys og 850 nm nær-infrarødt lys understøtter cellernes energiomsætning (ATP), blodcirkulation og vævsregenerering.</p>
+          <h3 class="font-serif text-xl text-rl-darkblue pt-2">Enkel betjening</h3>
+          <p>Standardmodellen betjenes manuelt med tænd- og slukknapper på siden. Ønsker du touch, fjernbetjening, timer, styrkeregulering og pulserende NIR (1–20 Hz), kan du i stedet vælge <strong>RedBoost 300S</strong>.</p>
+        `,
+        specs: [
+          ["Model", "RedBoost 300H (Hvid – standard)"],
+          ["Mål", "32 cm høj × 22 cm bred"],
+          ["Bølgelængder", "660 nm (rød) + 850 nm (NIR)"],
+          ["Styring", "Manuel (tænd/sluk-knapper på siden)"],
+          ["Lysintensitet", "Høj irradians – testet af Teknologisk Institut (Rapport 291141)"],
+          ["Medfølger", "RedBoost 300H panel, strømkabel, beskyttelsesbriller"]
+        ],
+        usageHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Anbefalet anvendelse</h3>
+          <p>Sid eller stå foran panelet på en afstand af <strong>15–45 cm</strong> i <strong>5–15 minutter dagligt</strong>.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Regelmæssig, daglig brug året rundt giver den mest stabile effekt.</li>
+            <li>Brug de medfølgende beskyttelsesbriller, især ved behandling tæt på ansigtet.</li>
+            <li>Understøtter cellulær energi, hudkvalitet, restitution og lokal lindring.</li>
+          </ul>
+        `,
+        docsHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Dokumentation &amp; Vejledning</h3>
+          <p>RedBoost 300H er testet af Teknologisk Institut, hvilket dokumenterer bølgelængder og lysstyrke. Brugervejledning fremsendes ved bestilling eller forespørgsel.</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="dokumenter/Teknologisk-Institut-Rapport-291141-Test-af-LED-Panel.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-rl-darkblue text-rl-darkblue hover:bg-rl-darkblue hover:text-white px-4 py-2 rounded-full text-xs font-semibold transition">Teknologisk Institut Rapport 291141 &rarr;</a>
+          </div>
+        `
       },
       {
+        id: "rb300s",
         name: "RedBoost 300S",
-        badge: "Kompakt Touch & Puls",
-        description: "Kompakt luksusmodel med touch, fjernbetjening, timer, styrkeregulering og pulserende NIR.",
-        priceExclVat: 3436, // Normalpris: 4.295 kr. inkl. moms (aktuelt 3.795 kr. hos CryoVital -> 3036 ekskl. moms)
+        badge: "Kompakt · Touch & Puls",
+        // Billedsti: skift evt. hvis et andet billede tilhører 300S
+        image: "pictures/ChatGPT-Image-Apr-4-2026-10_06_25-AM.png",
+        stockStatus: "in_stock",
+        stockLabel: "Kampagnepris (spar 500 kr.) · På lager",
+        sizeShort: "32 × 22 cm",
+        wavelengthShort: "660 nm + 850 nm",
+        controlShort: "Touch, fjernbetjening, timer, 1–20 Hz",
+        shortDesc: "Kompakt touch-model med fjernbetjening, timer, styrkeregulering og pulserende NIR (1–20 Hz).",
+        priceExclVat: 3036,         // Aktuel kampagnepris: 3.795 kr. inkl. moms
+        originalPriceExclVat: 3436, // Førpris: 4.295 kr. inkl. moms
         featured: false,
+        highlights: [
+          "Mål: 32 × 22 cm – kraftig effekt i kompakt format",
+          "660 nm (rød) + 850 nm (NIR) med 1–20 Hz puls",
+          "Touchbetjening, fjernbetjening, timer & lysdæmper",
+          "Testet på alle styrker & pulseringer af Teknologisk Institut"
+        ],
+        overviewHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Kraftig effekt og fuld kontrol i kompakt format</h3>
+          <p>RedBoost 300S er touch-udgaven i det kompakte 300-format (32 &times; 22 cm) – perfekt til målrettet behandling af ansigt, kæbe, knæ, ankler, led og muskelspændinger.</p>
+          <p>Ud over høj irradians i 660 nm rødlys og 850 nm nær-infrarødt lys giver 300S fuld kontrol via touchpanel og fjernbetjening med timer, styrkeregulering og <strong>pulserende NIR-funktion (1–20 Hz)</strong> – en funktion, som i forskningen undersøges for forstærket effekt ved bl.a. neurologisk lysbehandling.</p>
+          <p>Panelet er testet af Teknologisk Institut på alle styrker og pulseringer, så du er sikret reel, dokumenteret lysintensitet.</p>
+        `,
         specs: [
-          "Mål: 32 × 22 cm",
-          "Bølgelængder: 660 nm (rød) + 850 nm (NIR)",
-          "Pulserende NIR (1–20 Hz) & timer",
-          "Fjernbetjening og briller medfølger"
-        ]
+          ["Model", "RedBoost 300S (Touch-model)"],
+          ["Mål", "32 cm høj × 22 cm bred"],
+          ["Bølgelængder", "660 nm (rød) + 850 nm (NIR)"],
+          ["Pulsfrekvens", "Pulserende NIR: 1–20 Hz"],
+          ["Styring", "Touch, fjernbetjening, timer & styrkeregulering"],
+          ["Dokumentation", "Teknologisk Institut (Rapport 291141)"],
+          ["Medfølger", "RedBoost 300S panel, fjernbetjening, strømkabel, beskyttelsesbriller"]
+        ],
+        usageHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Anbefalet anvendelse</h3>
+          <p>Sid eller stå i lyset på en afstand af <strong>15–45 cm</strong> i <strong>5–15 minutter dagligt</strong>.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Brug timer og styrkeregulering til at tilpasse behandlingen til ansigt eller dybere væv.</li>
+            <li>Pulserende NIR (1–20 Hz) kan aktiveres efter behov via touch eller fjernbetjening.</li>
+            <li>Brug de medfølgende beskyttelsesbriller ved direkte eksponering.</li>
+          </ul>
+        `,
+        docsHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Dokumentation &amp; Vejledning</h3>
+          <p>Testet og verificeret af Teknologisk Institut (Rapport 291141). Brugervejledning fremsendes ved bestilling eller forespørgsel.</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="dokumenter/Teknologisk-Institut-Rapport-291141-Test-af-LED-Panel.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-rl-darkblue text-rl-darkblue hover:bg-rl-darkblue hover:text-white px-4 py-2 rounded-full text-xs font-semibold transition">Teknologisk Institut Rapport 291141 &rarr;</a>
+          </div>
+        `
       },
       {
+        id: "rb300skin",
+        name: "RB300 SkinBoost",
+        badge: "Hudfokus · Blå + Rød + NIR",
+        image: "",
+        stockStatus: "inquiry",
+        stockLabel: "Kontakt for pris & aktuel lagerstatus",
+        sizeShort: "Kompakt (RB300)",
+        wavelengthShort: "Blåt + Rødt + NIR",
+        controlShort: "Touchskærm (6 programmer) + fjernbetjening",
+        shortDesc: "Specialudviklet 3-bølgelængde LED-panel (Blåt + Rødt + NIR) målrettet uren hud, rødme og hud i ubalance.",
+        priceExclVat: null,
+        originalPriceExclVat: null,
+        featured: false,
+        highlights: [
+          "3 lystyper: Blåt lys + Rødt lys + Nær-infrarødt (NIR)",
+          "Touchskærm med 6 forudindstillede programmer",
+          "Avanceret dimmer, timer, puls & synkronisering",
+          "Fjernbetjening og beskyttelsesbriller medfølger"
+        ],
+        overviewHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">3 bølgelængder i én samlet hudløsning</h3>
+          <p>RB300 SkinBoost LED-lyspanel er udviklet til dig, der ønsker en målrettet hjemmebehandling ved akne, uren hud, rødme, eksem og hud i ubalance.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Blåt lys:</strong> Hjælper med at reducere de bakterier, der forbindes med akne, og bidrager til at mindske urenheder og inflammation.</li>
+            <li><strong>Rødt lys:</strong> Beroliger huden, reducerer synlig rødme og understøtter hudens naturlige helingsprocesser.</li>
+            <li><strong>Nær-infrarødt lys (NIR):</strong> Arbejder i de dybere hudlag og understøtter vævets naturlige reparationsprocesser.</li>
+          </ul>
+          <h3 class="font-serif text-xl text-rl-darkblue pt-2">Intuitiv touchskærm på siden</h3>
+          <p>Swipe mellem 3 skærme: <strong>Skærm 1</strong> har 6 forudindstillede programmer (Muscle, Joint Pain, Sleep, Skin, Mood, Recovery). <strong>Skærm 2</strong> viser hurtigindstillinger (Dimmer, Pulse, Start/Pause, Synchronous Working, Default Mode). <strong>Skærm 3</strong> giver fuld kontrol over tid, timer, individuelle lystyper, lysstyrke og puls.</p>
+        `,
+        specs: [
+          ["Produktnavn", "RB300 SkinBoost LED-lyspanel"],
+          ["Lyskilder", "Blåt lys + Rødt lys + Nær-infrarødt lys (NIR)"],
+          ["Forudindstillede programmer", "6 stk. (Muscle, Joint Pain, Sleep, Skin, Mood, Recovery)"],
+          ["Avancerede funktioner", "Individuel dimmer (0–100 %), timer, mode, puls, synkronisering med flere paneler"],
+          ["Sikkerhed", "Testet for lav EMF og opfylder gældende standarder"],
+          ["Strøm", "230/240 V strømkabel"],
+          ["Pakken indeholder", "RB300 SkinBoost panel, strømkabel, beskyttelsesbriller, fjernbetjening"]
+        ],
+        usageHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Opstart (første uge)</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Start forsigtigt: <strong>Maks. 5–7 minutter pr. session</strong>, højst <strong>hver anden dag</strong>.</li>
+            <li>Hold <strong>mindst 30 cm afstand</strong> til panelet.</li>
+            <li>Stop straks ved rødme, irritation, svie eller andet ubehag.</li>
+          </ul>
+          <h3 class="font-serif text-xl text-rl-darkblue pt-2">Daglig anvendelse</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Placer panelet ca. <strong>30 cm fra huden</strong> (hele ansigtet eller specifikke problemområder).</li>
+            <li>Behandlingstid: <strong>10 minutter pr. område</strong>, minimum <strong>3 gange om ugen</strong> (maks. 10 min. pr. område ved hudbehandling).</li>
+            <li>Anbefalet indstilling ved hudbehandling: Rød 100 %, NIR 100 %, uden pulsering (0 Hz).</li>
+          </ul>
+          <h3 class="font-serif text-xl text-rl-darkblue pt-2">Vigtige forholdsregler</h3>
+          <p><strong>Brug altid de medfølgende beskyttelsesbriller og kig aldrig direkte ind i lyset.</strong> Personer med lysfølsomhed, hud- eller øjensygdomme eller personer, der tager lysfølsom medicin, bør kontakte egen læge før brug.</p>
+        `,
+        docsHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Brugervejledning</h3>
+          <p>Komplet dansk brugervejledning med skærmbilleder af touchmenuen.</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="dokumenter/Brugervejledidng-RB300-SkinBoost-LED.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-rl-darkblue text-rl-darkblue hover:bg-rl-darkblue hover:text-white px-4 py-2 rounded-full text-xs font-semibold transition">Hent Brugervejledning (PDF) &rarr;</a>
+          </div>
+        `
+      },
+      {
+        id: "rb1500",
         name: "RedBoost 1500",
-        badge: "Hjemme / Halv- & Helkrop",
-        description: "Kraftigt panel til effektiv daglig behandling, restitution og energi i hjemmet.",
+        badge: "Hjemme · Halv- & Helkrop",
+        image: "pictures/RB1500-hvid_3.png",
+        stockStatus: "partial",
+        stockLabel: "Sort udsolgt (tilbage start jan.) · Hvid på lager",
+        sizeShort: "92 × 28 cm",
+        wavelengthShort: "660 nm + 850 nm",
+        controlShort: "Styrke, timer, fjernbetjening, 1–20 Hz",
+        shortDesc: "Kraftigt 92 × 28 cm panel til effektiv helkropsbehandling i hjemmet med pulserende NIR, timer og fjernbetjening.",
         priceExclVat: 5836, // 7.295 kr. inkl. moms
+        originalPriceExclVat: null,
         featured: false,
+        highlights: [
+          "Mål: 92 × 28 cm – dækker store dele af kroppen",
+          "660 nm (rød) + 850 nm (NIR) med 1–20 Hz puls",
+          "Justerbar styrke, timer og fjernbetjening",
+          "Dokumenteret i Teknologisk Institut Rapport 291141"
+        ],
+        overviewHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Professionel helkropsbehandling i hjemmet</h3>
+          <p>RedBoost 1500 kombinerer høj lysintensitet med en størrelse på <strong>92 cm i højden og 28 cm i bredden</strong>, så du kan behandle store kropsområder effektivt uden at panelet fylder for meget i hjemmet.</p>
+          <p>Kombinationen af 660 nm rødlys (hud og overfladisk væv) og 850 nm nær-infrarødt lys (dybere muskler, led og celleenergi) giver et kraftigt energiboost. Det nær-infrarøde lys kan pulseres mellem 1 og 20 Hz, hvilket forskning peger på kan forstærke effekten ved bl.a. neurologisk anvendelse.</p>
+          <h3 class="font-serif text-xl text-rl-darkblue pt-2">Lagerstatus på farver</h3>
+          <p><strong>Bemærk:</strong> RedBoost 1500 er aktuelt <strong>udsolgt i sort</strong> (forventes tilbage på lager i starten af januar), men er <strong>tilgængelig i hvid</strong>.</p>
+        `,
         specs: [
-          "Mål: 92 × 28 cm",
-          "Bølgelængder: 660 nm (rød) + 850 nm (NIR)",
-          "Pulserende NIR (1–20 Hz), timer & styrke",
-          "Fjernbetjening medfølger"
-        ]
+          ["Model", "RedBoost 1500"],
+          ["Farver &amp; Lager", "Hvid (på lager) · Sort (udsolgt – tilbage start januar)"],
+          ["Mål", "92 cm høj × 28 cm bred"],
+          ["Bølgelængder", "660 nm (rød) + 850 nm (NIR)"],
+          ["Pulserende NIR", "1–20 Hz"],
+          ["Styring", "Justerbar styrke, timer &amp; fjernbetjening"],
+          ["Dokumentation", "Testet af Teknologisk Institut (Rapport 291141 – 66,9 mW/cm² @ 15 cm, 64,9 mW/cm² @ 30 cm)"]
+        ],
+        usageHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Anbefalet anvendelse</h3>
+          <p>Sæt dig eller stil dig foran panelet på <strong>15–45 cm afstand</strong> i <strong>5–15 minutter dagligt</strong>.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Den høje irradians sikrer effektiv behandling selv på længere afstand (op til 45 cm).</li>
+            <li>Brug gerne dagligt året rundt for at understøtte ATP-produktion, restitution, søvnkvalitet, hudens sundhed og mental klarhed.</li>
+          </ul>
+        `,
+        docsHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Dokumentation &amp; Vejledning</h3>
+          <p>Model RB1500T er testpanelet i Teknologisk Instituts rapport nr. 291141 (se måletabellen i den udfoldelige sektion på siden). Brugervejledning fremsendes ved bestilling eller forespørgsel.</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="dokumenter/Teknologisk-Institut-Rapport-291141-Test-af-LED-Panel.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-rl-darkblue text-rl-darkblue hover:bg-rl-darkblue hover:text-white px-4 py-2 rounded-full text-xs font-semibold transition">Teknologisk Institut Rapport 291141 &rarr;</a>
+          </div>
+        `
       },
       {
+        id: "rb6000",
         name: "RedBoost 6000",
         badge: "Professionelt Fuldkropspanel",
-        description: "Kraftigt fuldkropspanel til klinik, sport og seriøs hjemmerestitution.",
+        image: "pictures/RB6000.png",
+        stockStatus: "in_stock",
+        stockLabel: "På lager / Bestillingsvare (Hvid & Sort)",
+        sizeShort: "180 × 60 × 6,5 cm",
+        wavelengthShort: "630, 660, 810, 830, 850 nm",
+        controlShort: "3 tilstande, timer 1–30 min, fjernbetjening",
+        shortDesc: "High-performance 1820W fuldkropspanel med 1.200 LED'er, 5 bølgelængder og 190 mW/cm² irradians til klinik, sport og private.",
         priceExclVat: 27996, // 34.995 kr. inkl. moms
+        originalPriceExclVat: null,
         featured: true,
+        highlights: [
+          "1.200 LED'er · 1820W · 5 bølgelængder (630–850 nm)",
+          "190 mW/cm² irradians ved 7,6 cm · 30° lysvinkel",
+          "0 µT EMF (Bolls ApS), flicker-fri, 52 dB, 18 blæsere",
+          "Stålchassis · >100.000 timers levetid · 2 års garanti"
+        ],
+        overviewHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Kompromisløs fuldkrops-fotobiomodulation</h3>
+          <p>RedBoost 6000 er udviklet til klinikker, sportsteams, wellnesscentre og private med høje krav til ydeevne og driftssikkerhed. Med <strong>1.200 højeffekt-LED'er</strong> og en irradians på <strong>190 mW/cm² ved 7,6 cm</strong> leverer panelet dybdegående behandling af hele kroppen på én gang.</p>
+          <p>Panelet kombinerer fem dokumenterede bølgelængder – <strong>630, 660, 810, 830 og 850 nm</strong> – så både overfladisk væv/hud og dybere muskler, led og mitokondrier stimuleres effektivt.</p>
+          <h3 class="font-serif text-xl text-rl-darkblue pt-2">Typiske anvendelsesområder</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Restitution efter fysisk aktivitet og sportspræstation</li>
+            <li>Muskel- og ledsmerter samt stivhed</li>
+            <li>Hudforbedring og kollagenproduktion</li>
+            <li>Søvnkvalitet, energiniveau og generelt velvære</li>
+          </ul>
+          <p class="text-xs text-rl-taupe-dark italic pt-1">Kontakt os gerne for pris på demovarer, gulvstativ (tilkøb) eller sparring omkring klinikopsætning.</p>
+          <h3 class="font-serif text-xl text-rl-darkblue pt-2">Flere billeder af RedBoost 6000</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <img src="pictures/RB6000-3.png" alt="RedBoost 6000 vinkel" class="w-full rounded-xl border border-rl-lightbg object-cover aspect-[4/3]" />
+            <img src="pictures/RB6000-Roedlyspanel.png" alt="RedBoost 6000 rødlyspanel" class="w-full rounded-xl border border-rl-lightbg object-cover aspect-[4/3]" />
+            <img src="pictures/RB6000-Bagside.png" alt="RedBoost 6000 bagside" class="w-full rounded-xl border border-rl-lightbg object-cover aspect-[4/3]" />
+          </div>
+        `,
         specs: [
-          "1.200 LED: 630, 660, 810, 830 & 850 nm",
-          "190 mW/cm² irradians ved 7,6 cm",
-          "0 µT EMF, flicker-fri, 52 dB lydniveau",
-          "Fjernbetjening og briller medfølger"
-        ]
+          ["Model", "RedBoost 6000 (PRO 6000)"],
+          ["Effekt", "1820 W"],
+          ["LED-fordeling", "1.200 stk. (120 + 360 + 60 + 60 + 600)"],
+          ["Bølgelængder*", "630 / 660 / 810 / 830 / 850 nm"],
+          ["Lysvinkel", "30°"],
+          ["Irradians", "190 mW/cm² @ 7,6 cm"],
+          ["Driftstilstande", "Rød + NIR / Kun rød / Kun NIR"],
+          ["Behandlingstid", "Justerbar: 1–30 minutter"],
+          ["Størrelse (panel)", "1800 × 600 × 65 mm"],
+          ["Pakkestørrelse", "195 × 71 × 15 cm"],
+          ["Vægt (netto / brutto)", "33 kg / 40 kg"],
+          ["Køling &amp; Lydniveau", "18 indbyggede køleblæsere · 52 dB @ 15 cm"],
+          ["Flicker &amp; EMF**", "Flicker-fri · 0 µT @ 7,6 cm"],
+          ["Materiale &amp; Farver", "Stålchassis · Hvid eller Sort"],
+          ["Strømforsyning &amp; Drift", "100V–250V · -20 °C til +40 °C"],
+          ["Levetid &amp; Garanti", "&gt;100.000 timer · 2 års garanti"],
+          ["Indhold i æske", "RedBoost PRO 6000 panel, fjernbetjening, strømledning, beskyttelsesbriller"]
+        ],
+        usageHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Anbefalet anvendelse</h3>
+          <p>Stil eller sæt dig <strong>15–45 cm fra panelet</strong> i <strong>5–20 minutter</strong>, dagligt eller efter fysisk aktivitet.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Kan anvendes stående, vægmonteret eller monteret på mobilt stativ (tilkøb).</li>
+            <li>Vælg mellem 3 programmer: Rød + NIR, Kun rød eller Kun NIR.</li>
+            <li>Beskyttelsesbriller anbefales ved behov, især i starten; derefter kan behandling ske med lukkede øjne.</li>
+          </ul>
+        `,
+        docsHtml: `
+          <h3 class="font-serif text-xl text-rl-darkblue">Teknisk dokumentation</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>*Bølgelængderne er målt af Teknologisk Institut (Rapport 291141).</li>
+            <li>**EMF er målt af Bolls ApS og fundet under grænseværdierne i standarden EN 55032 for multimedieudstyr.</li>
+          </ul>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="dokumenter/Teknologisk-Institut-Rapport-291141-Test-af-LED-Panel.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-rl-darkblue text-rl-darkblue hover:bg-rl-darkblue hover:text-white px-4 py-2 rounded-full text-xs font-semibold transition">Teknologisk Institut Rapport 291141 &rarr;</a>
+            <a href="mailto:kontakt@rechargelife.dk?subject=Foresp%C3%B8rgsel%20om%20demovare%20eller%20stativ%20(RedBoost%206000)" class="inline-flex items-center gap-2 border border-rl-darkblue text-rl-darkblue hover:bg-rl-darkblue hover:text-white px-4 py-2 rounded-full text-xs font-semibold transition">Forespørg på demovare / stativ &rarr;</a>
+          </div>
+        `
       }
     ];
 
     let vatMode = 'incl';
+    let activeProduct = null;
+    let activeTab = 'overview';
 
     function formatDKK(amount) {
+      if (amount === null || amount === undefined) return "Kontakt for pris";
       return Math.round(amount).toLocaleString('da-DK') + " kr.";
+    }
+
+    function getPriceData(p) {
+      if (p.priceExclVat === null || p.priceExclVat === undefined) {
+        return { hasPrice: false, main: "Kontakt for pris", sub: "Pris oplyses ved henvendelse", orig: null };
+      }
+      const factor = 1 - (globalDiscountPercent / 100);
+      const finalExcl = p.priceExclVat * factor;
+      const finalIncl = finalExcl * 1.25;
+
+      const origExcl = p.originalPriceExclVat || (globalDiscountPercent > 0 ? p.priceExclVat : null);
+      const origIncl = origExcl ? origExcl * 1.25 : null;
+
+      const main = vatMode === 'incl' ? formatDKK(finalIncl) : formatDKK(finalExcl);
+      const label = vatMode === 'incl' ? "inkl. moms" : "ekskl. moms";
+      const sub = vatMode === 'incl'
+        ? `${label} · ${formatDKK(finalExcl)} ekskl. moms`
+        : `${label} · ${formatDKK(finalIncl)} inkl. moms`;
+      const orig = origExcl ? (vatMode === 'incl' ? formatDKK(origIncl) : formatDKK(origExcl)) : null;
+
+      return { hasPrice: true, main, sub, orig };
+    }
+
+    function getRibbonHtml(p) {
+      if (p.stockStatus === 'sold_out') {
+        return '<span class="absolute top-3 right-3 z-10 bg-red-700 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">Udsolgt</span>';
+      }
+      if (p.stockStatus === 'partial') {
+        return '<span class="absolute top-3 right-3 z-10 bg-amber-700 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">Sort udsolgt · Hvid på lager</span>';
+      }
+      if (p.originalPriceExclVat) {
+        return '<span class="absolute top-3 right-3 z-10 bg-rl-darkblue text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">Kampagnepris</span>';
+      }
+      return '';
+    }
+
+    function getStockTextClass(status) {
+      if (status === 'sold_out') return 'text-red-700';
+      if (status === 'partial') return 'text-amber-800';
+      if (status === 'inquiry') return 'text-rl-taupe-dark';
+      return 'text-emerald-800';
+    }
+
+    function getTableStatusText(p) {
+      if (p.stockStatus === 'sold_out') return '<span class="text-red-700 font-semibold">Udsolgt</span>';
+      if (p.stockStatus === 'partial') return '<span class="text-amber-800 font-semibold">Hvid på lager · Sort udsolgt (start jan.)</span>';
+      if (p.stockStatus === 'inquiry') return '<span class="text-rl-taupe-dark">Kontakt for status</span>';
+      return '<span class="text-emerald-800 font-semibold">På lager</span>';
+    }
+
+    function renderComparisonTable() {
+      const tbody = document.getElementById('comparison-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = products.map(p => {
+        const price = getPriceData(p);
+        const origHtml = price.orig ? ` <span class="text-xs text-rl-black/50 line-through ml-1">${price.orig}</span>` : '';
+        return `
+          <tr>
+            <td><strong class="text-rl-darkblue">${p.name}</strong></td>
+            <td>${p.sizeShort}</td>
+            <td>${p.wavelengthShort}</td>
+            <td>${p.controlShort}</td>
+            <td>${getTableStatusText(p)}</td>
+            <td class="whitespace-nowrap font-medium">${price.main}${origHtml}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function renderProducts() {
       const grid = document.getElementById('product-grid');
-      const discountFactor = 1 - (globalDiscountPercent / 100);
-
       grid.innerHTML = products.map(p => {
-        const baseExcl = p.priceExclVat;
-        const finalExcl = baseExcl * discountFactor;
-        const baseIncl = baseExcl * 1.25;
-        const finalIncl = finalExcl * 1.25;
-
-        const mainPrice = vatMode === 'incl' ? formatDKK(finalIncl) : formatDKK(finalExcl);
-        const origPrice = vatMode === 'incl' ? formatDKK(baseIncl) : formatDKK(baseExcl);
-        const mainLabel = vatMode === 'incl' ? "inkl. moms" : "ekskl. moms";
-        const subPrice = vatMode === 'incl'
-          ? `${formatDKK(finalExcl)} ekskl. moms`
-          : `${formatDKK(finalIncl)} inkl. moms`;
+        const price = getPriceData(p);
+        const stockCls = getStockTextClass(p.stockStatus);
+        const borderCls = p.featured ? 'border-2 border-rl-darkblue shadow-md' : 'border border-rl-lightbg shadow-sm';
 
         return `
-          <div class="card ${p.featured ? 'featured' : ''}">
-            <div>
-              <span class="badge">${p.badge}</span>
-              <h2>${p.name}</h2>
-              <p class="desc">${p.description}</p>
-              <div class="price-block">
-                ${globalDiscountPercent > 0 ? `<div class="price-original">${origPrice} (-${globalDiscountPercent}%)</div>` : ''}
-                <div class="price-main">${mainPrice}</div>
-                <div class="price-sub">${mainLabel} · ${subPrice}</div>
-              </div>
-              <ul class="specs">
-                ${p.specs.map(s => `<li>${s}</li>`).join('')}
-              </ul>
+          <article class="card bg-white ${borderCls} rounded-2xl overflow-hidden flex flex-col transition-shadow hover:shadow-lg ${p.stockStatus === 'sold_out' ? 'sold-out' : ''}">
+            <div class="relative w-full aspect-[4/3] bg-[#F3F6F8] border-b border-rl-lightbg flex items-center justify-center overflow-hidden">
+              ${getRibbonHtml(p)}
+              ${p.image
+                ? `<img src="${p.image}" alt="${p.name}" class="product-img w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                   <div class="hidden text-xs text-rl-black/60 text-center p-4">Billede mangler:<br><code>${p.image}</code></div>`
+                : `<div class="text-center p-6">
+                     <strong class="font-serif text-xl text-rl-darkblue block mb-1">${p.name}</strong>
+                     <span class="text-xs text-rl-taupe-dark">Produktbillede på vej</span>
+                   </div>`
+              }
             </div>
-          </div>
+
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-rl-lightblue/40 text-rl-darkblue px-2.5 py-0.5 rounded-full">
+                  ${p.badge}
+                </span>
+                ${p.stockStatus === 'sold_out'
+                  ? '<span class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full">Udsolgt</span>'
+                  : ''}
+              </div>
+
+              <h2 class="font-serif text-2xl text-rl-darkblue mb-2">${p.name}</h2>
+              <p class="text-sm text-rl-black/75 leading-relaxed mb-5">${p.shortDesc}</p>
+
+              <div class="bg-[#FAF9F6] border border-rl-lightbg rounded-xl p-4 mb-5 ${p.stockStatus === 'sold_out' ? 'opacity-75' : ''}">
+                ${price.orig ? `<div class="text-xs text-rl-black/55 line-through mb-0.5">Førpris: ${price.orig}</div>` : ''}
+                <div class="text-2xl font-bold text-rl-darkblue leading-tight">${price.main}</div>
+                <div class="text-xs text-rl-black/65 mt-1">${price.sub}</div>
+                <div class="text-xs font-semibold mt-2 ${stockCls}">${p.stockLabel}</div>
+              </div>
+
+              <ul class="text-xs sm:text-sm text-rl-black/80 divide-y divide-rl-lightbg mb-6">
+                ${p.highlights.map(h => `<li class="py-1.5">${h}</li>`).join('')}
+              </ul>
+
+              <div class="mt-auto">
+                <button
+                  type="button"
+                  onclick="openModal('${p.id}')"
+                  class="w-full bg-rl-darkblue hover:bg-rl-black text-white font-semibold py-3 px-4 rounded-full text-sm transition cursor-pointer"
+                >
+                  Læs specifikationer &amp; anvendelse
+                </button>
+              </div>
+            </div>
+          </article>
         `;
       }).join('');
+      renderComparisonTable();
+    }
+
+    function openModal(productId) {
+      activeProduct = products.find(p => p.id === productId);
+      if (!activeProduct) return;
+      activeTab = 'overview';
+
+      document.getElementById('modal-badge').textContent = activeProduct.badge;
+      document.getElementById('modal-title').textContent = activeProduct.name;
+      const cta = document.getElementById('modal-cta-link');
+      cta.href = `mailto:kontakt@rechargelife.dk?subject=${encodeURIComponent('Forespørgsel om ' + activeProduct.name)}`;
+
+      updateModalPrice();
+      renderModalTab();
+
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('modal-open');
+    }
+
+    function updateModalPrice() {
+      if (!activeProduct) return;
+      const price = getPriceData(activeProduct);
+      const el = document.getElementById('modal-price-summary');
+      el.innerHTML = `${price.main} <span class="block text-xs font-normal text-rl-black/65">${price.sub}</span>`;
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('modal-open');
+      activeProduct = null;
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'product-modal') closeModal();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      renderModalTab();
+    }
+
+    function renderModalTab() {
+      if (!activeProduct) return;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === activeTab);
+      });
+
+      const body = document.getElementById('modal-body');
+      body.scrollTop = 0;
+
+      if (activeTab === 'overview') {
+        body.innerHTML = activeProduct.overviewHtml;
+      } else if (activeTab === 'specs') {
+        body.innerHTML = `
+          <h3 class="font-serif text-xl text-rl-darkblue mb-3">Tekniske specifikationer – ${activeProduct.name}</h3>
+          <table class="spec-kv-table">
+            <tbody>
+              ${activeProduct.specs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        `;
+      } else if (activeTab === 'usage') {
+        body.innerHTML = activeProduct.usageHtml;
+      } else if (activeTab === 'docs') {
+        body.innerHTML = activeProduct.docsHtml;
+      }
     }
 
     function setVatMode(mode) {
@@ -315,7 +970,12 @@
       document.getElementById('btn-incl').classList.toggle('active', mode === 'incl');
       document.getElementById('btn-excl').classList.toggle('active', mode === 'excl');
       renderProducts();
+      updateModalPrice();
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeProduct) closeModal();
+    });
 
     renderProducts();
   </script>
