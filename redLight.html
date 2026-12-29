@@ -9,7 +9,7 @@
   <meta name="googlebot" content="noindex, nofollow" />
 
   <title>RedBoost Rødlyspaneler | RechargeLife</title>
-  <meta name="description" content="Pris- og produktoversigt over RedBoost rød- og nær-infrarøde LED-paneler (300H, 300S, SkinBoost, 1500 og 6000) – testet af Teknologisk Institut." />
+  <meta name="description" content="Pris- og produktoversigt over RedBoost rød- og nær-infrarøde LED-paneler (300H, 300S, SkinBoost, 1500 og 6000) samt gulvstandere – testet af Teknologisk Institut." />
   <link rel="icon" href="favicon.png" type="image/png" />
 
   <!-- Fonts: Belleza & Inter (matcher rechargelife.dk) -->
@@ -232,6 +232,18 @@
     <!-- ======= PRODUKTKORT ======= -->
     <section class="container mx-auto max-w-7xl px-6 py-12 md:py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="product-grid"></div>
+
+      <!-- ======= TILBEHØR (Gulvstandere & stativer) ======= -->
+      <div class="mt-14 pt-10 border-t border-rl-lightbg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <p class="uppercase tracking-[0.18em] text-[11px] text-rl-taupe-dark font-semibold mb-1">Tilbehør</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-rl-darkblue">Gulvstandere &amp; stativer</h2>
+          </div>
+          <p class="text-xs text-rl-black/65">Priserne følger moms-valget øverst på siden.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" id="accessories-grid"></div>
+      </div>
 
       <p class="text-center text-xs text-rl-taupe-dark mt-8 leading-relaxed">
         Alle priser er vejledende udsalgspriser i DKK. Kontakt os gerne ved spørgsmål til valg af panel, leveringstid, demovarer eller gulvstander.
@@ -512,8 +524,8 @@
         id: "rb300s",
         name: "RedBoost 300S",
         badge: "Kompakt · Touch & Puls",
-        // Billedsti: skift evt. hvis et andet billede tilhører 300S
-        image: "pictures/ChatGPT-Image-Apr-4-2026-10_06_25-AM.png",
+        // Intet separat billede af sort RedBoost 300S i pictures/-mappen endnu
+        image: "",
         stockStatus: "in_stock",
         stockLabel: "Kampagnepris (spar 500 kr.) · På lager",
         sizeShort: "32 × 22 cm",
@@ -565,9 +577,9 @@
         id: "rb300skin",
         name: "RB300 SkinBoost",
         badge: "Hudfokus · Blå + Rød + NIR",
-        image: "",
-        stockStatus: "inquiry",
-        stockLabel: "Kontakt for pris & aktuel lagerstatus",
+        image: "pictures/ChatGPT-Image-Apr-4-2026-10_06_25-AM.png",
+        stockStatus: "sold_out",
+        stockLabel: "Midlertidigt udsolgt – kontakt os for pris & leveringstid",
         sizeShort: "Kompakt (RB300)",
         wavelengthShort: "Blåt + Rødt + NIR",
         controlShort: "Touchskærm (6 programmer) + fjernbetjening",
@@ -758,6 +770,27 @@
       }
     ];
 
+    const accessories = [
+      {
+        id: "gulvstander-rb1500",
+        name: "Gulvstander til rødlys RB1500",
+        badge: "Tilbehør",
+        stockStatus: "in_stock",
+        stockLabel: "På lager",
+        priceExclVat: 399.2, // 499,00 kr. inkl. moms
+        shortDesc: "Gulvstander til fritstående opstilling af RedBoost 1500."
+      },
+      {
+        id: "gulvstativ-rb1500",
+        name: "Gulvstativ til RB1500",
+        badge: "Tilbehør · Flere varianter",
+        stockStatus: "in_stock",
+        stockLabel: "På lager – flere varianter",
+        priceExclVat: 399.2, // 499,00 kr. inkl. moms
+        shortDesc: "Gulvstativ til RB1500. Kontakt os for variant og kompatibilitet."
+      }
+    ];
+
     let vatMode = 'incl';
     let activeProduct = null;
     let activeTab = 'overview';
@@ -834,6 +867,30 @@
       }).join('');
     }
 
+    function renderAccessories() {
+      const grid = document.getElementById('accessories-grid');
+      if (!grid) return;
+      grid.innerHTML = accessories.map(a => {
+        const price = getPriceData(a);
+        return `
+          <article class="bg-white border border-rl-lightbg rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm hover:shadow-md transition-shadow">
+            <div class="space-y-1.5">
+              <span class="inline-block text-[10px] font-semibold uppercase tracking-wider bg-rl-lightblue/40 text-rl-darkblue px-2.5 py-0.5 rounded-full">
+                ${a.badge}
+              </span>
+              <h3 class="font-serif text-xl text-rl-darkblue">${a.name}</h3>
+              <p class="text-xs text-rl-black/70 leading-relaxed">${a.shortDesc}</p>
+              <div class="text-xs font-semibold text-emerald-800 pt-0.5">${a.stockLabel}</div>
+            </div>
+            <div class="sm:text-right shrink-0 bg-[#FAF9F6] border border-rl-lightbg rounded-xl px-4 py-3 min-w-[165px]">
+              <div class="text-xl font-bold text-rl-darkblue leading-tight">${price.main}</div>
+              <div class="text-[11px] text-rl-black/65 mt-0.5">${price.sub}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
     function renderProducts() {
       const grid = document.getElementById('product-grid');
       grid.innerHTML = products.map(p => {
@@ -892,6 +949,7 @@
           </article>
         `;
       }).join('');
+      renderAccessories();
       renderComparisonTable();
     }
 
