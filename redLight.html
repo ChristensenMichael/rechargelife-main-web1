@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Forhindrer indeksering i Google og andre søgemaskiner -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>Prisoversigt – Rødlyspaneler | RechargeLife</title>
+  <style>
+    :root {
+      --primary: #013F58;
+      --bg: #FAF9F6;
+      --accent: #B6CCD7;
+      --text: #1A2B34;
+      --muted: #5A6D77;
+      --card-bg: #FFFFFF;
+      --border: #E2E8EC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .brand {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .vat-toggle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .vat-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vat-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(1, 63, 88, 0.05);
+    }
+
+    .card.featured {
+      border: 2px solid var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .price-block {
+      margin: 1rem 0 1.25rem;
+      padding: 1rem;
+      background: var(--bg);
+      border-radius: 8px;
+    }
+
+    .price-original {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 0.15rem;
+    }
+
+    .price-main {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .price-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .specs {
+      list-style: none;
+      font-size: 0.88rem;
+    }
+
+    .specs li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .specs li:last-child {
+      border-bottom: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">RechargeLife</div>
+      <h1>Rødlyspaneler – Prisoversigt</h1>
+      <p class="subtitle">RedBoost-serien i samarbejde med CryoVital</p>
+    </header>
+
+    <div class="vat-toggle">
+      <button class="vat-btn active" id="btn-incl" onclick="setVatMode('incl')">Priser inkl. moms (Privat)</button>
+      <button class="vat-btn" id="btn-excl" onclick="setVatMode('excl')">Priser ekskl. moms (Erhverv)</button>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+
+    <footer>
+      <p>Alle priser er i DKK. Alle RedBoost-paneler er testet af Teknologisk Institut (Rapport 291141). Kontakt RechargeLife for bestilling og rådgivning.</p>
+    </footer>
+  </div>
+
+  <script>
+    // JUSTER PRISER ELLER SÆT EN SAMLET RABATPROCENT HER (f.eks. 5 eller 10):
+    const globalDiscountPercent = 0;
+
+    const products = [
+      {
+        name: "RedBoost 300H",
+        badge: "Kompakt Standard",
+        description: "Kompakt panel til målrettet behandling af ansigt, led, knæ, nakke og kæbe.",
+        priceExclVat: 2156, // 2.695 kr. inkl. moms
+        featured: false,
+        specs: [
+          "Mål: 32 × 22 cm",
+          "Bølgelængder: 660 nm (rød) + 850 nm (NIR)",
+          "Manuel betjening på siden",
+          "Beskyttelsesbriller medfølger"
+        ]
+      },
+      {
+        name: "RedBoost 300S",
+        badge: "Kompakt Touch & Puls",
+        description: "Kompakt luksusmodel med touch, fjernbetjening, timer, styrkeregulering og pulserende NIR.",
+        priceExclVat: 3436, // Normalpris: 4.295 kr. inkl. moms (aktuelt 3.795 kr. hos CryoVital -> 3036 ekskl. moms)
+        featured: false,
+        specs: [
+          "Mål: 32 × 22 cm",
+          "Bølgelængder: 660 nm (rød) + 850 nm (NIR)",
+          "Pulserende NIR (1–20 Hz) & timer",
+          "Fjernbetjening og briller medfølger"
+        ]
+      },
+      {
+        name: "RedBoost 1500",
+        badge: "Hjemme / Halv- & Helkrop",
+        description: "Kraftigt panel til effektiv daglig behandling, restitution og energi i hjemmet.",
+        priceExclVat: 5836, // 7.295 kr. inkl. moms
+        featured: false,
+        specs: [
+          "Mål: 92 × 28 cm",
+          "Bølgelængder: 660 nm (rød) + 850 nm (NIR)",
+          "Pulserende NIR (1–20 Hz), timer & styrke",
+          "Fjernbetjening medfølger"
+        ]
+      },
+      {
+        name: "RedBoost 6000",
+        badge: "Professionelt Fuldkropspanel",
+        description: "Kraftigt fuldkropspanel til klinik, sport og seriøs hjemmerestitution.",
+        priceExclVat: 27996, // 34.995 kr. inkl. moms
+        featured: true,
+        specs: [
+          "1.200 LED: 630, 660, 810, 830 & 850 nm",
+          "190 mW/cm² irradians ved 7,6 cm",
+          "0 µT EMF, flicker-fri, 52 dB lydniveau",
+          "Fjernbetjening og briller medfølger"
+        ]
+      }
+    ];
+
+    let vatMode = 'incl';
+
+    function formatDKK(amount) {
+      return Math.round(amount).toLocaleString('da-DK') + " kr.";
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const discountFactor = 1 - (globalDiscountPercent / 100);
+
+      grid.innerHTML = products.map(p => {
+        const baseExcl = p.priceExclVat;
+        const finalExcl = baseExcl * discountFactor;
+        const baseIncl = baseExcl * 1.25;
+        const finalIncl = finalExcl * 1.25;
+
+        const mainPrice = vatMode === 'incl' ? formatDKK(finalIncl) : formatDKK(finalExcl);
+        const origPrice = vatMode === 'incl' ? formatDKK(baseIncl) : formatDKK(baseExcl);
+        const mainLabel = vatMode === 'incl' ? "inkl. moms" : "ekskl. moms";
+        const subPrice = vatMode === 'incl'
+          ? `${formatDKK(finalExcl)} ekskl. moms`
+          : `${formatDKK(finalIncl)} inkl. moms`;
+
+        return `
+          <div class="card ${p.featured ? 'featured' : ''}">
+            <div>
+              <span class="badge">${p.badge}</span>
+              <h2>${p.name}</h2>
+              <p class="desc">${p.description}</p>
+              <div class="price-block">
+                ${globalDiscountPercent > 0 ? `<div class="price-original">${origPrice} (-${globalDiscountPercent}%)</div>` : ''}
+                <div class="price-main">${mainPrice}</div>
+                <div class="price-sub">${mainLabel} · ${subPrice}</div>
+              </div>
+              <ul class="specs">
+                ${p.specs.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setVatMode(mode) {
+      vatMode = mode;
+      document.getElementById('btn-incl').classList.toggle('active', mode === 'incl');
+      document.getElementById('btn-excl').classList.toggle('active', mode === 'excl');
+      renderProducts();
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
