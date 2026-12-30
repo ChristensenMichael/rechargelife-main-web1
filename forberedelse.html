@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="da" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
@@ -143,7 +143,6 @@
       <a href="hvad-er-hbot.html" class="mobile-nav-link block py-3 border-b border-white/10">Hvad er HBOT?</a>
       <a href="behandlinger.html" class="mobile-nav-link block py-3 border-b border-white/10">Behandlingsområder</a>
       <a href="priser.html" class="mobile-nav-link block py-3 border-b border-white/10">Priser og booking</a>
-      <a href="forberedelse.html" class="mobile-nav-link block py-3 border-b border-white/10">Forberedelse og trykudligning</a>
       <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-3 border-b border-white/10">Hjemmeleje ↗</a>
       <a href="https://lab.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-3 border-b border-white/10">RechargeLife Lab (værktøjer) ↗</a>
       <a href="om-os.html" class="mobile-nav-link block py-3 border-b border-white/10">Om os og kontakt</a>
@@ -591,123 +590,123 @@
   </div>
 
   <script>
-    (function () {
-      const openBtn = document.getElementById('open-contact-modal');
-      const closeBtn = document.getElementById('close-contact-modal');
-      const modal = document.getElementById('contact-modal');
-      const modalContent = document.getElementById('contact-modal-content');
-      const popupForm = document.getElementById('popup-contact-form');
-      const sideKilde = document.getElementById('modal-side-kilde');
-      if (!openBtn || !modal || !modalContent || modal.dataset.rlModalBound) return;
-      modal.dataset.rlModalBound = 'true';
+  (function () {
+    const openBtn = document.getElementById('open-contact-modal');
+    const closeBtn = document.getElementById('close-contact-modal');
+    const modal = document.getElementById('contact-modal');
+    const modalContent = document.getElementById('contact-modal-content');
+    const popupForm = document.getElementById('popup-contact-form');
+    const sideKilde = document.getElementById('modal-side-kilde');
+    if (!openBtn || !modal || !modalContent || modal.dataset.rlModalBound) return;
+    modal.dataset.rlModalBound = 'true';
 
-      if (sideKilde) {
-        sideKilde.value = `${document.title} (${window.location.pathname})`;
+    if (sideKilde) {
+      sideKilde.value = `${document.title} (${window.location.pathname})`;
+    }
+
+    const focusableSelector = 'button, [href], input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])';
+
+    const openModal = () => {
+      modal.removeAttribute('inert');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.setAttribute('aria-hidden', 'false');
+      modalContent.classList.remove('scale-95');
+      modalContent.classList.add('scale-100');
+      const firstInput = modalContent.querySelector('#modal-navn') || closeBtn;
+      if (firstInput) firstInput.focus();
+    };
+
+    const closeModal = () => {
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('inert', '');
+      modalContent.classList.remove('scale-100');
+      modalContent.classList.add('scale-95');
+      openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (modal.getAttribute('aria-hidden') === 'true') return;
+      if (e.key === 'Escape') {
+        closeModal();
+        return;
       }
-
-      const focusableSelector = 'button, [href], input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])';
-
-      const openModal = () => {
-        modal.removeAttribute('inert');
-        modal.classList.remove('opacity-0', 'pointer-events-none');
-        modal.setAttribute('aria-hidden', 'false');
-        modalContent.classList.remove('scale-95');
-        modalContent.classList.add('scale-100');
-        const firstInput = modalContent.querySelector('#modal-navn') || closeBtn;
-        if (firstInput) firstInput.focus();
-      };
-
-      const closeModal = () => {
-        modal.classList.add('opacity-0', 'pointer-events-none');
-        modal.setAttribute('aria-hidden', 'true');
-        modal.setAttribute('inert', '');
-        modalContent.classList.remove('scale-100');
-        modalContent.classList.add('scale-95');
-        openBtn.focus();
-      };
-
-      openBtn.addEventListener('click', openModal);
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (modal.getAttribute('aria-hidden') === 'true') return;
-        if (e.key === 'Escape') {
-          closeModal();
-          return;
-        }
-        if (e.key === 'Tab') {
-          const focusables = Array.from(modalContent.querySelectorAll(focusableSelector)).filter((el) => !el.disabled);
-          if (!focusables.length) return;
-          const first = focusables[0];
-          const last = focusables[focusables.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
-      });
-
-      if (popupForm) {
-        popupForm.addEventListener('submit', async (e) => {
+      if (e.key === 'Tab') {
+        const focusables = Array.from(modalContent.querySelectorAll(focusableSelector)).filter((el) => !el.disabled);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
-          const btn = popupForm.querySelector('button[type="submit"]');
-          const orig = btn.textContent;
-          btn.disabled = true;
-          btn.textContent = 'Sender...';
-          try {
-            const res = await fetch(popupForm.action, {
-              method: popupForm.method,
-              body: new FormData(popupForm),
-              headers: { 'Accept': 'application/json' }
-            });
-            if (res.ok) {
-              popupForm.innerHTML = '<div class="p-5 bg-white rounded-2xl border border-rl-lightbg text-rl-darkblue"><h4 class="font-serif text-2xl mb-1">Tak for din besked</h4><p class="text-sm text-rl-black/80">Vi vender tilbage hurtigst muligt.</p></div>';
-              setTimeout(closeModal, 2500);
-            } else {
-              btn.disabled = false;
-              btn.textContent = orig;
-            }
-          } catch (_) {
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    if (popupForm) {
+      popupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = popupForm.querySelector('button[type="submit"]');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Sender...';
+        try {
+          const res = await fetch(popupForm.action, {
+            method: popupForm.method,
+            body: new FormData(popupForm),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            popupForm.innerHTML = '<div class="p-5 bg-white rounded-2xl border border-rl-lightbg text-rl-darkblue"><h4 class="font-serif text-2xl mb-1">Tak for din besked</h4><p class="text-sm text-rl-black/80">Vi vender tilbage hurtigst muligt.</p></div>';
+            setTimeout(closeModal, 2500);
+          } else {
             btn.disabled = false;
             btn.textContent = orig;
           }
-        });
-      }
-
-      // Åbn automatisk via URL-parameter, fx ?kontakt=julegave eller ?kontakt=1
-      const params = new URLSearchParams(window.location.search);
-      const kontaktType = params.get('kontakt');
-      if (kontaktType) {
-        if (kontaktType === 'julegave') {
-          const modalTitle = document.getElementById('contact-modal-title');
-          const kommentar = document.getElementById('modal-kommentar');
-          const subjectInput = popupForm ? popupForm.querySelector('input[name="_subject"]') : null;
-
-          if (modalTitle) modalTitle.textContent = 'Bestil julegavepakke';
-          if (subjectInput) subjectInput.value = 'Julegavepakke-forespørgsel (rechargelife.dk)';
-          if (sideKilde) sideKilde.value = `${document.title} (julegave-kampagne)`;
-          if (kommentar && !kommentar.value) {
-            kommentar.value = 'Hej Michael,
-Jeg vil gerne høre mere om / bestille en julegavepakke (Boarding Pass til 2,0 ATA).';
-          }
+        } catch (_) {
+          btn.disabled = false;
+          btn.textContent = orig;
         }
+      });
+    }
 
-        requestAnimationFrame(() => setTimeout(openModal, 150));
+    // Åbn automatisk via URL-parameter, fx ?kontakt=julegave eller ?kontakt=1
+    const params = new URLSearchParams(window.location.search);
+    const kontaktType = params.get('kontakt');
+    if (kontaktType) {
+      if (kontaktType === 'julegave') {
+        const modalTitle = document.getElementById('contact-modal-title');
+        const kommentar = document.getElementById('modal-kommentar');
+        const subjectInput = popupForm ? popupForm.querySelector('input[name="_subject"]') : null;
 
-        params.delete('kontakt');
-        const newSearch = params.toString();
-        const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '') + window.location.hash;
-        window.history.replaceState({}, document.title, newUrl);
+        if (modalTitle) modalTitle.textContent = 'Bestil julegavepakke';
+        if (subjectInput) subjectInput.value = 'Julegavepakke-forespørgsel (rechargelife.dk)';
+        if (sideKilde) sideKilde.value = `${document.title} (julegave-kampagne)`;
+        if (kommentar && !kommentar.value) {
+          kommentar.value = 'Hej Michael,\nJeg vil gerne høre mere om / bestille en julegavepakke (Boarding Pass til 2,0 ATA).';
+        }
       }
-    })();
+
+      requestAnimationFrame(() => setTimeout(openModal, 150));
+
+      params.delete('kontakt');
+      const newSearch = params.toString();
+      const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '') + window.location.hash;
+      window.history.replaceState({}, document.title, newUrl);
+    }
+  })();
   </script>
 <!-- /PARTIAL:_modal -->
 
 </body>
 </html>
+

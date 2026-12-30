@@ -1,100 +1,109 @@
 ﻿{
     "pages":  {
                   "hbot-tjek.html":  {
-                                         "updatedAt":  "2026-12-26T10:44:37.3269509+01:00",
+                                         "updatedAt":  "2026-12-30T14:42:38.5975022+01:00",
                                          "status":  "updated",
                                          "partials":  {
                                                           "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                           "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                          "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                          "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                       }
                                      },
                   "index.html":  {
-                                     "updatedAt":  "2026-12-26T10:44:36.8401748+01:00",
+                                     "updatedAt":  "2026-12-30T14:42:38.1984201+01:00",
                                      "status":  "updated",
                                      "partials":  {
                                                       "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                       "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                      "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                      "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                   }
                                  },
                   "404.html":  {
-                                   "updatedAt":  "2026-12-26T10:44:35.8290042+01:00",
+                                   "updatedAt":  "2026-12-30T14:42:37.5485513+01:00",
                                    "status":  "updated",
                                    "partials":  {
                                                     "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                     "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                    "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                    "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                 }
                                },
                   "behandlinger.html":  {
-                                            "updatedAt":  "2026-12-26T10:44:36.0501260+01:00",
+                                            "updatedAt":  "2026-12-30T14:42:37.6977530+01:00",
                                             "status":  "updated",
                                             "partials":  {
                                                              "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                              "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                             "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                             "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                          }
                                         },
                   "hvad-er-hbot.html":  {
-                                            "updatedAt":  "2026-12-26T10:44:36.5408977+01:00",
+                                            "updatedAt":  "2026-12-30T14:42:38.0483077+01:00",
                                             "status":  "updated",
                                             "partials":  {
                                                              "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                              "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                             "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                             "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                          }
                                         },
                   "tak-nyhedsbrev.html":  {
-                                              "updatedAt":  "2026-12-26T10:44:37.8691059+01:00",
+                                              "updatedAt":  "2026-12-30T14:42:38.8978832+01:00",
                                               "status":  "updated",
                                               "partials":  {
                                                                "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                                "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                               "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                               "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                            }
                                           },
                   "hbot-forloebsguide.html":  {
-                                                  "updatedAt":  "2026-12-26T10:44:37.6203426+01:00",
+                                                  "updatedAt":  "2026-12-30T14:42:38.7477655+01:00",
                                                   "status":  "updated",
                                                   "partials":  {
                                                                    "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                                    "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                                   "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                                   "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                                }
                                               },
                   "om-os.html":  {
-                                     "updatedAt":  "2026-12-26T10:44:37.0770259+01:00",
+                                     "updatedAt":  "2026-12-30T14:42:38.4327718+01:00",
                                      "status":  "updated",
                                      "partials":  {
                                                       "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                       "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                      "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                      "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                   }
                                  },
+                  "forberedelse.html":  {
+                                            "updatedAt":  "2026-12-30T14:42:39.7141690+01:00",
+                                            "status":  "updated",
+                                            "partials":  {
+                                                             "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
+                                                             "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
+                                                             "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
+                                                         }
+                                        },
                   "priser.html":  {
-                                      "updatedAt":  "2026-12-26T10:44:38.2268680+01:00",
+                                      "updatedAt":  "2026-12-30T14:42:39.1328663+01:00",
                                       "status":  "updated",
                                       "partials":  {
                                                        "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                        "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                       "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                       "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                    }
                                   },
                   "faq.html":  {
-                                   "updatedAt":  "2026-12-26T10:44:36.2944097+01:00",
+                                   "updatedAt":  "2026-12-30T14:42:37.8487586+01:00",
                                    "status":  "updated",
                                    "partials":  {
                                                     "_modal":  "546B21248861B77021B43E5E62A6063AD8C7E18F7C4305E5231BB5459D3A1116",
                                                     "_header":  "0CA11D19C703EC031B761FFDAFEC2272B33A578B34FF86F7AD26122682FDA1BC",
-                                                    "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                    "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                 }
                                },
                   "potens.html":  {
-                                      "updatedAt":  "2026-12-26T10:44:38.7267099+01:00",
+                                      "updatedAt":  "2026-12-30T14:42:39.3853135+01:00",
                                       "status":  "updated",
                                       "partials":  {
-                                                       "_footer":  "3E8A1818E14C34561B8B47A35DF7135A61D96F47171E02EE3D909BF0A7447C09"
+                                                       "_footer":  "41B23F749F8825A9D9D584863A33DD1C9FA83B3B1AFAA1666CFB4034031DD6AA"
                                                    }
                                   }
               }
