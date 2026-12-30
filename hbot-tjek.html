@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="da" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
@@ -32,7 +32,6 @@
   </script>
 
   <style>
-    /* Header-animation fra rechargelife.dk */
     .hover-underline-animation { position: relative; }
     .hover-underline-animation::after {
       content: '';
@@ -51,7 +50,6 @@
       transform-origin: bottom left;
     }
 
-    /* Scoped styling til trafiklys-tjekket */
     .hbot-check-section {
       background-color: #013F58;
       color: #E0DFD8;
@@ -164,7 +162,6 @@
       opacity: 1;
     }
 
-    /* Resultatvisning */
     .hbot-result-box {
       display: none;
     }
@@ -346,6 +343,7 @@
       <a href="hvad-er-hbot.html" class="mobile-nav-link block py-3 border-b border-white/10">Hvad er HBOT?</a>
       <a href="behandlinger.html" class="mobile-nav-link block py-3 border-b border-white/10">Behandlingsområder</a>
       <a href="priser.html" class="mobile-nav-link block py-3 border-b border-white/10">Priser og booking</a>
+      <a href="forberedelse.html" class="mobile-nav-link block py-3 border-b border-white/10">Forberedelse og trykudligning</a>
       <a href="https://recoveryexpressen.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-3 border-b border-white/10">Hjemmeleje ↗</a>
       <a href="https://lab.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block py-3 border-b border-white/10">RechargeLife Lab (værktøjer) ↗</a>
       <a href="om-os.html" class="mobile-nav-link block py-3 border-b border-white/10">Om os og kontakt</a>
@@ -390,6 +388,7 @@
 
         <div class="hbot-cta-group">
           <a id="resultCta" href="#" class="hbot-cta-btn"></a>
+          <a id="prepCta" href="forberedelse.html" class="hbot-cta-btn-secondary">Forberedelse før besøg og trykudligningsvideo &rarr;</a>
           <button type="button" id="contactCta" class="hbot-cta-btn-secondary">Send besked via kontaktformular</button>
           <button type="button" id="doctorCta" class="hbot-cta-btn-secondary">Jeg vil gerne tale med en læge</button>
         </div>
@@ -419,8 +418,10 @@
           <ul class="space-y-3">
             <li><a href="om-os.html" class="hover:text-white transition">Om os og kontakt</a></li>
             <li><a href="hvad-er-hbot.html" class="hover:text-white transition">Hvad er HBOT?</a></li>
+            <li><a href="forberedelse.html" class="hover:text-white transition">Forberedelse og trykudligning</a></li>
             <li><a href="priser.html" class="hover:text-white transition">Priser og booking</a></li>
             <li><a href="hbot-tjek.html" class="hover:text-white transition">HBOT sikkerhedstjek</a></li>
+            <li><a href="hbot-forloebsguide.html" class="hover:text-white transition">HBOT forløbsguide</a></li>
             <li><a href="https://lab.rechargelife.dk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">RechargeLife Lab (værktøjer) ↗</a></li>
             <li><a href="faq.html" class="hover:text-white transition">Ofte stillede spørgsmål (FAQ)</a></li>
           </ul>
@@ -562,20 +563,20 @@
       });
     })();
   </script>
-<script>
-(function () {
-  const current = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  document.querySelectorAll('header nav a[href], #mobile-menu a[href]').forEach((link) => {
-    const href = (link.getAttribute('href') || '').toLowerCase();
-    if (href === current) {
-      link.setAttribute('aria-current', 'page');
-      if (link.classList.contains('mobile-nav-link')) {
-        link.classList.add('font-semibold', 'text-rl-lightblue');
-      }
-    }
-  });
-})();
-</script>
+  <script>
+    (function () {
+      const current = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      document.querySelectorAll('header nav a[href], #mobile-menu a[href]').forEach((link) => {
+        const href = (link.getAttribute('href') || '').toLowerCase();
+        if (href === current) {
+          link.setAttribute('aria-current', 'page');
+          if (link.classList.contains('mobile-nav-link')) {
+            link.classList.add('font-semibold', 'text-rl-lightblue');
+          }
+        }
+      });
+    })();
+  </script>
 <!-- /PARTIAL:_footer -->
 
   <!-- PARTIAL:_modal -->
@@ -628,126 +629,126 @@
   </div>
 
   <script>
-  (function () {
-    const openBtn = document.getElementById('open-contact-modal');
-    const closeBtn = document.getElementById('close-contact-modal');
-    const modal = document.getElementById('contact-modal');
-    const modalContent = document.getElementById('contact-modal-content');
-    const popupForm = document.getElementById('popup-contact-form');
-    const sideKilde = document.getElementById('modal-side-kilde');
-    if (!openBtn || !modal || !modalContent || modal.dataset.rlModalBound) return;
-    modal.dataset.rlModalBound = 'true';
+    (function () {
+      const openBtn = document.getElementById('open-contact-modal');
+      const closeBtn = document.getElementById('close-contact-modal');
+      const modal = document.getElementById('contact-modal');
+      const modalContent = document.getElementById('contact-modal-content');
+      const popupForm = document.getElementById('popup-contact-form');
+      const sideKilde = document.getElementById('modal-side-kilde');
+      if (!openBtn || !modal || !modalContent || modal.dataset.rlModalBound) return;
+      modal.dataset.rlModalBound = 'true';
 
-    if (sideKilde) {
-      sideKilde.value = `${document.title} (${window.location.pathname})`;
-    }
-
-    const focusableSelector = 'button, [href], input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])';
-
-    const openModal = () => {
-      modal.removeAttribute('inert');
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      modal.setAttribute('aria-hidden', 'false');
-      modalContent.classList.remove('scale-95');
-      modalContent.classList.add('scale-100');
-      const firstInput = modalContent.querySelector('#modal-navn') || closeBtn;
-      if (firstInput) firstInput.focus();
-    };
-
-    const closeModal = () => {
-      modal.classList.add('opacity-0', 'pointer-events-none');
-      modal.setAttribute('aria-hidden', 'true');
-      modal.setAttribute('inert', '');
-      modalContent.classList.remove('scale-100');
-      modalContent.classList.add('scale-95');
-      openBtn.focus();
-    };
-
-    openBtn.addEventListener('click', openModal);
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (modal.getAttribute('aria-hidden') === 'true') return;
-      if (e.key === 'Escape') {
-        closeModal();
-        return;
+      if (sideKilde) {
+        sideKilde.value = `${document.title} (${window.location.pathname})`;
       }
-      if (e.key === 'Tab') {
-        const focusables = Array.from(modalContent.querySelectorAll(focusableSelector)).filter((el) => !el.disabled);
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
+
+      const focusableSelector = 'button, [href], input:not([type="hidden"]), textarea, select, [tabindex]:not([tabindex="-1"])';
+
+      const openModal = () => {
+        modal.removeAttribute('inert');
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.setAttribute('aria-hidden', 'false');
+        modalContent.classList.remove('scale-95');
+        modalContent.classList.add('scale-100');
+        const firstInput = modalContent.querySelector('#modal-navn') || closeBtn;
+        if (firstInput) firstInput.focus();
+      };
+
+      const closeModal = () => {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.setAttribute('aria-hidden', 'true');
+        modal.setAttribute('inert', '');
+        modalContent.classList.remove('scale-100');
+        modalContent.classList.add('scale-95');
+        openBtn.focus();
+      };
+
+      openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (modal.getAttribute('aria-hidden') === 'true') return;
+        if (e.key === 'Escape') {
+          closeModal();
+          return;
         }
-      }
-    });
+        if (e.key === 'Tab') {
+          const focusables = Array.from(modalContent.querySelectorAll(focusableSelector)).filter((el) => !el.disabled);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
 
-    if (popupForm) {
-      popupForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = popupForm.querySelector('button[type="submit"]');
-        const orig = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = 'Sender...';
-        try {
-          const res = await fetch(popupForm.action, {
-            method: popupForm.method,
-            body: new FormData(popupForm),
-            headers: { 'Accept': 'application/json' }
-          });
-          if (res.ok) {
-            popupForm.innerHTML = '<div class="p-5 bg-white rounded-2xl border border-rl-lightbg text-rl-darkblue"><h4 class="font-serif text-2xl mb-1">Tak for din besked</h4><p class="text-sm text-rl-black/80">Vi vender tilbage hurtigst muligt.</p></div>';
-            setTimeout(closeModal, 2500);
-          } else {
+      if (popupForm) {
+        popupForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = popupForm.querySelector('button[type="submit"]');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'Sender...';
+          try {
+            const res = await fetch(popupForm.action, {
+              method: popupForm.method,
+              body: new FormData(popupForm),
+              headers: { 'Accept': 'application/json' }
+            });
+            if (res.ok) {
+              popupForm.innerHTML = '<div class="p-5 bg-white rounded-2xl border border-rl-lightbg text-rl-darkblue"><h4 class="font-serif text-2xl mb-1">Tak for din besked</h4><p class="text-sm text-rl-black/80">Vi vender tilbage hurtigst muligt.</p></div>';
+              setTimeout(closeModal, 2500);
+            } else {
+              btn.disabled = false;
+              btn.textContent = orig;
+            }
+          } catch (_) {
             btn.disabled = false;
             btn.textContent = orig;
           }
-        } catch (_) {
-          btn.disabled = false;
-          btn.textContent = orig;
-        }
-      });
-    }
-
-    // Åbn automatisk via URL-parameter, fx ?kontakt=julegave eller ?kontakt=1
-    const params = new URLSearchParams(window.location.search);
-    const kontaktType = params.get('kontakt');
-    if (kontaktType) {
-      if (kontaktType === 'julegave') {
-        const modalTitle = document.getElementById('contact-modal-title');
-        const kommentar = document.getElementById('modal-kommentar');
-        const subjectInput = popupForm ? popupForm.querySelector('input[name="_subject"]') : null;
-
-        if (modalTitle) modalTitle.textContent = 'Bestil julegavepakke';
-        if (subjectInput) subjectInput.value = 'Julegavepakke-forespørgsel (rechargelife.dk)';
-        if (sideKilde) sideKilde.value = `${document.title} (julegave-kampagne)`;
-        if (kommentar && !kommentar.value) {
-          kommentar.value = 'Hej Michael,\nJeg vil gerne høre mere om / bestille en julegavepakke (Boarding Pass til 2,0 ATA).';
-        }
+        });
       }
 
-      requestAnimationFrame(() => setTimeout(openModal, 150));
+      // Åbn automatisk via URL-parameter, fx ?kontakt=julegave eller ?kontakt=1
+      const params = new URLSearchParams(window.location.search);
+      const kontaktType = params.get('kontakt');
+      if (kontaktType) {
+        if (kontaktType === 'julegave') {
+          const modalTitle = document.getElementById('contact-modal-title');
+          const kommentar = document.getElementById('modal-kommentar');
+          const subjectInput = popupForm ? popupForm.querySelector('input[name="_subject"]') : null;
 
-      params.delete('kontakt');
-      const newSearch = params.toString();
-      const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '') + window.location.hash;
-      window.history.replaceState({}, document.title, newUrl);
-    }
-  })();
+          if (modalTitle) modalTitle.textContent = 'Bestil julegavepakke';
+          if (subjectInput) subjectInput.value = 'Julegavepakke-forespørgsel (rechargelife.dk)';
+          if (sideKilde) sideKilde.value = `${document.title} (julegave-kampagne)`;
+          if (kommentar && !kommentar.value) {
+            kommentar.value = 'Hej Michael,
+Jeg vil gerne høre mere om / bestille en julegavepakke (Boarding Pass til 2,0 ATA).';
+          }
+        }
+
+        requestAnimationFrame(() => setTimeout(openModal, 150));
+
+        params.delete('kontakt');
+        const newSearch = params.toString();
+        const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '') + window.location.hash;
+        window.history.replaceState({}, document.title, newUrl);
+      }
+    })();
   </script>
 <!-- /PARTIAL:_modal -->
 
   <script>
     (function () {
-      // Links til primær CTA-knap (matcher dine eksisterende sider på rechargelife.dk)
       const ctaLinks = {
         green: "priser.html",
         yellow: "priser.html",
@@ -838,6 +839,7 @@
         const title = document.getElementById("resultTitle");
         const text = document.getElementById("resultText");
         const cta = document.getElementById("resultCta");
+        const prepCta = document.getElementById("prepCta");
         const claustroNote = document.getElementById("claustroNote");
         const contactCta = document.getElementById("contactCta");
         const doctorCta = document.getElementById("doctorCta");
@@ -851,6 +853,7 @@
           text.textContent = "Ud fra dine svar er trykkammerbehandling ikke sikkert for dig på nuværende tidspunkt. Sikkerheden kommer altid først, og visse tilstande og medicintyper må ikke kombineres med ilt under tryk. Er du i tvivl, er du altid velkommen til at kontakte os eller tale med din egen læge.";
           cta.href = ctaLinks.red;
           cta.textContent = "Læs mere om sikkerhed og FAQ";
+          if (prepCta) prepCta.style.display = "none";
         } else if (hasYellow) {
           badge.className = "hbot-badge badge-yellow";
           badge.textContent = "Gul – Kræver vurdering";
@@ -858,6 +861,7 @@
           text.textContent = "Et eller flere af dine svar betyder, at en læge bør vurdere, om HBOT er sikkert for dig – eller at du blot skal vente, til fx en forkølelse er overstået. Du kan få en lægelig vurdering via vores tilknyttede læge (1.600 kr.) eller eventuelt gennem din egen læge.";
           cta.href = ctaLinks.yellow;
           cta.textContent = "Se priser og lægekonsultation";
+          if (prepCta) prepCta.style.display = "inline-block";
         } else {
           badge.className = "hbot-badge badge-green";
           badge.textContent = "Grøn – Klar til opstart";
@@ -865,6 +869,7 @@
           text.textContent = "Dine svar viser ingen umiddelbare forhindringer for trykkammerbehandling. Inden din første session gennemgår vi naturligvis altid sikkerhed og trykudligning sammen med dig.";
           cta.href = ctaLinks.green;
           cta.textContent = "Se priser og book din første session";
+          if (prepCta) prepCta.style.display = "inline-block";
         }
 
         const statusCode = hasRed ? "roed" : (hasYellow ? "gul" : "groen");
@@ -899,7 +904,6 @@
             kommentar.value = tekst + "\n\n";
           }
 
-          // Trigger din eksisterende openModal() i _modal.html
           if (openBtn) {
             openBtn.click();
           }
@@ -909,7 +913,6 @@
         contactCta.onclick = () => openPrefilledModal(false);
         doctorCta.onclick = () => openPrefilledModal(true);
 
-        // Sender anonym event til GTM / GA4
         if (typeof gtag === "function") {
           gtag("event", "hbot_tjek_fuldfoert", { resultat: statusCode });
         } else if (window.dataLayer) {
@@ -940,7 +943,3 @@
   </script>
 </body>
 </html>
-
-
-
-
