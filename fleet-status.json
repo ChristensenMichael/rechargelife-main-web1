@@ -1,24 +1,26 @@
 {
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-30",
   "total_chambers": 3,
-  "mode": "available_now",
-  "next_available_date": "2026-12-18",
+  "mode": "fully_booked",
+  "next_available_date": "2027-01-30",
   "da": {
-    "status_badge": "Ledigt kammer til hurtig opstart",
-    "headline": "1 ud af 3 mobile kamre er ledigt nu",
-    "subtext": "Vi har pt. et mHBOT-kammer klar til levering og opsætning i dit hjem (næste planlagte frigivelse i flåden er ca. 18. december 2026).",
-    "clinic_bridge_note": "Ønsker du at komme i gang allerede i morgen, kan du booke opstart i klinikken på Baldersvej 9 i Hillerød, indtil vi leverer kammeret hjemme hos dig."
+    "status_badge": "Alle 3 kamre udlejet · næste ledige ca. 30. jan.",
+    "headline": "Næste mobile kammer er ledigt i slutningen af januar",
+    "subtext": "Alle 3 mHBOT-kamre er p.t. udlejet eller reserveret frem til slutningen af januar 2027 (næste planlagte frigivelse er ca. 30. januar 2027). Ønsker du opstart hurtigst muligt, er du meget velkommen til at kontakte os alligevel – vi udvider løbende flåden ved efterspørgsel og kan ofte finde en hurtigere løsning. PEM-hydrogengeneratorer er klar til hurtig afhentning i Hillerød.",
+    "clinic_bridge_note": "Har du brug for at komme i gang med det samme? Kontakt os på +45 31 44 37 72 eller via formularen, så ser vi på muligheden for hurtigere opstart – og du kan altid starte i klinikken på Baldersvej 9 i Hillerød imens."
   },
   "en": {
-    "status_badge": "Chamber available for fast setup",
-    "headline": "1 of 3 mobile chambers available now",
-    "subtext": "We currently have an mHBOT chamber ready for home delivery and setup (next scheduled fleet availability is approx. December 18, 2026).",
-    "clinic_bridge_note": "Want to start right away? You can begin with sessions at our Hillerød clinic (Baldersvej 9) until we deliver the chamber to your home."
+    "status_badge": "All 3 chambers booked · next available approx. Jan 30",
+    "headline": "Next mobile chamber available at the end of January",
+    "subtext": "All 3 mHBOT chambers are currently rented or reserved until the end of January 2027 (next scheduled availability is approx. January 30, 2027). Need to get started sooner? Feel free to contact us anyway – we continuously expand our fleet based on demand and can often arrange an earlier start. PEM hydrogen generators remain available for fast pickup in Hillerød.",
+    "clinic_bridge_note": "Need to start right away? Reach out at +45 31 44 37 72 or via the form so we can look into an earlier option – and you can always begin with sessions at our Hillerød clinic (Baldersvej 9) in the meantime."
   },
   "pricing_dkk": {
     "monthly_rent": 6500,
     "setup_fee": 2500,
     "deposit": 10000,
-    "hydrogen_addon": 1500
+    "hydrogen_addon": 1500,
+    "hydrogen_standalone_rent": 1500,
+    "hydrogen_deposit": 5000
   }
 }

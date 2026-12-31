@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bonfri · RechargeLife</title>
+
+  <!-- Skjult side: forhindrer indeksering i søgemaskiner -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+
+  <!-- PWA / Mobil-app meta tags -->
+  <meta name="theme-color" content="#013F58" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bonfri" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Google Fonts: Belleza & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            petrol: '#013F58',
+            'petrol-dark': '#012E40',
+            'blue-grey': '#B6CCD7',
+            taupe: '#94857B',
+            sand: '#E0DFD8',
+            ink: '#151F28',
+          },
+          fontFamily: {
+            display: ['Belleza', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #E0DFD8;
+      color: #151F28;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.22s ease-out forwards; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      border: 3px solid rgba(182, 204, 215, 0.45);
+      border-top-color: #013F58;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      animation: spin 0.75s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-grey selection:text-ink">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-petrol text-white shadow-sm">
+    <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display text-2xl tracking-wide leading-none">Bonfri</span>
+        <span class="text-[11px] font-medium bg-blue-grey/20 text-blue-grey border border-blue-grey/30 px-2.5 py-0.5 rounded-full">
+          RechargeLife
+        </span>
+      </div>
+      <div id="networkBadge" class="flex items-center gap-1.5 text-xs text-blue-grey">
+        <span id="networkDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="networkText">Online</span>
+      </div>
+    </div>
+
+    <!-- Faner -->
+    <div class="max-w-lg mx-auto px-4 pb-3">
+      <div class="grid grid-cols-2 bg-petrol-dark/60 p-1 rounded-xl border border-white/10">
+        <button id="tabScan" type="button" class="py-2 text-sm font-medium rounded-lg bg-white text-petrol shadow-sm transition">
+          Scan bilag
+        </button>
+        <button id="tabHistory" type="button" class="py-2 text-sm font-medium rounded-lg text-blue-grey hover:text-white transition flex items-center justify-center gap-1.5">
+          <span>Seneste bilag</span>
+          <span id="historyCountBadge" class="text-xs px-1.5 py-0.5 rounded-full bg-white/15 text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hovedindhold -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 py-5 pb-12">
+
+    <!-- Offline-kø banner (vises kun hvis der ligger usendte bilag i IndexedDB) -->
+    <div id="offlineQueueBanner" class="hidden mb-4 bg-white border border-petrol/25 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-xs animate-fade-in">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+        <p id="offlineQueueText" class="text-xs text-ink font-medium truncate">1 bilag afventer upload til Drive</p>
+      </div>
+      <button id="syncQueueBtn" type="button" class="px-3 py-1.5 bg-petrol hover:bg-petrol-dark text-white text-xs font-medium rounded-lg shrink-0 transition">
+        Synkroniser
+      </button>
+    </div>
+
+    <!-- ==================== FANE 1: SCAN BILAG ==================== -->
+    <section id="viewScan" class="space-y-4 animate-fade-in">
+
+      <!-- Kamera / PDF upload kort -->
+      <div id="captureCard" class="bg-white rounded-2xl shadow-sm border border-ink/10 p-5">
+        <h1 class="font-display text-2xl text-petrol mb-1">Registrer bilag</h1>
+        <p class="text-sm text-ink/70 mb-5">Tag et billede af bonen eller vælg en PDF-faktura. AI aflæser felterne og uploader direkte til dit Drive.</p>
+
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+        <input id="fileInput" type="file" accept="image/*,application/pdf" class="hidden" />
+
+        <div class="space-y-3">
+          <button id="takePhotoBtn" type="button" class="w-full py-4 px-5 bg-petrol hover:bg-petrol-dark active:scale-[0.99] text-white rounded-xl font-medium text-base shadow-sm flex items-center justify-center gap-3 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Tag billede af bon</span>
+          </button>
+
+          <button id="pickFileBtn" type="button" class="w-full py-3.5 px-4 bg-sand/60 hover:bg-sand active:scale-[0.99] text-ink rounded-xl font-medium text-sm border border-ink/10 flex items-center justify-center gap-2 transition">
+            <svg class="w-5 h-5 text-petrol" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span>Vælg billede eller PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Forhåndsvisning (Billede eller PDF) -->
+      <div id="previewCard" class="hidden bg-white rounded-2xl shadow-sm border border-ink/10 overflow-hidden animate-fade-in">
+        <div class="relative bg-ink/5 flex items-center justify-center min-h-[140px] max-h-72 overflow-hidden">
+          <img id="receiptPreviewImg" src="" alt="Forhåndsvisning af bon" class="hidden w-full max-h-72 object-contain" />
+
+          <!-- PDF preview kort -->
+          <div id="pdfPreviewBox" class="hidden p-6 flex flex-col items-center justify-center text-center">
+            <div class="w-12 h-12 rounded-2xl bg-petrol/10 text-petrol flex items-center justify-center mb-2">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <p id="pdfFileName" class="text-sm font-semibold text-ink break-all">faktura.pdf</p>
+            <p id="pdfFileSize" class="text-xs text-ink/60 mt-0.5">PDF-dokument klar til aflæsning</p>
+          </div>
+
+          <!-- Indlæsnings-overlay -->
+          <div id="analyzingOverlay" class="hidden absolute inset-0 bg-white/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
+            <div class="spinner mb-3"></div>
+            <p class="font-medium text-petrol text-sm">Aflæser bilag med Flash-Lite...</p>
+            <p class="text-xs text-ink/60 mt-1">Finder butik, dato, beløb, moms og fradrag</p>
+          </div>
+        </div>
+
+        <div class="px-4 py-3 flex items-center justify-between gap-2 border-t border-ink/10 bg-white">
+          <button id="retakeBtn" type="button" class="text-xs font-medium text-ink/70 hover:text-ink px-3 py-2 rounded-lg bg-sand/50 hover:bg-sand transition">
+            Skift fil
+          </button>
+          <button id="reanalyzeBtn" type="button" class="text-xs font-medium text-petrol hover:bg-blue-grey/25 px-3 py-2 rounded-lg border border-petrol/20 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Analyser igen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gennemse & rediger formular -->
+      <form id="receiptForm" class="hidden bg-white rounded-2xl shadow-sm border border-ink/10 p-5 space-y-4 animate-fade-in">
+        <div class="flex items-center justify-between border-b border-ink/10 pb-3">
+          <h2 class="font-display text-xl text-petrol">Gennemse oplysninger</h2>
+          <span id="aiBadge" class="hidden text-xs font-medium bg-blue-grey/35 text-petrol px-2.5 py-0.5 rounded-full">
+            AI-udfyldt
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="fieldDato" class="block text-xs font-medium text-ink/75 mb-1">Dato</label>
+            <input id="fieldDato" type="date" required class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition" />
+          </div>
+          <div>
+            <label for="fieldTid" class="block text-xs font-medium text-ink/75 mb-1">Tidspunkt</label>
+            <input id="fieldTid" type="time" class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label for="fieldButik" class="block text-xs font-medium text-ink/75 mb-1">Butik / leverandør</label>
+            <input id="fieldButik" type="text" required placeholder="F.eks. Silvan, Bilka, Circle K" class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition" />
+          </div>
+          <div>
+            <label for="fieldCvr" class="block text-xs font-medium text-ink/75 mb-1">CVR-nr.</label>
+            <input id="fieldCvr" type="text" inputmode="numeric" placeholder="Valgfri" class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="fieldBeloeb" class="block text-xs font-medium text-ink/75 mb-1">Beløb i alt (kr.)</label>
+            <input id="fieldBeloeb" type="text" inputmode="decimal" required placeholder="0,00" class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm font-semibold text-ink focus:outline-none focus:border-petrol focus:bg-white transition" />
+          </div>
+          <div>
+            <label for="fieldMoms" class="block text-xs font-medium text-ink/75 mb-1">Heraf moms (kr.)</label>
+            <input id="fieldMoms" type="text" inputmode="decimal" placeholder="0,00" class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition" />
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldBeskrivelse" class="block text-xs font-medium text-ink/75 mb-1">Hvad er det?</label>
+          <input id="fieldBeskrivelse" type="text" required placeholder="Kort beskrivelse af købet" class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fieldKategori" class="block text-xs font-medium text-ink/75 mb-1">Kategori</label>
+            <select id="fieldKategori" class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition">
+              <option value="Drift & klinik">Drift & klinik</option>
+              <option value="Kontor & IT">Kontor & IT</option>
+              <option value="Transport & bil">Transport & bil</option>
+              <option value="Forplejning & møder">Forplejning & møder</option>
+              <option value="Markedsføring">Markedsføring</option>
+              <option value="Udstyr & lager">Udstyr & lager</option>
+              <option value="Andet">Andet</option>
+            </select>
+          </div>
+          <div>
+            <label for="fieldBetaling" class="block text-xs font-medium text-ink/75 mb-1">Betalingsmetode</label>
+            <select id="fieldBetaling" class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition">
+              <option value="Firmakort">Firmakort</option>
+              <option value="Privat udlæg">Privat udlæg</option>
+              <option value="MobilePay">MobilePay</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldDaekning" class="block text-xs font-medium text-ink/75 mb-1">Skal det dækkes fuldt? (vejledende)</label>
+          <select id="fieldDaekning" class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition">
+            <option value="fuld">Fuld erhverv (100% / fuld moms)</option>
+            <option value="restaurant">Restaurant / forplejning (25% momsfradrag)</option>
+            <option value="delvis">Delvis erhverv / blanding</option>
+            <option value="privat">Privat udlæg (refunderes)</option>
+          </select>
+
+          <div id="aiReasonBox" class="hidden mt-2 bg-blue-grey/25 border border-blue-grey/60 rounded-xl px-3.5 py-2.5 text-xs text-petrol leading-relaxed">
+            <span class="font-semibold">Vejledende vurdering: </span>
+            <span id="aiReasonText"></span>
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldNote" class="block text-xs font-medium text-ink/75 mb-1">Note til bogholder (valgfri)</label>
+          <textarea id="fieldNote" rows="2" placeholder="F.eks. møde med samarbejdspartner eller projekt..." class="w-full rounded-xl border border-ink/15 bg-sand/20 px-3 py-2 text-sm text-ink focus:outline-none focus:border-petrol focus:bg-white transition resize-none"></textarea>
+        </div>
+
+        <div class="bg-sand/45 border border-ink/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span class="text-xs text-ink/60 shrink-0">Filnavn:</span>
+          <span id="filenamePreview" class="text-xs font-mono font-medium text-petrol truncate">2026-12-31_Butik_0kr.jpg</span>
+        </div>
+
+        <button id="submitReceiptBtn" type="submit" class="w-full py-4 px-5 bg-petrol hover:bg-petrol-dark active:scale-[0.99] text-white rounded-xl font-medium text-base shadow-sm flex items-center justify-center gap-2 transition disabled:opacity-60">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+          <span id="submitBtnText">Gem & upload til Drive</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== FANE 2: SENESTE BILAG ==================== -->
+    <section id="viewHistory" class="hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl shadow-sm border border-ink/10 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl text-petrol leading-tight">Seneste bilag</h2>
+            <p id="historySummaryText" class="text-xs text-ink/65 mt-0.5">0 bilag gemt på denne enhed</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="csvFormatSelect" class="flex-1 rounded-xl border border-ink/15 bg-sand/25 px-3 py-2 text-xs font-medium text-ink focus:outline-none focus:border-petrol">
+            <option value="standard">Standard CSV</option>
+            <option value="dinero">Dinero (kassekladde)</option>
+            <option value="economic">e-conomic (kassekladde)</option>
+            <option value="billy">Billy (udgifter)</option>
+          </select>
+          <button id="downloadCsvBtn" type="button" class="px-3.5 py-2 bg-petrol hover:bg-petrol-dark text-white text-xs font-medium rounded-xl flex items-center gap-1.5 transition disabled:opacity-40 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Eksportér CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="historyList" class="space-y-3"></div>
+
+      <div id="historyEmpty" class="hidden bg-white rounded-2xl shadow-sm border border-ink/10 p-8 text-center">
+        <p class="text-sm font-medium text-ink">Ingen bilag endnu</p>
+        <p class="text-xs text-ink/60 mt-1">Scan dit første bilag under fanen "Scan bilag".</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <script>
+    // =========================================================================
+    // HARDCODED KONFIGURATION FOR RECHARGELIFE (Udfyld de 3 værdier herunder)
+    // =========================================================================
+    const CONFIG = {
+      // 1. Din Cloudflare Worker URL (AI-proxy med Gemini Flash-Lite)
+      WORKER_URL: 'https://bonfri-ai.DIT-SUBDOMAENE.workers.dev',
+
+      // 2. Din Google Apps Script Web App URL (slutter på /exec)
+      DRIVE_WEBHOOK_URL: 'https://script.google.com/macros/s/DIN-SCRIPT-ID/exec',
+
+      // 3. Samme hemmelige token som du sætter i både Worker og Apps Script
+      APP_TOKEN: 'SKIFT-TIL-EN-LANG-HEMMELIG-KODE',
+
+      // Token-besparende billedkomprimering (1024px er skarpt nok til boner)
+      IMAGE_MAX_PX: 1024,
+      IMAGE_QUALITY: 0.72,
+      MAX_PDF_MB: 6,
+    };
+
+    const HISTORY_KEY = 'bonfri_history_v2';
+    const DAEKNING_LABELS = {
+      fuld: 'Fuld erhverv (100%)',
+      restaurant: 'Restaurant (25% moms)',
+      delvis: 'Delvis erhverv',
+      privat: 'Privat udlæg',
+    };
+
+    let state = {
+      currentFileBase64: null,
+      currentMimeType: null,
+      currentOriginalName: null,
+      history: [],
+      pendingDeleteId: null,
+      isSyncing: false,
+    };
+
+    // =========================================================================
+    // INDEXEDDB: OFFLINE-KØ (Gemmer både data + fuldt billede/PDF sikkert)
+    // =========================================================================
+    const DB_NAME = 'BonfriOfflineDB';
+    const STORE_NAME = 'uploadQueue';
+
+    function openOfflineDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function queueAdd(item) {
+      const db = await openOfflineDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function queueGetAll() {
+      const db = await openOfflineDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function queueDelete(id) {
+      const db = await openOfflineDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // =========================================================================
+    // DOM-ELEMENTER
+    // =========================================================================
+    const els = {
+      networkDot: document.getElementById('networkDot'),
+      networkText: document.getElementById('networkText'),
+      tabScan: document.getElementById('tabScan'),
+      tabHistory: document.getElementById('tabHistory'),
+      historyCountBadge: document.getElementById('historyCountBadge'),
+      viewScan: document.getElementById('viewScan'),
+      viewHistory: document.getElementById('viewHistory'),
+
+      offlineQueueBanner: document.getElementById('offlineQueueBanner'),
+      offlineQueueText: document.getElementById('offlineQueueText'),
+      syncQueueBtn: document.getElementById('syncQueueBtn'),
+
+      cameraInput: document.getElementById('cameraInput'),
+      fileInput: document.getElementById('fileInput'),
+      takePhotoBtn: document.getElementById('takePhotoBtn'),
+      pickFileBtn: document.getElementById('pickFileBtn'),
+
+      captureCard: document.getElementById('captureCard'),
+      previewCard: document.getElementById('previewCard'),
+      receiptPreviewImg: document.getElementById('receiptPreviewImg'),
+      pdfPreviewBox: document.getElementById('pdfPreviewBox'),
+      pdfFileName: document.getElementById('pdfFileName'),
+      pdfFileSize: document.getElementById('pdfFileSize'),
+      analyzingOverlay: document.getElementById('analyzingOverlay'),
+      retakeBtn: document.getElementById('retakeBtn'),
+      reanalyzeBtn: document.getElementById('reanalyzeBtn'),
+
+      receiptForm: document.getElementById('receiptForm'),
+      aiBadge: document.getElementById('aiBadge'),
+      fieldDato: document.getElementById('fieldDato'),
+      fieldTid: document.getElementById('fieldTid'),
+      fieldButik: document.getElementById('fieldButik'),
+      fieldCvr: document.getElementById('fieldCvr'),
+      fieldBeloeb: document.getElementById('fieldBeloeb'),
+      fieldMoms: document.getElementById('fieldMoms'),
+      fieldBeskrivelse: document.getElementById('fieldBeskrivelse'),
+      fieldKategori: document.getElementById('fieldKategori'),
+      fieldBetaling: document.getElementById('fieldBetaling'),
+      fieldDaekning: document.getElementById('fieldDaekning'),
+      aiReasonBox: document.getElementById('aiReasonBox'),
+      aiReasonText: document.getElementById('aiReasonText'),
+      fieldNote: document.getElementById('fieldNote'),
+      filenamePreview: document.getElementById('filenamePreview'),
+      submitReceiptBtn: document.getElementById('submitReceiptBtn'),
+      submitBtnText: document.getElementById('submitBtnText'),
+
+      historySummaryText: document.getElementById('historySummaryText'),
+      historyList: document.getElementById('historyList'),
+      historyEmpty: document.getElementById('historyEmpty'),
+      csvFormatSelect: document.getElementById('csvFormatSelect'),
+      downloadCsvBtn: document.getElementById('downloadCsvBtn'),
+      toastContainer: document.getElementById('toastContainer'),
+    };
+
+    // =========================================================================
+    // HJÆLPEFUNKTIONER
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-petrol text-white border-petrol-dark',
+        error: 'bg-red-800 text-white border-red-900',
+        info: 'bg-ink text-white border-ink',
+      };
+      toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg border text-sm font-medium text-center animate-fade-in pointer-events-auto`;
+      toast.textContent = message;
+      els.toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3400);
+    }
+
+    function updateNetworkUI() {
+      const online = navigator.onLine;
+      els.networkDot.className = `w-2 h-2 rounded-full ${online ? 'bg-emerald-400' : 'bg-amber-400'}`;
+      els.networkText.textContent = online ? 'Online' : 'Offline';
+    }
+
+    function formatDkk(value) {
+      const num = parseDanishNumber(value);
+      return num.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kr.';
+    }
+
+    function formatInputNumber(num) {
+      if (num === null || num === undefined || isNaN(num)) return '';
+      return Number(num).toFixed(2).replace('.', ',');
+    }
+
+    function parseDanishNumber(str) {
+      if (typeof str === 'number') return str;
+      if (!str) return 0;
+      const cleaned = String(str).replace(/\./g, '').replace(',', '.').replace(/[^\d.-]/g, '');
+      const parsed = parseFloat(cleaned);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function getTodayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getNowTime() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function buildFilename() {
+      const dato = els.fieldDato.value || getTodayIso();
+      const rawButik = (els.fieldButik.value || 'Butik').trim();
+      const safeButik = rawButik
+        .replace(/æ/gi, 'ae')
+        .replace(/ø/gi, 'oe')
+        .replace(/å/gi, 'aa')
+        .replace(/[^a-zA-Z0-9]+/g, '')
+        .slice(0, 24) || 'Butik';
+      const beloebNum = Math.round(parseDanishNumber(els.fieldBeloeb.value));
+      const ext = state.currentMimeType === 'application/pdf' ? 'pdf' : 'jpg';
+      return `${dato}_${safeButik}_${beloebNum}kr.${ext}`;
+    }
+
+    function updateFilenamePreview() {
+      els.filenamePreview.textContent = buildFilename();
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Kunne ikke læse billedet.'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Ugyldigt billedformat.'));
+          img.onload = () => {
+            let { width, height } = img;
+            const maxDim = CONFIG.IMAGE_MAX_PX;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', CONFIG.IMAGE_QUALITY);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1], mimeType: 'image/jpeg' });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readPdfAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (file.size > CONFIG.MAX_PDF_MB * 1024 * 1024) {
+          reject(new Error(`PDF er over ${CONFIG.MAX_PDF_MB} MB.`));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Kunne ikke læse PDF-filen.'));
+        reader.onload = (e) => {
+          const base64 = String(e.target.result).split(',')[1];
+          resolve({ base64, mimeType: 'application/pdf' });
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // AI-ANALYSE VIA CLOUDFLARE WORKER (GEMINI FLASH-LITE)
+    // =========================================================================
+    async function analyzeFileWithWorker() {
+      if (!navigator.onLine) {
+        populateForm({}, false);
+        showToast('Offline — udfyld kort og gem, så uploades bilaget senere', 'info');
+        return;
+      }
+
+      els.analyzingOverlay.classList.remove('hidden');
+      els.reanalyzeBtn.disabled = true;
+
+      try {
+        const res = await fetch(CONFIG.WORKER_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Bonfri-Token': CONFIG.APP_TOKEN,
+          },
+          body: JSON.stringify({
+            mimeType: state.currentMimeType,
+            base64: state.currentFileBase64,
+          }),
+        });
+
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok || !json.data) {
+          throw new Error(json.error || `AI-proxy fejlede (${res.status})`);
+        }
+
+        populateForm(json.data, true);
+        showToast('Bilag aflæst — tjek felterne og gem', 'success');
+      } catch (err) {
+        console.error('AI-analyse fejl:', err);
+        populateForm({}, false);
+        showToast('Kunne ikke aflæse automatisk — udfyld manuelt', 'info');
+      } finally {
+        els.analyzingOverlay.classList.add('hidden');
+        els.reanalyzeBtn.disabled = false;
+      }
+    }
+
+    function populateForm(data, isAiFilled) {
+      els.fieldDato.value = data.dato && /^\d{4}-\d{2}-\d{2}$/.test(data.dato) ? data.dato : getTodayIso();
+      els.fieldTid.value = data.tid && /^\d{2}:\d{2}/.test(data.tid) ? data.tid.slice(0, 5) : getNowTime();
+      els.fieldButik.value = data.butik || '';
+      els.fieldCvr.value = data.cvr || '';
+      els.fieldBeloeb.value = data.beloeb !== undefined && data.beloeb !== null ? formatInputNumber(data.beloeb) : '';
+      els.fieldMoms.value = data.moms !== undefined && data.moms !== null ? formatInputNumber(data.moms) : '';
+      els.fieldBeskrivelse.value = data.beskrivelse || '';
+      if (data.kategori) els.fieldKategori.value = data.kategori;
+      if (data.daekning) els.fieldDaekning.value = data.daekning;
+
+      if (data.daekning_begrundelse) {
+        els.aiReasonText.textContent = data.daekning_begrundelse;
+        els.aiReasonBox.classList.remove('hidden');
+      } else {
+        els.aiReasonBox.classList.add('hidden');
+      }
+
+      els.aiBadge.classList.toggle('hidden', !isAiFilled);
+      els.receiptForm.classList.remove('hidden');
+      updateFilenamePreview();
+    }
+
+    // =========================================================================
+    // FILVALG (BILLEDE ELLER PDF)
+    // =========================================================================
+    async function handleFileSelected(file) {
+      if (!file) return;
+      try {
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        state.currentOriginalName = file.name;
+
+        if (isPdf) {
+          const { base64, mimeType } = await readPdfAsBase64(file);
+          state.currentFileBase64 = base64;
+          state.currentMimeType = mimeType;
+
+          els.receiptPreviewImg.classList.add('hidden');
+          els.pdfPreviewBox.classList.remove('hidden');
+          els.pdfFileName.textContent = file.name;
+          els.pdfFileSize.textContent = `PDF · ${(file.size / 1024).toFixed(0)} KB`;
+        } else {
+          const { dataUrl, base64, mimeType } = await compressImage(file);
+          state.currentFileBase64 = base64;
+          state.currentMimeType = mimeType;
+
+          els.pdfPreviewBox.classList.add('hidden');
+          els.receiptPreviewImg.src = dataUrl;
+          els.receiptPreviewImg.classList.remove('hidden');
+        }
+
+        els.captureCard.classList.add('hidden');
+        els.previewCard.classList.remove('hidden');
+        els.receiptForm.classList.remove('hidden');
+
+        if (!els.fieldDato.value) els.fieldDato.value = getTodayIso();
+        if (!els.fieldTid.value) els.fieldTid.value = getNowTime();
+        updateFilenamePreview();
+
+        await analyzeFileWithWorker();
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'Kunne ikke indlæse filen.', 'error');
+      }
+    }
+
+    function resetScanFlow() {
+      state.currentFileBase64 = null;
+      state.currentMimeType = null;
+      state.currentOriginalName = null;
+      els.cameraInput.value = '';
+      els.fileInput.value = '';
+      els.receiptForm.reset();
+      els.aiReasonBox.classList.add('hidden');
+      els.aiBadge.classList.add('hidden');
+      els.previewCard.classList.add('hidden');
+      els.receiptForm.classList.add('hidden');
+      els.captureCard.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // UPLOAD TIL GOOGLE DRIVE + OFFLINE-KØ (INDEXEDDB)
+    // =========================================================================
+    async function uploadPayloadToDrive(payload) {
+      const res = await fetch(CONFIG.DRIVE_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Undgår CORS preflight mod Apps Script
+        body: JSON.stringify(payload),
+      });
+
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error || `Drive-upload fejlede (${res.status})`);
+      }
+      return json;
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const fileName = buildFilename();
+      const entryData = {
+        dato: els.fieldDato.value || getTodayIso(),
+        tid: els.fieldTid.value || '',
+        butik: els.fieldButik.value.trim(),
+        cvr: els.fieldCvr.value.trim(),
+        beloeb: parseDanishNumber(els.fieldBeloeb.value),
+        moms: parseDanishNumber(els.fieldMoms.value),
+        beskrivelse: els.fieldBeskrivelse.value.trim(),
+        kategori: els.fieldKategori.value,
+        daekning: els.fieldDaekning.value,
+        daekning_begrundelse: els.aiReasonText.textContent || '',
+        betaling: els.fieldBetaling.value,
+        note: els.fieldNote.value.trim(),
+      };
+
+      const payload = {
+        token: CONFIG.APP_TOKEN,
+        fileName,
+        mimeType: state.currentMimeType || 'image/jpeg',
+        fileBase64: state.currentFileBase64 || '',
+        data: entryData,
+      };
+
+      els.submitReceiptBtn.disabled = true;
+      els.submitBtnText.textContent = 'Uploader til Drive...';
+
+      try {
+        if (!navigator.onLine) throw new Error('Offline');
+
+        const result = await uploadPayloadToDrive(payload);
+        state.history.unshift({
+          id,
+          fileName,
+          uploaded: true,
+          fileUrl: result.fileUrl || '',
+          createdAt: new Date().toISOString(),
+          ...entryData,
+        });
+        saveHistory();
+        renderHistory();
+        resetScanFlow();
+        showToast('Bilag uploadet til Google Drive', 'success');
+      } catch (err) {
+        console.warn('Gemmer i offline-kø:', err.message);
+        await queueAdd({ id, payload, createdAt: new Date().toISOString() });
+        state.history.unshift({
+          id,
+          fileName,
+          uploaded: false,
+          fileUrl: '',
+          createdAt: new Date().toISOString(),
+          ...entryData,
+        });
+        saveHistory();
+        renderHistory();
+        await refreshOfflineQueueUI();
+        resetScanFlow();
+        showToast('Gemt i offline-kø — uploades automatisk når du er online', 'info');
+      } finally {
+        els.submitReceiptBtn.disabled = false;
+        els.submitBtnText.textContent = 'Gem & upload til Drive';
+      }
+    }
+
+    async function refreshOfflineQueueUI() {
+      try {
+        const items = await queueGetAll();
+        if (items.length === 0) {
+          els.offlineQueueBanner.classList.add('hidden');
+          return;
+        }
+        els.offlineQueueText.textContent = `${items.length} ${items.length === 1 ? 'bilag' : 'bilag'} afventer upload til Drive`;
+        els.offlineQueueBanner.classList.remove('hidden');
+      } catch (err) {
+        console.error('IndexedDB fejl:', err);
+      }
+    }
+
+    async function syncOfflineQueue() {
+      if (state.isSyncing || !navigator.onLine) return;
+      const items = await queueGetAll();
+      if (items.length === 0) return;
+
+      state.isSyncing = true;
+      els.syncQueueBtn.disabled = true;
+      els.syncQueueBtn.textContent = 'Sender...';
+
+      let syncedCount = 0;
+      for (const item of items) {
+        try {
+          const result = await uploadPayloadToDrive(item.payload);
+          await queueDelete(item.id);
+          const hist = state.history.find((h) => h.id === item.id);
+          if (hist) {
+            hist.uploaded = true;
+            hist.fileUrl = result.fileUrl || '';
+          }
+          syncedCount++;
+        } catch (err) {
+          console.warn('Kunne ikke synkronisere bilag:', item.id, err.message);
+        }
+      }
+
+      if (syncedCount > 0) {
+        saveHistory();
+        renderHistory();
+        showToast(`${syncedCount} bilag uploadet fra offline-køen`, 'success');
+      } else {
+        showToast('Upload fejlede — prøv igen senere', 'error');
+      }
+
+      state.isSyncing = false;
+      els.syncQueueBtn.disabled = false;
+      els.syncQueueBtn.textContent = 'Synkroniser';
+      await refreshOfflineQueueUI();
+    }
+
+    // =========================================================================
+    // HISTORIK & REGNSKABS-CSV
+    // =========================================================================
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY) || localStorage.getItem('bonfri_history_v1');
+        state.history = raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        state.history = [];
+      }
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(state.history.slice(0, 200)));
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderHistory() {
+      const count = state.history.length;
+      els.historyCountBadge.textContent = String(count);
+      els.historySummaryText.textContent = `${count} bilag registreret på denne enhed`;
+      els.downloadCsvBtn.disabled = count === 0;
+
+      if (count === 0) {
+        els.historyList.innerHTML = '';
+        els.historyEmpty.classList.remove('hidden');
+        return;
+      }
+
+      els.historyEmpty.classList.add('hidden');
+      els.historyList.innerHTML = state.history.map((item) => {
+        const daekningLabel = DAEKNING_LABELS[item.daekning] || item.daekning;
+        const statusBadge = item.uploaded
+          ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-petrol/10 text-petrol">I Drive</span>`
+          : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">I offline-kø</span>`;
+
+        const driveLink = item.fileUrl
+          ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" rel="noopener" class="text-xs font-medium text-petrol underline">Åbn bilag</a>`
+          : '';
+
+        const isConfirming = state.pendingDeleteId === item.id;
+        const deleteAction = isConfirming
+          ? `<div class="flex items-center gap-1.5">
+               <button type="button" data-confirm-delete="${item.id}" class="text-xs font-semibold text-white bg-red-700 px-2.5 py-1 rounded-lg">Bekræft</button>
+               <button type="button" data-cancel-delete="${item.id}" class="text-xs text-ink/70 bg-sand px-2 py-1 rounded-lg">Annuller</button>
+             </div>`
+          : `<button type="button" data-request-delete="${item.id}" class="text-xs text-ink/50 hover:text-red-700 px-2 py-1 rounded-lg transition">Slet</button>`;
+
+        return `
+          <article class="bg-white rounded-2xl shadow-sm border border-ink/10 p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-semibold text-ink text-sm truncate">${escapeHtml(item.butik)}</p>
+                <p class="text-xs text-ink/60">${escapeHtml(item.dato)}${item.tid ? ' · ' + escapeHtml(item.tid) : ''} · ${escapeHtml(item.kategori)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-semibold text-petrol text-sm">${formatDkk(item.beloeb)}</p>
+                <p class="text-[11px] text-ink/55">Moms: ${formatDkk(item.moms)}</p>
+              </div>
+            </div>
+            <p class="text-xs text-ink/80">${escapeHtml(item.beskrivelse)}</p>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-ink/10">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-grey/35 text-petrol">${escapeHtml(daekningLabel)}</span>
+                ${statusBadge}
+                ${driveLink}
+              </div>
+              ${deleteAction}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function downloadCsv() {
+      if (state.history.length === 0) return;
+      const format = els.csvFormatSelect.value;
+
+      const accountMap = {
+        'Drift & klinik': { dinero: '7220', economic: '3400', billy: '7220' },
+        'Kontor & IT': { dinero: '7220', economic: '3600', billy: '7220' },
+        'Transport & bil': { dinero: '7020', economic: '3100', billy: '7020' },
+        'Forplejning & møder': { dinero: '7260', economic: '3710', billy: '7260' },
+        'Markedsføring': { dinero: '7100', economic: '3200', billy: '7100' },
+        'Udstyr & lager': { dinero: '1310', economic: '1310', billy: '1310' },
+        'Andet': { dinero: '7290', economic: '3900', billy: '7290' },
+      };
+
+      const vatCode = (daekning) => (daekning === 'fuld' ? 'I25' : daekning === 'restaurant' ? 'R25' : 'Ingen');
+      const formatDateDk = (iso) => (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split('-').reverse().join('-') : iso);
+
+      let headers = [];
+      let rows = [];
+
+      if (format === 'dinero') {
+        headers = ['Dato', 'Bilagsnr', 'Tekst', 'Beløb', 'Konto', 'Modkonto', 'Momskode', 'Filnavn'];
+        rows = state.history.map((item, idx) => [
+          formatDateDk(item.dato),
+          String(idx + 1),
+          `${item.butik} - ${item.beskrivelse}`,
+          formatInputNumber(item.beloeb),
+          (accountMap[item.kategori] || accountMap['Andet']).dinero,
+          item.betaling === 'Privat udlæg' ? '60120' : '55000',
+          vatCode(item.daekning),
+          item.fileName || item.filename || '',
+        ]);
+      } else if (format === 'economic') {
+        headers = ['Dato', 'Bilag', 'Tekst', 'Beløb', 'Konto', 'Modkonto', 'Momskode', 'Valuta'];
+        rows = state.history.map((item, idx) => [
+          formatDateDk(item.dato),
+          String(idx + 1),
+          `${item.butik}: ${item.beskrivelse}`,
+          formatInputNumber(item.beloeb),
+          (accountMap[item.kategori] || accountMap['Andet']).economic,
+          item.betaling === 'Privat udlæg' ? '6810' : '5820',
+          vatCode(item.daekning),
+          'DKK',
+        ]);
+      } else if (format === 'billy') {
+        headers = ['Dato', 'Leverandør', 'Beskrivelse', 'Beløb', 'Moms', 'Konto', 'Betaling'];
+        rows = state.history.map((item) => [
+          item.dato,
+          item.butik,
+          item.beskrivelse,
+          formatInputNumber(item.beloeb),
+          formatInputNumber(item.moms),
+          (accountMap[item.kategori] || accountMap['Andet']).billy,
+          item.betaling,
+        ]);
+      } else {
+        headers = ['Dato', 'Tid', 'Butik', 'CVR', 'Beløb (kr.)', 'Moms (kr.)', 'Beskrivelse', 'Kategori', 'Dækning', 'Betaling', 'Note', 'Filnavn', 'Status'];
+        rows = state.history.map((item) => [
+          item.dato,
+          item.tid,
+          item.butik,
+          item.cvr,
+          formatInputNumber(item.beloeb),
+          formatInputNumber(item.moms),
+          item.beskrivelse,
+          item.kategori,
+          DAEKNING_LABELS[item.daekning] || item.daekning,
+          item.betaling,
+          item.note,
+          item.fileName || item.filename || '',
+          item.uploaded ? 'I Drive' : 'I offline-kø',
+        ]);
+      }
+
+      const csvContent = '\uFEFF' + [headers, ...rows]
+        .map((row) => row.map((cell) => `"${String(cell || '').replace(/"/g, '""')}"`).join(';'))
+        .join('\r\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Bonfri_${format}_${getTodayIso()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV-fil downloadet', 'success');
+    }
+
+    function switchTab(tab) {
+      const isScan = tab === 'scan';
+      els.viewScan.classList.toggle('hidden', !isScan);
+      els.viewHistory.classList.toggle('hidden', isScan);
+      els.tabScan.className = isScan
+        ? 'py-2 text-sm font-medium rounded-lg bg-white text-petrol shadow-sm transition'
+        : 'py-2 text-sm font-medium rounded-lg text-blue-grey hover:text-white transition';
+      els.tabHistory.className = !isScan
+        ? 'py-2 text-sm font-medium rounded-lg bg-white text-petrol shadow-sm transition flex items-center justify-center gap-1.5'
+        : 'py-2 text-sm font-medium rounded-lg text-blue-grey hover:text-white transition flex items-center justify-center gap-1.5';
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    function init() {
+      loadHistory();
+      renderHistory();
+      updateNetworkUI();
+      refreshOfflineQueueUI();
+
+      window.addEventListener('online', () => {
+        updateNetworkUI();
+        syncOfflineQueue();
+      });
+      window.addEventListener('offline', updateNetworkUI);
+
+      els.tabScan.addEventListener('click', () => switchTab('scan'));
+      els.tabHistory.addEventListener('click', () => switchTab('history'));
+      els.syncQueueBtn.addEventListener('click', syncOfflineQueue);
+
+      els.takePhotoBtn.addEventListener('click', () => els.cameraInput.click());
+      els.pickFileBtn.addEventListener('click', () => els.fileInput.click());
+      els.cameraInput.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+      els.fileInput.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+
+      els.retakeBtn.addEventListener('click', resetScanFlow);
+      els.reanalyzeBtn.addEventListener('click', () => {
+        if (state.currentFileBase64) analyzeFileWithWorker();
+      });
+
+      ['input', 'change'].forEach((evt) => {
+        els.fieldDato.addEventListener(evt, updateFilenamePreview);
+        els.fieldButik.addEventListener(evt, updateFilenamePreview);
+        els.fieldBeloeb.addEventListener(evt, updateFilenamePreview);
+      });
+
+      els.receiptForm.addEventListener('submit', handleFormSubmit);
+      els.downloadCsvBtn.addEventListener('click', downloadCsv);
+
+      els.historyList.addEventListener('click', async (e) => {
+        const reqBtn = e.target.closest('[data-request-delete]');
+        if (reqBtn) {
+          state.pendingDeleteId = reqBtn.dataset.requestDelete;
+          renderHistory();
+          return;
+        }
+        const cancelBtn = e.target.closest('[data-cancel-delete]');
+        if (cancelBtn) {
+          state.pendingDeleteId = null;
+          renderHistory();
+          return;
+        }
+        const confirmBtn = e.target.closest('[data-confirm-delete]');
+        if (confirmBtn) {
+          const id = confirmBtn.dataset.confirmDelete;
+          state.history = state.history.filter((item) => item.id !== id);
+          state.pendingDeleteId = null;
+          saveHistory();
+          await queueDelete(id).catch(() => {});
+          renderHistory();
+          await refreshOfflineQueueUI();
+          showToast('Bilag slettet fra lokal historik', 'info');
+        }
+      });
+
+      // Prøv automatisk sync ved opstart hvis der ligger noget i køen
+      if (navigator.onLine) syncOfflineQueue();
+    }
+
+    init();
+  </script>
+</body>
+</html>
