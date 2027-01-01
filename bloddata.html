@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloddata, Biologisk Alder &amp; Attia | RechargeLife Lab</title>
+  <link rel="canonical" href="https://lab.rechargelife.dk/bloddata.html" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Klient-side biblioteker + RechargeLife Lab AI-, regne- & optimeringsmotor -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="blood-parser.js"></script>
+  <script src="biomarker-engine.js"></script>
+  <script src="optimization-guide.js"></script>
+
+  <style>
+    :root {
+      --petrol: #013F58;
+      --petrol-dark: #012D40;
+      --petrol-soft: rgba(1, 63, 88, 0.08);
+      --blue-gray: #B6CCD7;
+      --blue-gray-soft: rgba(182, 204, 215, 0.28);
+      --taupe: #94857B;
+      --sand: #E0DFD8;
+      --sand-light: #F5F4F0;
+      --ink: #151F28;
+      --muted: #55626E;
+      --muted-soft: rgba(85, 98, 110, 0.65);
+      --white: #FFFFFF;
+
+      --status-opt: #2E6F5E;
+      --status-opt-bg: #E5F0EC;
+      --status-ref: #A67638;
+      --status-ref-bg: #F6EFE3;
+      --status-out: #9E4742;
+      --status-out-bg: #F5E8E7;
+
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(21, 31, 40, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--sand-light);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Belleza', 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header { background: var(--petrol); color: var(--white); padding: 16px 0; border-bottom: 3px solid var(--taupe); }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; }
+    .brand-title { font-family: 'Belleza', serif; font-size: 1.7rem; letter-spacing: 0.03em; color: var(--white); }
+    .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--blue-gray); }
+
+    .lab-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .lab-nav a, .lab-nav button.nav-icon-btn {
+      font-family: 'Montserrat', sans-serif; font-size: 0.76rem; font-weight: 600;
+      color: rgba(255, 255, 255, 0.86); text-decoration: none; padding: 7px 12px;
+      border-radius: 999px; border: 1px solid transparent; background: transparent;
+      cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .lab-nav a:hover, .lab-nav button.nav-icon-btn:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+    .lab-nav a.active { background: rgba(255, 255, 255, 0.2); border-color: rgba(182, 204, 215, 0.55); color: #FFFFFF; }
+    .lab-nav a.ext-link { border-color: rgba(182, 204, 215, 0.4); color: #B6CCD7; }
+    .token-dot { width: 7px; height: 7px; border-radius: 50%; background: #E09F3E; display: inline-block; }
+    .token-dot.ok { background: #6CD4B5; }
+
+    main { padding: 20px 0 64px; }
+
+    /* Værktøjslinje & bannere */
+    .data-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px 14px; background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(148, 133, 123, 0.24); border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 14px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .toolbar-label { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+    .profile-alert-banner {
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; background: var(--white); border: 1.5px solid var(--petrol);
+      border-left: 5px solid var(--petrol); border-radius: 12px; padding: 12px 16px;
+      margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .profile-alert-banner.visible { display: flex; }
+    .profile-alert-text { font-size: 0.86rem; color: var(--ink); }
+    .profile-alert-text strong { color: var(--petrol); }
+
+    /* Cards */
+    .card {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+      border: 1px solid rgba(148, 133, 123, 0.22); padding: 24px; margin-bottom: 22px;
+    }
+    .section-title { font-size: 1.55rem; color: var(--petrol); margin-bottom: 6px; }
+    .section-desc { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+
+    /* Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid transparent;
+      cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-sm { font-size: 0.74rem; padding: 6px 11px; }
+    .btn-primary { background: var(--petrol); color: var(--white); }
+    .btn-primary:hover { background: var(--petrol-dark); }
+    .btn-secondary { background: var(--white); color: var(--petrol); border-color: rgba(1, 63, 88, 0.45); }
+    .btn-secondary:hover { background: var(--petrol-soft); }
+    .btn-subtle { background: var(--sand); color: var(--ink); }
+    .btn-subtle:hover { background: #D2D0C6; }
+    .btn-ghost { background: transparent; color: var(--muted); border-color: rgba(148, 133, 123, 0.35); }
+    .btn-ghost:hover { color: var(--petrol); border-color: var(--petrol); background: var(--petrol-soft); }
+    .btn-danger { background: var(--status-out-bg); color: var(--status-out); border-color: rgba(158, 71, 66, 0.35); }
+    .btn-danger:hover { background: var(--status-out); color: var(--white); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    #statusBar {
+      display: none; margin-bottom: 14px; padding: 10px 14px; border-radius: 10px;
+      background: var(--blue-gray-soft); border-left: 4px solid var(--petrol);
+      font-size: 0.86rem; color: var(--ink);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 30, 0.62);
+      backdrop-filter: blur(3px); z-index: 1400; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FAF9F6; border: 1px solid rgba(148, 133, 123, 0.35); border-radius: 18px;
+      box-shadow: 0 22px 54px rgba(1, 31, 46, 0.34); width: 100%; max-width: 780px;
+      max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column;
+    }
+    .modal-box.narrow { max-width: 560px; }
+    .modal-header { background: var(--petrol); color: var(--white); padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-header h3 { font-size: 1.35rem; color: var(--white); }
+    .modal-body { padding: 20px 22px; }
+    .modal-footer { padding: 14px 22px; background: var(--sand-light); border-top: 1px solid var(--sand); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+
+    .upload-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+    @media (max-width: 760px) { .upload-grid { grid-template-columns: 1fr; } }
+    .dropzone { border: 1.5px dashed var(--petrol); background: var(--white); border-radius: 12px; padding: 18px 14px; text-align: center; transition: all 0.18s ease; cursor: pointer; }
+    .dropzone.dragover { background: var(--blue-gray-soft); }
+    .dropzone strong { display: block; font-size: 0.94rem; color: var(--petrol); margin-bottom: 4px; }
+    .dropzone small { color: var(--muted); font-size: 0.78rem; display: block; margin-bottom: 12px; }
+
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      background: var(--status-opt-bg); color: var(--status-opt); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+
+    .paste-box { display: flex; flex-direction: column; gap: 8px; background: var(--white); border: 1px solid var(--sand); border-radius: 12px; padding: 14px; }
+    .paste-box label { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .paste-box textarea { width: 100%; min-height: 82px; border: 1px solid rgba(148, 133, 123, 0.38); border-radius: 8px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; resize: vertical; background: var(--sand-light); color: var(--ink); }
+
+    /* Gemte datasæt */
+    .datasets-drawer { display: none; background: var(--white); border: 1px solid rgba(148, 133, 123, 0.28); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+    .datasets-drawer.open { display: block; }
+    .dataset-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .dataset-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--sand-light); border: 1px solid rgba(148, 133, 123, 0.24); }
+    .dataset-item.active { border-color: var(--petrol); background: var(--blue-gray-soft); }
+    .dataset-name { font-weight: 600; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
+    .dataset-badge { font-size: 0.68rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--petrol); color: var(--white); }
+    .dataset-sub { font-size: 0.76rem; color: var(--muted); }
+
+    /* Fanebjælke */
+    .lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; background: rgba(255, 255, 255, 0.76); border: 1px solid rgba(148, 133, 123, 0.24); border-radius: 12px; padding: 6px; }
+    .lab-tab-btn { flex: 1; min-width: 210px; font-family: 'Montserrat', sans-serif; font-size: 0.84rem; font-weight: 600; padding: 11px 18px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; transition: all 0.18s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .lab-tab-btn:hover { color: var(--petrol); background: var(--petrol-soft); }
+    .lab-tab-btn.active { background: var(--petrol); color: var(--white); box-shadow: 0 3px 10px rgba(1, 63, 88, 0.2); }
+    .lab-tab-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(1, 63, 88, 0.12); color: var(--petrol); }
+    .lab-tab-btn.active .lab-tab-badge { background: rgba(255, 255, 255, 0.2); color: var(--white); }
+
+    /* Overview */
+    .overview-grid { display: grid; grid-template-columns: 1.08fr 1.22fr; gap: 24px; align-items: center; }
+    @media (max-width: 900px) { .overview-grid { grid-template-columns: 1fr; } }
+    .radar-wrap { position: relative; height: 350px; width: 100%; }
+    .radar-empty-overlay { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; pointer-events: none; }
+    .radar-empty-overlay.visible { display: flex; }
+    .radar-empty-pill { pointer-events: auto; background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(148, 133, 123, 0.4); box-shadow: 0 6px 20px rgba(21, 31, 40, 0.08); border-radius: 14px; padding: 14px 18px; text-align: center; max-width: 270px; }
+    .radar-empty-pill strong { display: block; font-family: 'Belleza', serif; font-size: 1.25rem; color: var(--petrol); margin-bottom: 4px; }
+    .radar-empty-pill span { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .empty-action-select { width: 100%; padding: 7px 10px; border-radius: 999px; border: 1px solid rgba(1, 63, 88, 0.4); font-family: 'Inter', sans-serif; font-size: 0.8rem; background: var(--white); color: var(--petrol); font-weight: 500; cursor: pointer; }
+
+    .score-hero { display: flex; align-items: center; gap: 18px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--sand); }
+    .score-circle { width: 84px; height: 84px; border-radius: 50%; background: var(--petrol); color: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 14px rgba(1, 63, 88, 0.22); }
+    .score-circle.empty { background: var(--sand); color: var(--muted); box-shadow: none; }
+    .score-circle.empty .lbl { color: var(--muted); }
+    .score-circle .num { font-family: 'Belleza', serif; font-size: 2rem; line-height: 1; }
+    .score-circle .lbl { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue-gray); margin-top: 2px; }
+
+    .axis-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 560px) { .axis-mini-grid { grid-template-columns: repeat(2, 1fr); } }
+    .axis-tile { background: var(--sand-light); border: 1px solid rgba(148, 133, 123, 0.25); border-radius: 10px; padding: 10px 12px; cursor: pointer; transition: all 0.15s ease; }
+    .axis-tile:hover { border-color: var(--petrol); background: var(--blue-gray-soft); }
+    .axis-tile-name { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .axis-tile-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+    .axis-tile-score strong { font-family: 'Belleza', serif; font-size: 1.5rem; color: var(--petrol); font-weight: 400; }
+    .axis-prev { font-size: 0.76rem; color: var(--muted-soft); }
+    .axis-delta { font-size: 0.76rem; font-weight: 700; display: inline-flex; align-items: center; gap: 2px; }
+    .axis-delta.up { color: var(--status-opt); }
+    .axis-delta.down { color: var(--status-out); }
+    .axis-delta.flat { color: var(--muted-soft); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { background: var(--sand-light); border-radius: 12px; padding: 12px 14px; border: 1px solid rgba(148, 133, 123, 0.22); }
+    .kpi-label { font-family: 'Montserrat', sans-serif; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+    .kpi-value { font-family: 'Belleza', serif; font-size: 1.75rem; line-height: 1.1; color: var(--petrol); }
+    .kpi-card.opt .kpi-value { color: var(--status-opt); }
+    .kpi-card.ref .kpi-value { color: var(--status-ref); }
+    .kpi-card.out .kpi-value { color: var(--status-out); }
+
+    /* Personlig profil & visualisering */
+    #longevityCard { border-top: 4px solid var(--petrol); }
+    .longevity-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+
+    .profile-form-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      margin-bottom: 18px; background: var(--sand-light); padding: 14px;
+      border-radius: 12px; border: 1px solid rgba(148, 133, 123, 0.25);
+    }
+    @media (max-width: 820px) { .profile-form-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .pf-field { display: flex; flex-direction: column; gap: 4px; }
+    .pf-field label { font-family: 'Montserrat', sans-serif; font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .pf-field input, .pf-field select { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(1, 63, 88, 0.32); background: var(--white); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none; }
+    .pf-field input:focus, .pf-field select:focus { border-color: var(--petrol); box-shadow: 0 0 0 2px rgba(1, 63, 88, 0.12); }
+
+    .longevity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 860px) { .longevity-grid { grid-template-columns: 1fr; } }
+    .longevity-tile { background: var(--sand-light); border: 1px solid rgba(148, 133, 123, 0.26); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .longevity-tile.opt { border-left: 4px solid var(--status-opt); }
+    .longevity-tile.ref { border-left: 4px solid var(--status-ref); }
+    .longevity-tile.out { border-left: 4px solid var(--status-out); }
+    .longevity-tile-kicker { font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .longevity-tile-val { font-family: 'Belleza', serif; font-size: 1.9rem; line-height: 1.1; color: var(--petrol); }
+    .longevity-tile-badge { display: inline-block; width: fit-content; font-size: 0.72rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: rgba(1, 63, 88, 0.1); color: var(--petrol); }
+    .longevity-tile-badge.opt { background: var(--status-opt-bg); color: var(--status-opt); }
+    .longevity-tile-badge.ref { background: var(--status-ref-bg); color: var(--status-ref); }
+    .longevity-tile-badge.out { background: var(--status-out-bg); color: var(--status-out); }
+    .longevity-tile-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+    .personal-viz-grid { display: grid; grid-template-columns: 1.02fr 1.28fr; gap: 18px; padding-top: 16px; border-top: 1px solid var(--sand); align-items: stretch; }
+    @media (max-width: 860px) { .personal-viz-grid { grid-template-columns: 1fr; } }
+    .personal-chart-box { background: var(--sand-light); border: 1px solid rgba(148, 133, 123, 0.24); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+    .personal-chart-title { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--petrol); margin-bottom: 8px; }
+    .personal-canvas-wrap { position: relative; flex: 1; min-height: 240px; width: 100%; }
+
+    .personal-gauges { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .personal-gauges { grid-template-columns: 1fr; } }
+    .pg-card { background: var(--sand-light); border: 1px solid rgba(148, 133, 123, 0.24); border-radius: 12px; padding: 11px 14px; }
+    .pg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .pg-title { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+    .pg-val { font-family: 'Belleza', serif; font-size: 1.2rem; color: var(--petrol); }
+    .pg-bar-wrap { position: relative; padding: 9px 0 3px; }
+    .pg-track { height: 10px; border-radius: 999px; background: linear-gradient(90deg, rgba(46,111,94,0.55) 0%, rgba(166,118,56,0.45) 55%, rgba(158,71,66,0.5) 100%); position: relative; }
+    .pg-track.rev { background: linear-gradient(90deg, rgba(158,71,66,0.5) 0%, rgba(166,118,56,0.45) 45%, rgba(46,111,94,0.55) 100%); }
+    .pg-dot { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--petrol); border: 2.5px solid var(--white); box-shadow: 0 2px 5px rgba(0,0,0,0.3); transition: left 0.25s ease; }
+    .pg-foot { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); margin-top: 3px; }
+
+    /* Optimeringsguide */
+    .opt-guide-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(1, 63, 88, 0.04) 0%, rgba(182, 204, 215, 0.22) 100%);
+      border: 1.5px solid rgba(1, 63, 88, 0.28);
+      border-left: 5px solid var(--petrol);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .opt-guide-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .opt-guide-head h3 { font-size: 1.28rem; color: var(--petrol); }
+    .opt-guide-lead { font-size: 0.9rem; color: var(--ink); margin: 0 0 14px; line-height: 1.55; }
+    .opt-driver-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 780px) { .opt-driver-grid { grid-template-columns: 1fr; } }
+    .opt-driver-card { background: var(--white); border: 1px solid rgba(148, 133, 123, 0.28); border-radius: 10px; padding: 14px 16px; }
+    .opt-driver-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .opt-driver-title { font-weight: 700; font-size: 0.9rem; color: var(--petrol); }
+    .opt-driver-dir { font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--status-ref-bg); color: var(--status-ref); }
+    .opt-driver-dir.urgent { background: var(--status-out-bg); color: var(--status-out); }
+    .opt-driver-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .opt-driver-steps { margin: 0; padding-left: 18px; font-size: 0.83rem; color: var(--ink); display: flex; flex-direction: column; gap: 4px; }
+
+    /* Dynamisk Analyse */
+    #analysisCard { display: none; }
+    .analysis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    @media (max-width: 860px) { .analysis-grid { grid-template-columns: 1fr; } }
+    .analysis-box { background: var(--sand-light); border: 1px solid rgba(148, 133, 123, 0.25); border-radius: 12px; padding: 14px 16px; }
+    .analysis-box.ok { border-top: 3px solid var(--status-opt); }
+    .analysis-box.focus { border-top: 3px solid var(--status-ref); }
+    .analysis-box.trend { border-top: 3px solid var(--petrol); }
+    .analysis-box h3 { font-size: 1.12rem; color: var(--petrol); margin-bottom: 8px; }
+    .analysis-list { margin: 0; padding-left: 18px; font-size: 0.84rem; color: var(--ink); display: flex; flex-direction: column; gap: 6px; }
+
+    .derived-ratios-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .ratio-pill-card { background: var(--white); border: 1px solid rgba(148, 133, 123, 0.3); border-radius: 10px; padding: 8px 12px; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; }
+    .ratio-pill-card strong { color: var(--petrol); }
+
+    .ai-synthesis-box { display: none; margin-top: 16px; background: linear-gradient(135deg, rgba(1, 63, 88, 0.05) 0%, rgba(182, 204, 215, 0.2) 100%); border: 1.5px solid rgba(1, 63, 88, 0.28); border-radius: 12px; padding: 18px 20px; }
+    .ai-synthesis-box.visible { display: block; }
+    .ai-synthesis-box h3 { font-size: 1.25rem; color: var(--petrol); margin-bottom: 6px; }
+    .ai-pattern-card { background: var(--white); border-left: 3px solid var(--petrol); border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: 0.84rem; }
+    .analysis-disclaimer { margin-top: 12px; font-size: 0.76rem; color: var(--muted); }
+
+    /* Explorer */
+    .controls-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-size: 0.83rem; font-weight: 500; border: 1px solid rgba(148, 133, 123, 0.42); background: var(--white); color: var(--ink); cursor: pointer; }
+    .pill.active { background: var(--petrol); color: var(--white); border-color: var(--petrol); }
+    .search-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-input, select { padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(148, 133, 123, 0.45); font-family: 'Inter', sans-serif; font-size: 0.83rem; background: var(--white); color: var(--ink); }
+    .toggle-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.83rem; cursor: pointer; }
+
+    .range-legend { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; font-size: 0.77rem; color: var(--muted); padding: 10px 14px; background: var(--sand-light); border-radius: 10px; margin-bottom: 20px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-swatch { width: 18px; height: 9px; border-radius: 999px; display: inline-block; }
+    .legend-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .legend-dot.cur { background: var(--petrol); border: 2px solid var(--white); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+    .legend-dot.prev { background: rgba(148, 133, 123, 0.45); border: 1.5px dashed rgba(85, 98, 110, 0.7); }
+
+    .empty-markers-box { text-align: center; padding: 34px 20px; background: var(--sand-light); border: 1px dashed rgba(148, 133, 123, 0.45); border-radius: 12px; color: var(--muted); }
+    .empty-markers-box h3 { color: var(--petrol); font-size: 1.3rem; margin-bottom: 6px; }
+    .empty-markers-box p { margin: 0 auto 14px; max-width: 500px; font-size: 0.88rem; }
+
+    .category-block { margin-bottom: 22px; background: var(--sand-light); border: 1px solid rgba(148, 133, 123, 0.26); border-radius: 14px; padding: 18px 20px; }
+    .category-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(148, 133, 123, 0.25); }
+    .category-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .category-header h3 { font-size: 1.38rem; color: var(--petrol); }
+    .category-score-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--white); border: 1px solid rgba(1, 63, 88, 0.18); border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; color: var(--petrol); font-weight: 600; }
+    .category-actions { display: flex; align-items: center; gap: 10px; }
+    .category-count { font-size: 0.8rem; color: var(--muted); }
+    .area-toggle-btn { font-family: 'Montserrat', sans-serif; font-size: 0.74rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(1, 63, 88, 0.35); background: var(--white); color: var(--petrol); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .area-toggle-btn:hover { background: var(--petrol); color: var(--white); }
+    .area-toggle-btn[aria-expanded="true"] .chev { transform: rotate(180deg); display: inline-block; }
+
+    .area-trend-card { background: var(--white); border: 1px solid rgba(148, 133, 123, 0.22); border-radius: 11px; padding: 12px 14px 10px; }
+    .area-trend-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .area-trend-label { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .area-trend-sub { font-size: 0.75rem; color: var(--muted-soft); }
+    .area-trend-canvas-wrap { position: relative; height: 170px; width: 100%; }
+    .area-details { display: none; margin-top: 14px; }
+    .area-details.open { display: block; }
+
+    .marker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .marker-grid { grid-template-columns: 1fr; } }
+    .marker-card { background: var(--white); border: 1px solid rgba(148, 133, 123, 0.25); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .marker-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .marker-name { font-weight: 600; font-size: 0.98rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .marker-code { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--petrol); background: var(--blue-gray-soft); padding: 2px 7px; border-radius: 6px; }
+    .marker-intervals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .interval-tag { font-size: 0.73rem; padding: 2px 8px; border-radius: 6px; font-weight: 500; }
+    .interval-tag.opt { background: var(--status-opt-bg); color: var(--status-opt); border: 1px solid rgba(46, 111, 94, 0.25); }
+    .interval-tag.ref { background: var(--status-ref-bg); color: var(--status-ref); border: 1px solid rgba(166, 118, 56, 0.25); }
+    .marker-val-wrap { text-align: right; flex-shrink: 0; }
+    .marker-val { font-size: 1.24rem; font-weight: 700; color: var(--petrol); }
+    .marker-unit { font-size: 0.78rem; color: var(--muted); margin-left: 2px; }
+    .marker-prev-date { font-size: 0.7rem; color: var(--muted-soft); margin-top: 1px; }
+    .status-chip { display: inline-block; font-size: 0.71rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-top: 4px; }
+    .status-chip.opt { background: var(--status-opt-bg); color: var(--status-opt); }
+    .status-chip.ref { background: var(--status-ref-bg); color: var(--status-ref); }
+    .status-chip.out { background: var(--status-out-bg); color: var(--status-out); }
+
+    .range-wrap { position: relative; padding: 18px 0 4px; }
+    .range-track { height: 12px; border-radius: 999px; background: rgba(158, 71, 66, 0.18); border: 1px solid rgba(158, 71, 66, 0.22); position: relative; }
+    .range-ref-zone { position: absolute; top: -1px; height: 12px; background: rgba(166, 118, 56, 0.32); border: 1px solid rgba(166, 118, 56, 0.55); border-radius: 6px; }
+    .range-opt-zone { position: absolute; top: -1px; height: 12px; background: rgba(46, 111, 94, 0.62); border: 1px solid rgba(46, 111, 94, 0.85); border-radius: 6px; }
+    .range-dot-prev { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(148, 133, 123, 0.42); border: 1.5px solid rgba(85, 98, 110, 0.65); z-index: 3; }
+    .range-dot { position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; transform: translate(-50%, -50%); border: 2.5px solid var(--white); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); z-index: 4; }
+    .range-dot.opt { background: var(--status-opt); }
+    .range-dot.ref { background: var(--status-ref); }
+    .range-dot.out { background: var(--status-out); }
+    .range-dot-cur-label { position: absolute; top: -19px; transform: translateX(-50%); font-size: 0.72rem; font-weight: 700; color: var(--petrol); white-space: nowrap; }
+    .range-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
+    .marker-note { font-size: 0.81rem; color: var(--muted); background: var(--sand-light); padding: 8px 10px; border-radius: 8px; }
+
+    /* Review Table */
+    #reviewCard { display: none; }
+    .review-meta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .review-meta-row input[type="text"] { padding: 7px 12px; border: 1px solid rgba(148, 133, 123, 0.5); border-radius: 8px; font-size: 0.9rem; min-width: 260px; font-family: inherit; }
+    .table-scroll { overflow-x: auto; max-height: 460px; margin-bottom: 14px; border: 1px solid var(--sand); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--sand); text-align: left; }
+    th { position: sticky; top: 0; z-index: 2; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--petrol); background: var(--sand-light); }
+    td input { width: 100%; padding: 4px 6px; border: 1px solid rgba(148, 133, 123, 0.4); border-radius: 6px; font-size: 0.82rem; font-family: inherit; }
+    tr.low-conf td { background: #FFF8E6; }
+
+    /* Trend chart */
+    #trendCard { display: none; }
+    .chart-box { position: relative; height: 300px; margin-top: 14px; }
+
+    /* Attia Tab */
+    #attiaSection { display: none; }
+    .attia-frame { border: 3px solid var(--petrol); padding: 40px 28px 32px; margin-bottom: 32px; position: relative; background-color: rgba(224, 223, 216, 0.28); border-radius: var(--radius); }
+    .attia-frame-title { position: absolute; top: -18px; left: 28px; background-color: var(--sand-light); padding: 0 16px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--petrol); letter-spacing: 0.1em; text-transform: uppercase; }
+    .attia-intro { font-size: 0.92rem; color: var(--sand); background-color: var(--petrol); padding: 20px 24px; border-radius: 10px; line-height: 1.6; margin-bottom: 20px; }
+    .attia-intro strong, .attia-intro em { color: var(--white); }
+    .attia-sync-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--blue-gray-soft); border: 1px solid rgba(1, 63, 88, 0.22); border-radius: 10px; padding: 11px 16px; margin-bottom: 20px; font-size: 0.84rem; color: var(--petrol); }
+    .attia-dashboard { background: var(--white); border: 2px solid var(--petrol); padding: 24px; margin-bottom: 20px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+    .attia-score-area { flex: 1; min-width: 240px; }
+    .attia-score-area h3 { font-family: 'Playfair Display', 'Belleza', serif; font-size: 1.6rem; color: var(--petrol); margin-bottom: 12px; }
+    .attia-circle-wrap { display: flex; align-items: center; gap: 18px; }
+    .attia-score-circle { width: 96px; height: 96px; border-radius: 50%; background: #9aa5ab; color: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 1.9rem; border: 4px solid var(--sand); flex-shrink: 0; }
+    .attia-score-label { font-family: 'Montserrat', sans-serif; font-size: 0.62rem; text-transform: uppercase; }
+    .attia-status-badge { display: inline-block; padding: 6px 14px; border-radius: 20px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.76rem; text-transform: uppercase; }
+    .attia-controls { flex: 1.15; min-width: 260px; background: rgba(1, 63, 88, 0.04); padding: 16px; border-radius: 10px; border: 1px solid rgba(1, 63, 88, 0.1); }
+    .attia-controls h4 { margin: 0 0 10px 0; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; color: var(--petrol); text-transform: uppercase; }
+    .attia-control-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .attia-toggle-btn { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1.5px solid var(--petrol); border-radius: 20px; font-family: 'Montserrat', sans-serif; font-size: 0.74rem; font-weight: 600; color: var(--petrol); cursor: pointer; opacity: 0.55; }
+    .attia-toggle-btn .dot { width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--petrol); }
+    .attia-toggle-btn.is-on { background: var(--petrol); color: var(--white); opacity: 1; }
+    .attia-toggle-btn.is-on .dot { border-color: var(--white); background: var(--white); }
+    .attia-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (max-width: 860px) { .attia-card-grid { grid-template-columns: 1fr; } }
+    .attia-card { border: 2px solid var(--petrol); border-radius: 12px; padding: 20px; background: var(--white); display: flex; flex-direction: column; }
+    .attia-card.is-collapsed { opacity: 0.58; filter: grayscale(70%); cursor: pointer; }
+    .attia-card.is-collapsed .attia-card-content { display: none; }
+    .attia-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .attia-card h2 { font-family: 'Playfair Display', 'Belleza', serif; font-size: 1.45rem; color: var(--petrol); }
+    .attia-card-sub { font-family: 'Montserrat', sans-serif; font-size: 0.76rem; font-weight: 600; color: var(--muted); display: block; }
+    .attia-source-pill { font-family: 'Montserrat', sans-serif; font-size: 0.66rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--status-opt-bg); color: var(--status-opt); display: none; }
+    .attia-source-pill.visible { display: inline-block; }
+    .attia-input-group { margin-bottom: 12px; }
+    .attia-input-group label { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.76rem; font-weight: 700; color: var(--petrol); margin-bottom: 4px; }
+    .attia-input-row { display: flex; gap: 8px; }
+    .attia-card input[type="number"] { flex: 3; padding: 7px 10px; border: 1px solid rgba(1, 63, 88, 0.4); border-radius: 8px; background: var(--sand-light); }
+    .attia-result-box { margin-top: 10px; padding: 12px 14px; border-left: 5px solid var(--petrol); border-radius: 8px; font-size: 0.82rem; }
+    .attia-green { background: rgba(46, 111, 94, 0.11); border-color: #2E6F5E; color: #1b5e20; }
+    .attia-yellow { background: rgba(249, 168, 37, 0.15); border-color: #d48c1c; color: #7a5200; }
+    .attia-red { background: rgba(158, 71, 66, 0.11); border-color: #9E4742; color: #7e2824; }
+    .attia-neutral { background: var(--sand-light); border-color: var(--taupe); color: var(--muted); }
+
+    /* Loader */
+    .rl-loader-overlay { display: none; position: fixed; inset: 0; background: rgba(1, 45, 64, 0.72); backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+    .rl-loader-overlay.active { display: flex; }
+    .rl-loader-card { background: var(--white); border-radius: 20px; padding: 30px 26px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(1, 31, 46, 0.35); }
+    .rl-loader-brand { font-family: 'Belleza', serif; font-size: 1.45rem; color: var(--petrol); }
+    .rl-loader-sub { font-family: 'Montserrat', sans-serif; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--taupe); margin-bottom: 16px; }
+    .rl-dial-wrap { width: 96px; height: 96px; margin: 0 auto 14px; }
+    .rl-outer-ring { transform-origin: 60px 60px; animation: rlSpinSlow 5s linear infinite; }
+    .rl-needle-group { transform-origin: 60px 60px; animation: rlSpinSlow 1.6s linear infinite; }
+    @keyframes rlSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .rl-loader-msg { font-size: 0.9rem; font-weight: 600; color: var(--petrol); margin-bottom: 4px; }
+    .rl-loader-hint { font-size: 0.76rem; color: var(--muted); }
+
+    /* Funnel CTA */
+    .rl-funnel-card { background: linear-gradient(135deg, #013F58 0%, #025170 100%); color: #FFFFFF; border-radius: 16px; padding: 26px; margin: 26px 0 10px; box-shadow: 0 10px 28px rgba(1, 63, 88, 0.18); }
+    .rl-funnel-kicker { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #B6CCD7; margin-bottom: 6px; }
+    .rl-funnel-card h2 { color: #FFFFFF; font-size: 1.6rem; margin-bottom: 8px; }
+    .rl-funnel-card p { color: rgba(255,255,255,0.9); font-size: 0.9rem; margin: 0 0 16px; max-width: 760px; }
+    .rl-fbtn { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 600; padding: 10px 18px; border-radius: 999px; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; display: inline-flex; align-items: center; gap: 7px; }
+    .rl-fbtn-white { background: #FFFFFF; color: #013F58; }
+    .rl-fbtn-outline { background: transparent; color: #FFFFFF; border-color: rgba(182, 204, 215, 0.7); }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 20px 0 40px; border-top: 1px solid var(--sand); }
+
+    @media print {
+      header { background: var(--white) !important; color: var(--ink) !important; border-bottom: 2px solid var(--petrol); }
+      .brand-title { color: var(--petrol) !important; }
+      .data-toolbar, .lab-tabs, .modal-backdrop, .datasets-drawer, #reviewCard, .controls-bar, .profile-alert-banner, .no-print { display: none !important; }
+      .card, .marker-card { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-title">RechargeLife Lab</div>
+      <div class="brand-sub">Bloddata · Biologisk Alder · Metabolisk Sundhed</div>
+    </a>
+    <nav class="lab-nav no-print" aria-label="Hovednavigation">
+      <a href="index.html">Oversigt</a>
+      <a href="bloddata.html" class="active">Bloddata &amp; Biologisk Alder</a>
+      <a href="hjerne.html">Hjerne &amp; Restitution</a>
+      <a href="migraene.html">Migræne</a>
+      <button type="button" class="nav-icon-btn" id="openProfileModalBtn" title="Redigér dine personlige oplysninger">Min profil</button>
+      <button type="button" class="nav-icon-btn" id="openTokenModalBtn" title="AI-adgangskode (gemmes lokalt)">
+        <span class="token-dot" id="tokenStatusDot"></span> AI-kode
+      </button>
+      <a href="https://rechargelife.dk" class="ext-link">&larr; RechargeLife.dk</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="profile-alert-banner no-print" id="profileAlertBanner" role="status">
+    <div class="profile-alert-text">
+      <strong>Udfyld dine egne basisoplysninger</strong> (køn, alder, højde, talje, hofte samt evt. grebsstyrke, hvilepuls og HRV), så din biologiske alder (PhenoAge), kropsvisualisering og optimeringsguide beregnes ud fra <em>dine</em> tal.
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary btn-sm" id="bannerOpenProfileBtn">Indtast mine oplysninger</button>
+    </div>
+  </div>
+
+  <div class="data-toolbar no-print">
+    <div class="toolbar-group">
+      <span class="toolbar-label">Datasæt</span>
+      <select id="datasetSelect" title="Skift mellem gemte datasæt"></select>
+      <button type="button" class="btn btn-ghost btn-sm" id="toggleDatasetsBtn">Administrér gemte (<span id="savedCountBadge">0</span>/10)</button>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" class="btn btn-primary btn-sm" id="toggleImportBtn">+ Indlæs data (AI / Fil)</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="quickRandomDemoBtn" title="Generér nyt tilfældigt testdatasæt med normale værdier og enkelte outliers">Nyt testdatasæt</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="resetViewBtn">Nulstil visning</button>
+    </div>
+  </div>
+
+  <section class="datasets-drawer no-print" id="datasetsDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+      <div>
+        <h2 class="section-title" style="font-size:1.25rem;margin-bottom:2px;">Gemte datasæt</h2>
+        <p class="section-desc" style="margin:0;font-size:0.83rem;">Gemmes lokalt i din browser (maks. 10 datasæt). Dine data forlader kun din enhed, hvis du aktivt bruger AI-udtræk eller AI-syntese.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-danger btn-sm" id="deleteAllDatasetsBtn">Slet alle</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeDatasetsBtn">Luk</button>
+      </div>
+    </div>
+    <div class="dataset-list" id="datasetList"></div>
+  </section>
+
+  <div id="statusBar"></div>
+
+  <section class="card" id="reviewCard">
+    <h2 class="section-title" id="reviewTitle">Kontrollér aflæste data</h2>
+    <p class="section-desc" id="reviewDesc">Gennemgå de udtrukne tal før de gemmes. Rækker med gul baggrund har lavere sikkerhed i AI-aflæsningen og bør lige tjekkes.</p>
+    <div class="review-meta-row">
+      <label for="reviewDatasetName" class="toolbar-label">Navn på datasæt</label>
+      <input type="text" id="reviewDatasetName" placeholder="F.eks. Pandonia december 2026" />
+      <button type="button" class="btn btn-subtle btn-sm" id="addRowBtn">+ Tilføj række</button>
+    </div>
+    <div class="table-scroll">
+      <table id="reviewTable">
+        <thead>
+          <tr>
+            <th>Kode / navn</th><th>Værdi</th><th>Enhed</th><th>Opt. min</th><th>Opt. max</th><th>Ref. min</th><th>Ref. max</th><th>Dato</th><th>Akse</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="approveReviewBtn">Godkend, gem &amp; vis dashboard</button>
+      <button type="button" class="btn btn-subtle" id="cancelReviewBtn">Annuller</button>
+    </div>
+  </section>
+
+  <nav class="lab-tabs no-print" role="tablist" aria-label="Visning">
+    <button type="button" class="lab-tab-btn active" id="tabBtnPandonia" role="tab" aria-selected="true" data-tab="pandonia">Pandonia Overblik &amp; Bloddata</button>
+    <button type="button" class="lab-tab-btn" id="tabBtnAttia" role="tab" aria-selected="false" data-tab="attia">
+      Metabolisk Sundhed (Attia)
+      <span class="lab-tab-badge" id="attiaTabScoreBadge">–</span>
+    </button>
+  </nav>
+
+  <!-- FANE 1 -->
+  <div id="dashboardSection">
+    <section class="card">
+      <div class="overview-grid">
+        <div>
+          <h2 class="section-title" style="margin-bottom:4px;">Sundhedsprofil på 6 akser</h2>
+          <p class="section-desc" id="radarSubtitle" style="margin-bottom:8px;">Mangler data – vælg et datasæt eller indlæs en fil.</p>
+          <div class="radar-wrap">
+            <canvas id="radarChart"></canvas>
+            <div class="radar-empty-overlay" id="radarEmptyOverlay">
+              <div class="radar-empty-pill">
+                <strong>Mangler bloddata</strong>
+                <span>Upload PDF, billede eller Excel – eller afprøv et tilfældigt testdatasæt.</span>
+                <select id="emptyActionSelect" class="empty-action-select" aria-label="Vælg data eller handling"></select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="score-hero">
+            <div class="score-circle empty" id="scoreCircle">
+              <span class="num" id="overallScore">–</span>
+              <span class="lbl">Samlet</span>
+            </div>
+            <div>
+              <h2 class="section-title" style="font-size:1.35rem;" id="overviewDateTitle">Mangler data</h2>
+              <div id="overallDeltaRow" style="font-size:0.84rem;margin-top:4px;"></div>
+              <p class="section-desc" style="margin:4px 0 0;" id="overviewSummaryText">Klik på "+ Indlæs data" eller "Nyt testdatasæt" øverst for at komme i gang.</p>
+            </div>
+          </div>
+          <div class="axis-mini-grid" id="axisMiniGrid"></div>
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Markører</div><div class="kpi-value" id="kpiTotal">0</div></div>
+            <div class="kpi-card opt"><div class="kpi-label">Optimal</div><div class="kpi-value" id="kpiOpt">0</div></div>
+            <div class="kpi-card ref"><div class="kpi-label">Klinisk ref.</div><div class="kpi-value" id="kpiRef">0</div></div>
+            <div class="kpi-card out"><div class="kpi-label">Uden for ref.</div><div class="kpi-value" id="kpiOut">0</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="longevityCard">
+      <div class="longevity-header">
+        <div>
+          <h2 class="section-title">Biologisk Alder &amp; Din Personlige Kropsprofil</h2>
+          <p class="section-desc" style="margin-bottom:0;">Beregnes 100 % lokalt ud fra dine indtastede krops- og restitutionsmål samt dine blodtal.</p>
+        </div>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-secondary btn-sm" id="editProfileInlineBtn">Åbn profilguide</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearProfileBtn">Ryd profil</button>
+        </div>
+      </div>
+
+      <div class="profile-form-grid no-print">
+        <div class="pf-field"><label for="profSex">Biologisk køn</label><select id="profSex"><option value="">Vælg...</option><option value="male">Mand</option><option value="female">Kvinde</option></select></div>
+        <div class="pf-field"><label for="profAge">Alder (år)</label><input type="number" id="profAge" min="18" max="110" placeholder="F.eks. 48" /></div>
+        <div class="pf-field"><label for="profHeight">Højde (cm)</label><input type="number" id="profHeight" min="120" max="230" placeholder="F.eks. 178" /></div>
+        <div class="pf-field"><label for="profWaist">Talje (cm)</label><input type="number" id="profWaist" min="45" max="160" step="0.5" placeholder="F.eks. 84" /></div>
+        <div class="pf-field"><label for="profHip">Hofte (cm)</label><input type="number" id="profHip" min="60" max="160" step="0.5" placeholder="F.eks. 99" /></div>
+        <div class="pf-field"><label for="profGrip">Grebsstyrke (kg)</label><input type="number" id="profGrip" min="10" max="90" step="1" placeholder="F.eks. 46" /></div>
+        <div class="pf-field"><label for="profRhr">Hvilepuls (bpm)</label><input type="number" id="profRhr" min="32" max="110" step="1" placeholder="F.eks. 54" /></div>
+        <div class="pf-field"><label for="profHrv">HRV · RMSSD (ms)</label><input type="number" id="profHrv" min="10" max="180" step="1" placeholder="F.eks. 62" /></div>
+      </div>
+
+      <div class="longevity-grid">
+        <div class="longevity-tile" id="tilePhenoAge">
+          <div class="longevity-tile-kicker">Biologisk alder · PhenoAge (Levine)</div>
+          <div class="longevity-tile-val" id="valPhenoAge">–</div>
+          <span class="longevity-tile-badge" id="badgePhenoAge">Afventer alder &amp; 9 blodmarkører</span>
+          <div class="longevity-tile-desc" id="descPhenoAge">Indtast din alder og upload en blodprøve med ALB, Crea, GLU, CRP, LYMP%, MCV, RDW-CV, ALP og WBC.</div>
+        </div>
+        <div class="longevity-tile" id="tileTyG">
+          <div class="longevity-tile-kicker">Insulinfølsomhed · TyG-indeks</div>
+          <div class="longevity-tile-val" id="valTyG">–</div>
+          <span class="longevity-tile-badge" id="badgeTyG">Afventer TG &amp; GLU</span>
+          <div class="longevity-tile-desc" id="descTyG">Triglycerid-Glukose-indeks beregnet ud fra fastende TG og GLU. Under 8,5 regnes typisk som gunstigt.</div>
+        </div>
+        <div class="longevity-tile" id="tileBRI">
+          <div class="longevity-tile-kicker">Kropsform · BRI &amp; Talje-højde (WHtR)</div>
+          <div class="longevity-tile-val" id="valBRI">–</div>
+          <span class="longevity-tile-badge" id="badgeBRI">Indtast højde &amp; talje</span>
+          <div class="longevity-tile-desc" id="descBRI">Body Roundness Index (BRI) og talje-højde-ratio (mål &lt; 0,50) rammer visceralt fedt langt bedre end BMI.</div>
+        </div>
+      </div>
+
+      <div class="personal-viz-grid">
+        <div class="personal-chart-box">
+          <div class="personal-chart-title">Visuel profil-oversigt (0–100 score pr. nøgletal)</div>
+          <div class="personal-canvas-wrap"><canvas id="personalProfileChart"></canvas></div>
+        </div>
+        <div class="personal-gauges">
+          <div class="pg-card">
+            <div class="pg-top"><span class="pg-title">Biologisk vs. kronologisk alder</span><span class="pg-val" id="pgAgeVal">–</span></div>
+            <div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgAgeDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Yngre (-10 år)</span><span>0 år</span><span>Ældre (+10 år)</span></div></div>
+          </div>
+          <div class="pg-card">
+            <div class="pg-top"><span class="pg-title">Talje-højde-ratio (WHtR)</span><span class="pg-val" id="pgWhtrVal">–</span></div>
+            <div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgWhtrDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Optimal (&lt;0,50)</span><span>0,55</span><span>Høj (&gt;0,62)</span></div></div>
+          </div>
+          <div class="pg-card">
+            <div class="pg-top"><span class="pg-title">Talje-hofte-ratio (WHR)</span><span class="pg-val" id="pgWhrVal">–</span></div>
+            <div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgWhrDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span id="pgWhrLow">Optimal</span><span>Moderat</span><span id="pgWhrHigh">Forhøjet</span></div></div>
+          </div>
+          <div class="pg-card">
+            <div class="pg-top"><span class="pg-title">Håndgrebsstyrke</span><span class="pg-val" id="pgGripVal">–</span></div>
+            <div class="pg-bar-wrap"><div class="pg-track rev"><div class="pg-dot" id="pgGripDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Lav</span><span>Middel</span><span>Stærk</span></div></div>
+          </div>
+          <div class="pg-card">
+            <div class="pg-top"><span class="pg-title">Hvilepuls (RHR)</span><span class="pg-val" id="pgRhrVal">–</span></div>
+            <div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgRhrDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Stærk (&lt;55)</span><span>65</span><span>Høj (&gt;75)</span></div></div>
+          </div>
+          <div class="pg-card">
+            <div class="pg-top"><span class="pg-title">HRV (RMSSD)</span><span class="pg-val" id="pgHrvVal">–</span></div>
+            <div class="pg-bar-wrap"><div class="pg-track rev"><div class="pg-dot" id="pgHrvDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Lav (&lt;30)</span><span>55</span><span>Høj (&gt;75)</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="opt-guide-box" id="optGuideBox" style="display:none;"></div>
+    </section>
+
+    <section class="card" id="analysisCard">
+      <div class="controls-bar" style="margin-bottom:6px;">
+        <div>
+          <h2 class="section-title">RechargeLife Dynamisk Analyse</h2>
+          <p class="section-desc" id="analysisSubtitle" style="margin-bottom:0;">Automatisk gennemgang af dine blodprøveresultater og afledte ratios.</p>
+        </div>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="runAiSynthesisBtn">Generér dybdegående AI-syntese (Gemini 3.5 Flash-Lite)</button>
+        </div>
+      </div>
+      <div class="derived-ratios-strip" id="derivedRatiosStrip"></div>
+      <div class="analysis-grid" id="analysisGrid"></div>
+      <div class="ai-synthesis-box" id="aiSynthesisBox"></div>
+      <div class="analysis-disclaimer">Bemærk: Analysen er baseret på dine indlæste tal og optimale/kliniske intervaller. Den er ikke medicinsk rådgivning eller diagnostik – drøft altid afvigende værdier med din læge.</div>
+    </section>
+
+    <section class="card">
+      <div class="controls-bar">
+        <div class="pill-group" id="categoryPills"></div>
+        <div class="search-wrap">
+          <select id="dateSelect" title="Vælg måledato"></select>
+          <input type="search" id="searchInput" class="search-input" placeholder="Søg i biomarkører..." />
+          <label class="toggle-label"><input type="checkbox" id="onlyNonOptimal" /> Kun uden for optimal</label>
+          <button type="button" class="btn btn-ghost btn-sm no-print" id="toggleAllDetailsBtn">Fold alle ud</button>
+          <button type="button" class="btn btn-secondary btn-sm no-print" id="editDataBtn">Redigér tal</button>
+          <button type="button" class="btn btn-subtle btn-sm no-print" id="exportCsvBtn">Eksportér CSV</button>
+          <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">Print / PDF</button>
+        </div>
+      </div>
+      <div class="range-legend" id="rangeLegend">
+        <span class="legend-item"><span class="legend-swatch" style="background:rgba(46, 111, 94, 0.62);border:1px solid rgba(46, 111, 94, 0.85);"></span> Optimalt interval</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:rgba(166, 118, 56, 0.32);border:1px solid rgba(166, 118, 56, 0.55);"></span> Klinisk referenceinterval</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:rgba(158, 71, 66, 0.18);border:1px solid rgba(158, 71, 66, 0.25);"></span> Uden for klinisk reference</span>
+        <span class="legend-item"><span class="legend-dot cur"></span> Seneste måling</span>
+        <span class="legend-item"><span class="legend-dot prev"></span> Næst-seneste måling</span>
+      </div>
+      <div id="markersContainer"></div>
+    </section>
+
+    <section class="card" id="trendCard">
+      <div class="controls-bar" style="margin-bottom:0;">
+        <div>
+          <h2 class="section-title">Udvikling over tid</h2>
+          <p class="section-desc" style="margin-bottom:0;">Følg den enkelte biomarkør på tværs af dine måledatoer med optimalt og klinisk interval.</p>
+        </div>
+        <select id="trendMarkerSelect"></select>
+      </div>
+      <div class="chart-box"><canvas id="trendChart"></canvas></div>
+    </section>
+  </div>
+
+  <!-- FANE 2: ATTIA -->
+  <div id="attiaSection">
+    <section class="attia-frame">
+      <div class="attia-frame-title">Metabolisk Sundhed</div>
+      <div class="attia-intro">
+        <strong>Tidlige tegn på metabolisk ubalance (Dr. Peter Attia / Outlive):</strong><br />
+        Blodtal synkroniseres automatisk fra dit aktive datasæt, mens talje, hofte, køn og grebsstyrke følger din personlige profil.
+      </div>
+      <div class="attia-sync-bar no-print">
+        <span id="attiaSyncText">Ingen bloddata indlæst endnu – indlæs en fil eller et testdatasæt, eller justér tallene manuelt.</span>
+        <div class="btn-row">
+          <select id="attiaDateSelect" style="display:none;"></select>
+          <button type="button" class="btn btn-secondary btn-sm" id="attiaResyncBtn" style="display:none;">Genindlæs fra bloddata</button>
+        </div>
+      </div>
+
+      <div class="attia-dashboard">
+        <div class="attia-score-area">
+          <h3>Cardio-metabolsk Score</h3>
+          <div class="attia-circle-wrap">
+            <div id="attia-overall-circle" class="attia-score-circle"><span id="attia-overall-number">–</span><span class="attia-score-label">Point</span></div>
+            <div>
+              <div id="attia-overall-badge" class="attia-status-badge" style="background:rgba(1,63,88,0.12);color:#013F58;">Afventer data</div>
+              <div id="attia-active-count" style="font-size:0.8rem;color:var(--petrol);font-weight:600;margin-top:6px;">Indlæs bloddata eller udfyld din profil</div>
+            </div>
+          </div>
+        </div>
+        <div class="attia-controls">
+          <h4>Medtag i beregning:</h4>
+          <div class="attia-control-list">
+            <div class="attia-toggle-btn is-on" id="attia-btn-ratio" onclick="attiaToggleCard('ratio')"><div class="dot"></div> TG / HDL</div>
+            <div class="attia-toggle-btn is-on" id="attia-btn-hba1c" onclick="attiaToggleCard('hba1c')"><div class="dot"></div> HbA1c</div>
+            <div class="attia-toggle-btn is-on" id="attia-btn-alt" onclick="attiaToggleCard('alt')"><div class="dot"></div> ALAT</div>
+            <div class="attia-toggle-btn is-on" id="attia-btn-whr" onclick="attiaToggleCard('whr')"><div class="dot"></div> Talje-Hofte</div>
+            <div class="attia-toggle-btn" id="attia-btn-apob" onclick="attiaToggleCard('apob')"><div class="dot"></div> ApoB</div>
+            <div class="attia-toggle-btn" id="attia-btn-grip" onclick="attiaToggleCard('grip')"><div class="dot"></div> Grebsstyrke</div>
+          </div>
+          <div class="btn-row"><button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">Print / PDF</button></div>
+        </div>
+      </div>
+
+      <div class="attia-card-grid">
+        <div class="attia-card" id="attia-card-ratio">
+          <div class="attia-card-head"><h2>Triglycerid / HDL<span class="attia-card-sub">Insulinfølsomhed &amp; lipidbalance (mmol/L)</span></h2><span class="attia-source-pill" id="attia-src-ratio">Fra bloddata</span></div>
+          <div class="attia-card-content">
+            <div class="attia-input-group"><label for="attia-tg-input">Triglycerid (mmol/L):</label><div class="attia-input-row"><input type="number" id="attia-tg-input" step="0.01" placeholder="F.eks. 0.85" oninput="attiaCalcAll()" /></div></div>
+            <div class="attia-input-group"><label for="attia-hdl-input">HDL-kolesterol (mmol/L):</label><div class="attia-input-row"><input type="number" id="attia-hdl-input" step="0.01" placeholder="F.eks. 1.65" oninput="attiaCalcAll()" /></div></div>
+            <div id="attia-ratio-result" class="attia-result-box attia-neutral">Afventer TG &amp; HDL.</div>
+          </div>
+        </div>
+
+        <div class="attia-card" id="attia-card-hba1c">
+          <div class="attia-card-head"><h2>HbA1c<span class="attia-card-sub">Langtidsblodsukker (mmol/mol)</span></h2><span class="attia-source-pill" id="attia-src-hba1c">Fra bloddata</span></div>
+          <div class="attia-card-content">
+            <div class="attia-input-group"><label for="attia-hba1c-input">HbA1c (mmol/mol):</label><div class="attia-input-row"><input type="number" id="attia-hba1c-input" step="0.5" placeholder="F.eks. 33" oninput="attiaCalcAll()" /></div></div>
+            <div id="attia-hba1c-result" class="attia-result-box attia-neutral">Afventer HbA1c.</div>
+          </div>
+        </div>
+
+        <div class="attia-card" id="attia-card-alt">
+          <div class="attia-card-head"><h2>ALAT / ALT<span class="attia-card-sub">Leverfunktion (kønsspecifik, U/L)</span></h2><span class="attia-source-pill" id="attia-src-alt">Fra bloddata</span></div>
+          <div class="attia-card-content">
+            <div class="attia-input-group"><label for="attia-alt-input">ALAT (U/L):</label><div class="attia-input-row"><input type="number" id="attia-alt-input" step="1" placeholder="F.eks. 22" oninput="attiaCalcAll()" /></div></div>
+            <div id="attia-alt-result" class="attia-result-box attia-neutral">Afventer ALAT.</div>
+          </div>
+        </div>
+
+        <div class="attia-card" id="attia-card-whr">
+          <div class="attia-card-head"><h2>Talje-hofte-ratio<span class="attia-card-sub">Synkroniseret med din profil (cm)</span></h2><span class="attia-source-pill" id="attia-src-whr">Fra profil</span></div>
+          <div class="attia-card-content">
+            <div class="attia-input-group"><label for="attia-waist-input">Taljemål (cm):</label><div class="attia-input-row"><input type="number" id="attia-waist-input" step="0.5" placeholder="Indtast taljemål" oninput="syncProfileFromAttia()" /></div></div>
+            <div class="attia-input-group"><label for="attia-hip-input">Hoftemål (cm):</label><div class="attia-input-row"><input type="number" id="attia-hip-input" step="0.5" placeholder="Indtast hoftemål" oninput="syncProfileFromAttia()" /></div></div>
+            <div id="attia-whr-result" class="attia-result-box attia-neutral">Indtast talje- og hoftemål i din profil.</div>
+          </div>
+        </div>
+
+        <div class="attia-card is-collapsed" id="attia-card-apob" onclick="if(!attiaActiveState.apob) attiaToggleCard('apob')">
+          <div class="attia-card-head"><h2>ApoB<span class="attia-card-sub">Apolipoprotein B (g/L)</span></h2><span class="attia-source-pill" id="attia-src-apob">Fra bloddata</span></div>
+          <div class="attia-card-content">
+            <div class="attia-input-group"><label for="attia-apob-input">ApoB (g/L):</label><div class="attia-input-row"><input type="number" id="attia-apob-input" step="0.01" placeholder="F.eks. 0.72" oninput="attiaCalcAll()" /></div></div>
+            <div id="attia-apob-result" class="attia-result-box attia-neutral">Afventer ApoB.</div>
+          </div>
+        </div>
+
+        <div class="attia-card is-collapsed" id="attia-card-grip" onclick="if(!attiaActiveState.grip) attiaToggleCard('grip')">
+          <div class="attia-card-head"><h2>Håndgrebsstyrke<span class="attia-card-sub">Synkroniseret med din profil (kg)</span></h2><span class="attia-source-pill" id="attia-src-grip">Fra profil</span></div>
+          <div class="attia-card-content">
+            <div class="attia-input-group"><label for="attia-grip-input">Maksimal grebsstyrke (kg):</label><div class="attia-input-row"><input type="number" id="attia-grip-input" step="1" placeholder="Indtast grebsstyrke" oninput="syncProfileFromAttia()" /></div></div>
+            <div id="attia-grip-result" class="attia-result-box attia-neutral">Indtast grebsstyrke i din profil.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="rl-funnel-card no-print">
+    <div class="rl-funnel-kicker">Næste skridt · RechargeLife Hillerød &amp; RecoveryExpressen</div>
+    <h2>Vil du omsætte dine blodtal til en konkret plan for energi og restitution?</h2>
+    <p>Gem din oversigt som PDF, og book en uforpligtende samtale om, hvordan et struktureret HBOT-, rødlys- eller hydrogenforløb kan støtte dine mål.</p>
+    <div class="btn-row">
+      <button type="button" class="rl-fbtn rl-fbtn-outline" onclick="window.print()">1. Gem oversigt som PDF</button>
+      <a href="https://system.easypractice.net/book/rechargelife" target="_blank" rel="noopener noreferrer" class="rl-fbtn rl-fbtn-white">2. Book afklarende samtale ↗</a>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL 1: PROFIL -->
+<div class="modal-backdrop no-print" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+  <div class="modal-box narrow">
+    <div class="modal-header">
+      <h3 id="profileModalTitle">Velkommen – udfyld dine basisoplysninger</h3>
+      <button type="button" class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.35);" id="closeProfileModalBtn">Luk &times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 14px;font-size:0.88rem;color:var(--muted);line-height:1.55;">
+        For at du ikke ser tilfældige standardtal, starter din profil helt tom. Indtast dine egne oplysninger herunder – de gemmes kun lokalt i din browser og bruges til <strong>PhenoAge</strong>, <strong>BRI/WHtR</strong>, <strong>WHR</strong> og din <strong>personlige optimeringsguide</strong>.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="pf-field"><label for="mProfSex">Biologisk køn</label><select id="mProfSex"><option value="">Vælg køn...</option><option value="male">Mand</option><option value="female">Kvinde</option></select></div>
+        <div class="pf-field"><label for="mProfAge">Alder (år)</label><input type="number" id="mProfAge" min="18" max="110" placeholder="F.eks. 48" /></div>
+        <div class="pf-field"><label for="mProfHeight">Højde (cm)</label><input type="number" id="mProfHeight" min="120" max="230" placeholder="F.eks. 178" /></div>
+        <div class="pf-field"><label for="mProfWaist">Taljemål (cm)</label><input type="number" id="mProfWaist" min="45" max="160" step="0.5" placeholder="Målt over navlen" /></div>
+        <div class="pf-field"><label for="mProfHip">Hoftemål (cm)</label><input type="number" id="mProfHip" min="60" max="160" step="0.5" placeholder="Bredeste punkt" /></div>
+        <div class="pf-field"><label for="mProfGrip">Håndgrebsstyrke (kg, valgfri)</label><input type="number" id="mProfGrip" min="10" max="90" step="1" placeholder="F.eks. 46" /></div>
+        <div class="pf-field"><label for="mProfRhr">Hvilepuls (bpm, valgfri)</label><input type="number" id="mProfRhr" min="32" max="110" step="1" placeholder="F.eks. 54" /></div>
+        <div class="pf-field"><label for="mProfHrv">HRV · RMSSD (ms, valgfri)</label><input type="number" id="mProfHrv" min="10" max="180" step="1" placeholder="F.eks. 62" /></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost btn-sm" id="skipProfileModalBtn">Spring over for nu</button>
+      <button type="button" class="btn btn-primary" id="saveProfileModalBtn">Gem mine oplysninger</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: IMPORT -->
+<div class="modal-backdrop no-print" id="importDrawer" role="dialog" aria-modal="true" aria-label="Indlæs bloddata">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Indlæs blodprøver (PDF, billede, Excel eller CSV)</h3>
+      <button type="button" class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.35);" id="closeImportBtn">Luk &times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="upload-grid">
+        <div>
+          <div class="dropzone" id="dropzone">
+            <span class="ai-badge">Bonfri AI-motor · Gemini 3.5 Flash-Lite · Multi-dato</span>
+            <strong>Slip Pandonia-PDF, skærmbillede, Excel eller CSV her</strong>
+            <small>Udtrækker automatisk alle måledatoer, blodmarkører, værdier og intervaller – navn og CPR ignoreres.</small>
+            <input type="file" id="fileInput" multiple accept=".pdf,.xlsx,.xls,.csv,.txt,.png,.jpg,.jpeg,.webp" style="display:none" />
+            <div class="btn-row" style="justify-content:center;">
+              <button type="button" class="btn btn-primary btn-sm" id="browseBtn">Vælg fil(er)</button>
+              <button type="button" class="btn btn-subtle btn-sm" id="demoBtn">Generér tilfældigt testdatasæt</button>
+            </div>
+          </div>
+          <p style="font-size:0.75rem;color:var(--muted);margin:8px 2px 0;">
+            Tip: Struktureret Pandonia-CSV indlæses øjeblikkeligt lokalt. PDF'er, billeder og Excel-ark læses med alle datoer via Gemini 3.5 Flash-Lite (kræver din AI-kode).
+          </p>
+        </div>
+        <div class="paste-box">
+          <label for="pasteArea">Eller indsæt tabel direkte fra Excel / Google Sheets</label>
+          <textarea id="pasteArea" placeholder="Biomarker&#9;02/07/26&#9;19/08/26&#9;Unit&#9;Optimal range&#9;Reference range&#10;ALB&#9;43.5&#9;45.0&#9;g/L&#9;40.0-49.0&#9;36.0-49.0"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="parsePasteBtn">Indlæs indsatte tal</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="downloadTemplateBtn">Hent CSV-skabelon</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: AI-KODE -->
+<div class="modal-backdrop no-print" id="tokenModal" role="dialog" aria-modal="true" aria-labelledby="tokenModalTitle">
+  <div class="modal-box narrow">
+    <div class="modal-header">
+      <h3 id="tokenModalTitle">AI-adgangskode (Bonfri / Lab)</h3>
+      <button type="button" class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.35);" id="closeTokenModalBtn">Luk &times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">
+        Adgangskoden gemmes udelukkende lokalt i din browser (<code>bonfri_app_token_v1</code>) og sendes kun til din Cloudflare Worker med <strong>Gemini 3.5 Flash-Lite</strong>.
+      </p>
+      <div class="pf-field" style="margin-bottom:12px;">
+        <label for="tokenInput">Adgangskode (X-Bonfri-Token)</label>
+        <input type="password" id="tokenInput" placeholder="Indtast din adgangskode..." />
+      </div>
+      <div class="pf-field">
+        <label for="workerUrlInput">Cloudflare Worker URL</label>
+        <input type="text" id="workerUrlInput" placeholder="https://rechargelife-blood-ai.mic-christensen.workers.dev" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-danger btn-sm" id="clearTokenBtn">Fjern kode</button>
+      <button type="button" class="btn btn-primary" id="saveTokenBtn">Gem indstillinger</button>
+    </div>
+  </div>
+</div>
+
+<!-- Loader -->
+<div class="rl-loader-overlay no-print" id="rlLoader" role="status" aria-live="polite">
+  <div class="rl-loader-card">
+    <div class="rl-loader-brand">RechargeLife</div>
+    <div class="rl-loader-sub">Lab · Gemini 3.5 Flash-Lite</div>
+    <div class="rl-dial-wrap">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g class="rl-outer-ring"><circle cx="60" cy="60" r="54" stroke="#B6CCD7" stroke-width="2.5" stroke-dasharray="60 22 36 22" stroke-linecap="round" /></g>
+        <circle cx="60" cy="60" r="44" fill="#F5F4F0" stroke="#013F58" stroke-width="3" />
+        <g class="rl-needle-group"><line x1="60" y1="60" x2="60" y2="23" stroke="#013F58" stroke-width="3.5" stroke-linecap="round" /><polygon points="60,17 55.5,27 64.5,27" fill="#2E6F5E" /></g>
+        <circle cx="60" cy="60" r="6" fill="#013F58" />
+      </svg>
+    </div>
+    <div class="rl-loader-msg" id="rlLoaderMsg">Analyserer fil...</div>
+    <div class="rl-loader-hint">Personoplysninger udelades automatisk</div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    RechargeLife Lab · <a href="index.html" style="color:var(--petrol);text-decoration:none;">Oversigt</a> · <a href="https://rechargelife.dk" style="color:var(--petrol);text-decoration:none;">rechargelife.dk</a><br />
+    Kun til personligt overblik og forberedelse til samtale med læge – ikke medicinsk rådgivning.
+  </div>
+</footer>
+
+<script>
+  const STORAGE_KEY = 'rechargelife_lab_datasets_v1';
+  const PROFILE_KEY = 'rechargelife_lab_profile_v2';
+  const WORKER_URL_KEY = 'rechargelife_lab_worker_url_v1';
+  const DEFAULT_WORKER_URL = 'https://rechargelife-blood-ai.mic-christensen.workers.dev';
+  const TOKEN_KEY = 'bonfri_app_token_v1';
+  const MAX_DATASETS = 10;
+
+  const AXES = [
+    { id: 'Signaling', label: 'Signalering (Signaling)' },
+    { id: 'Highway', label: 'Kredsløb og transport (Highway)' },
+    { id: 'Digestion', label: 'Lever og fordøjelse (Digestion)' },
+    { id: 'Energy', label: 'Energi og metabolisme (Energy)' },
+    { id: 'Defense', label: 'Forsvar og immunsystem (Defense)' },
+    { id: 'Waste', label: 'Udskillelse og nyrer (Waste)' }
+  ];
+
+  // Komplet Pandonia-biomarkørdatabase (alle 50+ markører på de 6 akser)
+  const BIOMARKER_DB = {
+    'VITD': { title: 'D-vitamin (25-OH)', axis: 'Signaling', unit: 'nmol/L', opt: [75.0, 150.0], ref: [50.0, 150.0], canonical: 'vitamin_d', note: 'Regulerer kalcium, immunforsvar, knogler og cellulær signalering.' },
+    'T': { title: 'Testosteron (total)', axis: 'Signaling', unit: 'nmol/L', opt: [8.63, 31.76], ref: [8.63, 32.0], canonical: 'testosterone_total', note: 'Centralt hormon for muskelmasse, restitution, energi og knoglesundhed.' },
+    'FT': { title: 'Frit testosteron', axis: 'Signaling', unit: 'pmol/L', opt: [520.5, 777.3], ref: [229.0, 1072.0], canonical: 'free_testosterone', note: 'Den biologisk aktive fraktion af testosteron i blodet.' },
+    'SHBG': { title: 'SHBG', axis: 'Signaling', unit: 'nmol/L', opt: [50.0, 80.0], ref: [13.0, 88.0], canonical: 'shbg', note: 'Transportprotein der binder kønshormoner og regulerer frit testosteron.' },
+    'TSH': { title: 'TSH', axis: 'Signaling', unit: 'mIU/L', opt: [0.5, 2.5], ref: [0.3, 4.5], canonical: 'tsh', note: 'Hypofysehormon som styrer skjoldbruskkirtlens stofskifteaktivitet.' },
+    'FT4': { title: 'Frit T4', axis: 'Signaling', unit: 'pmol/L', opt: [12.87, 19.3], ref: [11.5, 22.7], canonical: 'free_t4', note: 'Primært stofskiftehormon fra skjoldbruskkirtlen.' },
+    'T3': { title: 'T3', axis: 'Signaling', unit: 'nmol/L', opt: [1.39, 2.59], ref: [1.0, 2.6], canonical: 'free_t3', note: 'Aktivt stofskiftehormon som regulerer cellernes energiforbrug.' },
+    'TPOAB': { title: 'Anti-TPO', axis: 'Signaling', unit: 'kIU/L', opt: [0.0, 6.8], ref: [0.0, 20.0], canonical: 'tpoab', note: 'Antistof rettet mod skjoldbruskkirtlen.' },
+    'PSA': { title: 'PSA', axis: 'Signaling', unit: 'ng/mL', opt: [0.0, 2.0], ref: [0.0, 3.0], canonical: 'psa', note: 'Prostataspecifikt antigen.' },
+
+    'TC': { title: 'Total kolesterol', axis: 'Highway', unit: 'mmol/L', opt: [3.88, 5.69], ref: [3.43, 5.69], canonical: 'total_cholesterol', note: 'Samlet kolesterol i blodet (HDL, LDL og øvrige lipoproteiner).' },
+    'LDL': { title: 'LDL-kolesterol', axis: 'Highway', unit: 'mmol/L', opt: [0.0, 2.59], ref: [0.0, 2.6], canonical: 'ldl_c', note: 'Transporterer kolesterol til væv; vurderes bedst med ApoB.' },
+    'HDL': { title: 'HDL-kolesterol', axis: 'Highway', unit: 'mmol/L', opt: [1.29, 2.59], ref: [1.0, 2.91], canonical: 'hdl_c', note: 'Bidrager til returtransport af kolesterol fra karvæggen.' },
+    'TG': { title: 'Triglycerider', axis: 'Highway', unit: 'mmol/L', opt: [0.56, 1.13], ref: [0.45, 2.6], canonical: 'triglycerides', note: 'Blodfedt der afspejler metabolisk sundhed og energiomsætning.' },
+    'APOB': { title: 'ApoB', axis: 'Highway', unit: 'g/L', opt: [0.50, 0.85], ref: [0.50, 1.30], canonical: 'apob', note: 'Samlet antal aterogene lipoproteinpartikler i blodet.' },
+    'RBC': { title: 'Røde blodlegemer (RBC)', axis: 'Highway', unit: '10^12/L', opt: [4.1, 5.6], ref: [4.1, 5.7], canonical: 'rbc', note: 'Afspejler blodets ilttransportkapacitet.' },
+    'HCT': { title: 'Hæmatokrit (HCT)', axis: 'Highway', unit: 'L/L', opt: [0.37, 0.44], ref: [0.37, 0.5], canonical: 'hct', note: 'Andelen af røde blodlegemer i det samlede blodvolumen.' },
+    'HGB': { title: 'Hæmoglobin (HGB)', axis: 'Highway', unit: 'mmol/L', opt: [8.69, 9.62], ref: [8.3, 10.5], canonical: 'hemoglobin', note: 'Iltbindende protein i de røde blodlegemer.' },
+    'MCH': { title: 'MCH', axis: 'Highway', unit: 'fmol', opt: [1.67, 1.99], ref: [1.67, 2.1], canonical: 'mch', note: 'Gennemsnitlig mængde hæmoglobin pr. rødt blodlegeme.' },
+    'MCHC': { title: 'MCHC', axis: 'Highway', unit: 'mmol/L', opt: [19.8, 22.3], ref: [19.7, 22.3], canonical: 'mchc', note: 'Koncentration af hæmoglobin i de røde blodlegemer.' },
+    'MCV': { title: 'MCV', axis: 'Highway', unit: 'fL', opt: [80.0, 100.0], ref: [80.0, 100.0], canonical: 'mcv', note: 'Gennemsnitlig størrelse på røde blodlegemer (indgår i PhenoAge).' },
+    'RDW-CV': { title: 'RDW-CV', axis: 'Highway', unit: '%', opt: [11.7, 13.0], ref: [11.7, 15.0], canonical: 'rdw_cv', note: 'Variation i størrelsen på røde blodlegemer (indgår i PhenoAge).' },
+    'MPV': { title: 'MPV', axis: 'Highway', unit: 'fL', opt: [7.5, 11.5], ref: [7.0, 11.5], canonical: 'mpv', note: 'Gennemsnitlig størrelse på blodpladerne.' },
+
+    'ALT': { title: 'ALAT (ALT)', axis: 'Digestion', unit: 'U/L', opt: [10.0, 30.0], ref: [10.0, 70.0], canonical: 'alat', note: 'Leverenzym der afspejler leverens belastning og metaboliske tilstand.' },
+    'AST': { title: 'ASAT (AST)', axis: 'Digestion', unit: 'U/L', opt: [10.0, 30.0], ref: [10.0, 45.0], canonical: 'asat', note: 'Enzym i både lever og muskelvæv (kan stige efter hård træning).' },
+    'GGT': { title: 'GGT', axis: 'Digestion', unit: 'U/L', opt: [10.0, 30.0], ref: [10.0, 115.0], canonical: 'ggt', note: 'Lever- og galdevejsenzym knyttet til glutathion og oxidativt stress.' },
+    'ALP': { title: 'Basisk fosfatase (ALP)', axis: 'Digestion', unit: 'U/L', opt: [45.0, 100.0], ref: [35.0, 105.0], canonical: 'alp', note: 'Enzym relateret til lever, galdeveje og knogler (indgår i PhenoAge).' },
+    'AMY': { title: 'Amylase', axis: 'Digestion', unit: 'U/L', opt: [30.0, 120.0], ref: [25.0, 120.0], canonical: 'amy', note: 'Fordøjelsesenzym fra bugspytkirtlen.' },
+    'ALB': { title: 'Albumin (ALB)', axis: 'Digestion', unit: 'g/L', opt: [40.0, 49.0], ref: [36.0, 49.0], canonical: 'albumin', note: 'Vigtigste blodprotein til væskebalance og transport (indgår i PhenoAge).' },
+    'TP': { title: 'Total protein', axis: 'Digestion', unit: 'g/L', opt: [69.0, 81.0], ref: [64.0, 81.0], canonical: 'tp', note: 'Samlet mængde albumin og globuliner i blodet.' },
+
+    'GLU': { title: 'Fastende glukose', axis: 'Energy', unit: 'mmol/L', opt: [4.16, 5.0], ref: [4.16, 6.3], canonical: 'fasting_glucose', note: 'Aktuelt fastende blodsukker (indgår i PhenoAge & TyG).' },
+    'HBA1C': { title: 'HbA1c (langtidsblodsukker)', axis: 'Energy', unit: 'mmol/mol', opt: [20.0, 31.0], ref: [20.0, 44.0], canonical: 'hba1c', note: 'Gennemsnitligt blodsukker over de seneste 8–12 uger.' },
+    'NA+': { title: 'Natrium (Na+)', axis: 'Energy', unit: 'mmol/L', opt: [135.0, 142.0], ref: [135.0, 145.0], canonical: 'sodium', note: 'Elektrolyt der styrer væskebalance og nerveimpulser.' },
+    'K+': { title: 'Kalium (K+)', axis: 'Energy', unit: 'mmol/L', opt: [4.0, 4.5], ref: [3.6, 4.6], canonical: 'potassium', note: 'Elektrolyt vigtig for hjerterytme, nerver og muskelfunktion.' },
+    'CA': { title: 'Kalcium (Ca)', axis: 'Energy', unit: 'mmol/L', opt: [2.29, 2.52], ref: [2.2, 2.55], canonical: 'calcium', note: 'Mineral for knogler, muskelsammentrækning og nervesignaler.' },
+    'CL-': { title: 'Klorid (Cl-)', axis: 'Energy', unit: 'mmol/L', opt: [100.0, 106.0], ref: [98.0, 108.0], canonical: 'chloride', note: 'Elektrolyt der understøtter syre-base- og væskebalance.' },
+    'TCO2': { title: 'Total CO2 (bikarbonat)', axis: 'Energy', unit: 'mmol/L', opt: [25.0, 30.0], ref: [23.0, 31.0], canonical: 'tco2', note: 'Afspejler blodets syre-base-buffersystem.' },
+    'PHOS': { title: 'Fosfat', axis: 'Energy', unit: 'mmol/L', opt: [0.81, 1.13], ref: [0.71, 1.53], canonical: 'phos', note: 'Indgår i ATP-energiproduktion og knoglestruktur.' },
+    'CK': { title: 'Kreatinkinase (CK)', axis: 'Energy', unit: 'U/L', opt: [65.0, 135.0], ref: [50.0, 370.0], canonical: 'ck', note: 'Markør for muskelbelastning og restitution efter træning.' },
+
+    'CRP': { title: 'hs-CRP (inflammation)', axis: 'Defense', unit: 'mg/L', opt: [0.0, 1.0], ref: [0.0, 3.0], canonical: 'hs_crp', note: 'Markør for systemisk inflammation (indgår i PhenoAge).' },
+    'WBC': { title: 'Hvide blodlegemer (WBC)', axis: 'Defense', unit: '10^9/L', opt: [3.6, 6.0], ref: [3.5, 10.0], canonical: 'wbc', note: 'Samlet antal immunceller i blodet (indgår i PhenoAge).' },
+    'PLT': { title: 'Blodplader (PLT)', axis: 'Defense', unit: '10^9/L', opt: [150.0, 350.0], ref: [145.0, 350.0], canonical: 'plt', note: 'Understøtter blodets størkning og sårheling.' },
+    'NEU%': { title: 'Neutrofile (%)', axis: 'Defense', unit: '%', opt: [40.0, 60.0], ref: [40.0, 70.0], canonical: 'neu_pct', note: 'Førstelinjeforsvar i det medfødte immunsystem.' },
+    'LYMP%': { title: 'Lymfocytter (%)', axis: 'Defense', unit: '%', opt: [25.0, 40.0], ref: [25.0, 45.0], canonical: 'lymp_pct', note: 'Centrale celler i det adaptive immunforsvar (indgår i PhenoAge).' },
+    'MON%': { title: 'Monocytter (%)', axis: 'Defense', unit: '%', opt: [4.0, 7.0], ref: [3.25, 7.0], canonical: 'mon_pct', note: 'Oprydnings- og reparationsceller i immunsystemet.' },
+    'EOS%': { title: 'Eosinofile (%)', axis: 'Defense', unit: '%', opt: [0.0, 6.0], ref: [0.0, 6.0], canonical: 'eos_pct', note: 'Immunceller involveret ved allergi og vævsreaktioner.' },
+    'BAS%': { title: 'Basofile (%)', axis: 'Defense', unit: '%', opt: [0.0, 1.0], ref: [0.0, 1.0], canonical: 'bas_pct', note: 'Sjældnere immunceller knyttet til histaminrespons.' },
+
+    'CREA': { title: 'Kreatinin', axis: 'Waste', unit: 'µmol/L', opt: [75.1, 97.2], ref: [60.0, 105.0], canonical: 'creatinine', note: 'Nyremarkør som også påvirkes af muskelmasse og kreatin (indgår i PhenoAge).' },
+    'BUN': { title: 'Karbamid / BUN', axis: 'Waste', unit: 'mmol/L', opt: [3.57, 5.36], ref: [3.5, 8.1], canonical: 'bun', note: 'Afspejler proteinomsætning, hydrering og nyrefunktion.' },
+    'TBIL': { title: 'Total bilirubin', axis: 'Waste', unit: 'µmol/L', opt: [8.55, 15.39], ref: [5.0, 25.0], canonical: 'tbil', note: 'Nedbrydningsprodukt fra hæmoglobin, udskilles via leveren.' },
+    'DBIL': { title: 'Direkte bilirubin', axis: 'Waste', unit: 'µmol/L', opt: [1.71, 2.57], ref: [1.495, 5.13], canonical: 'dbil', note: 'Konjugeret bilirubin som afspejler leverens udskillelse.' }
+  };
+
+  const CANONICAL_TO_CODE = {};
+  Object.entries(BIOMARKER_DB).forEach(([code, meta]) => {
+    if (meta.canonical) CANONICAL_TO_CODE[meta.canonical] = code;
+  });
+
+  window.savedDatasets = [];
+  let activeDatasetId = null;
+  let allRecords = [];
+  let pendingRecords = [];
+  let editingDatasetId = null;
+  let activeAxis = 'Alle';
+  let lastComputedPhenoAge = null;
+  let radarChartInstance = null;
+  let trendChartInstance = null;
+  let personalChartInstance = null;
+  let areaChartInstances = new Map();
+  let expandedAxes = new Set();
+
+  function fmtDa(num, dec = 2) {
+    if (!Number.isFinite(num)) return '–';
+    return Number(num).toLocaleString('da-DK', { minimumFractionDigits: 0, maximumFractionDigits: dec });
+  }
+  function formatDateDa(isoDate) {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '';
+    const [y, m, d] = isoDate.split('-');
+    return `${d}/${m}/${y.slice(2)}`;
+  }
+  function escapeHtml(str) {
+    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function showStatus(msg) {
+    const el = document.getElementById('statusBar');
+    if (!msg) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.textContent = msg;
+  }
+  function showLoader(msg) {
+    document.getElementById('rlLoaderMsg').textContent = msg || 'Analyserer...';
+    document.getElementById('rlLoader').classList.add('active');
+  }
+  function hideLoader() { document.getElementById('rlLoader').classList.remove('active'); }
+
+  function parseDanishNumber(raw) {
+    if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
+    if (raw === null || raw === undefined || raw === '') return NaN;
+    const cleaned = String(raw).replace(/[<>≤≥\s]/g, '').replace(',', '.');
+    const num = parseFloat(cleaned);
+    return Number.isFinite(num) ? num : NaN;
+  }
+  function normalizeDateStr(d) {
+    if (!d) return new Date().toISOString().slice(0, 10);
+    const s = String(d).trim();
+    const dmy = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);
+    if (dmy) return `${dmy[3].length === 2 ? '20' + dmy[3] : dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+    const ymd = s.match(/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})/);
+    if (ymd) return `${ymd[1]}-${ymd[2].padStart(2, '0')}-${ymd[3].padStart(2, '0')}`;
+    return s;
+  }
+
+  function cleanCodeAndUnit(codeRaw, unitRaw, value) {
+    let code = String(codeRaw || '').trim();
+    const up = code.toUpperCase();
+    if (up === 'CI-' || up === 'CL-') code = 'Cl-';
+    else if (up === 'HB1AC' || up === 'HBA1C') code = 'HbA1c';
+    else if (up === 'TC02' || up === 'TCO2') code = 'tCO2';
+    else if (up === 'TPOAB') code = 'TPOAb';
+    else if (up === 'ALAT') code = 'ALT';
+    else if (up === 'ASAT') code = 'AST';
+    else if (up === 'HS-CRP' || up === 'HSCRP') code = 'CRP';
+    else if (up === 'KREATININ' || up === 'CREATININE' || up === 'CREA') code = 'Crea';
+    else if (up === 'VITD' || up === 'VITAMIN D') code = 'VitD';
+    else if (up === 'FT4') code = 'fT4';
+    else if (up === 'FT') code = 'fT';
+
+    let unit = String(unitRaw || '').trim()
+      .replace(/%9/g, '%')
+      .replace(/^\s*pct\.?\s*$/i, '%')
+      .replace(/(?:h|u|µ|μ)\s*m?mol\s*\/\s*l/gi, 'µmol/L')
+      .replace(/umol/gi, 'µmol')
+      .replace(/10\s*\^\s*9\/L/i, '10^9/L')
+      .replace(/10\s*\^\s*12\/L/i, '10^12/L');
+
+    if (code.toUpperCase() === 'HBA1C' && unit === 'mmol/L' && value > 15) {
+      unit = 'mmol/mol';
+    }
+    return { code, unit };
+  }
+
+  function enrichRecord(rec) {
+    const val = parseDanishNumber(rec.value);
+    let rawCode = String(rec.code || rec.raw_name || '').trim();
+    if (rec.canonical_id && CANONICAL_TO_CODE[rec.canonical_id]) rawCode = CANONICAL_TO_CODE[rec.canonical_id];
+    const { code, unit } = cleanCodeAndUnit(rawCode, rec.unit, val);
+
+    const meta = BIOMARKER_DB[code.toUpperCase()];
+    const optMin = Number.isFinite(parseDanishNumber(rec.optMin)) ? parseDanishNumber(rec.optMin) : (meta ? meta.opt[0] : null);
+    const optMax = Number.isFinite(parseDanishNumber(rec.optMax)) ? parseDanishNumber(rec.optMax) : (meta ? meta.opt[1] : null);
+    const refMin = Number.isFinite(parseDanishNumber(rec.refMin)) ? parseDanishNumber(rec.refMin) : (meta ? meta.ref[0] : null);
+    const refMax = Number.isFinite(parseDanishNumber(rec.refMax)) ? parseDanishNumber(rec.refMax) : (meta ? meta.ref[1] : null);
+
+    return {
+      code, name: rec.name || (meta ? meta.title : code),
+      value: Number.isFinite(val) ? Math.round(val * 1000) / 1000 : NaN,
+      unit: unit || (meta ? meta.unit : ''),
+      optMin, optMax, refMin, refMax,
+      date: normalizeDateStr(rec.date),
+      axis: rec.axis || (meta ? meta.axis : 'Øvrige'),
+      note: rec.note || (meta ? meta.note : ''),
+      confidence: rec.confidence || 'high'
+    };
+  }
+
+  // =========================================================================
+  // 1. PERSONLIG PROFIL (8 FELTER, TOM SOM STANDARD)
+  // =========================================================================
+  function getProfile() {
+    try { const raw = localStorage.getItem(PROFILE_KEY); if (raw) return JSON.parse(raw); } catch (_) {}
+    return { sex: '', age: '', height: '', waist: '', hip: '', grip: '', rhr: '', hrv: '', dismissedOnboarding: false };
+  }
+  function hasAnyProfileData(p) {
+    return Boolean(p.sex || p.age || p.height || p.waist || p.hip || p.grip || p.rhr || p.hrv);
+  }
+  function saveProfile(p) {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (_) {}
+    applyProfileToInputs(p);
+    updateProfileBanner(p);
+    const selectedDate = document.getElementById('dateSelect').value;
+    const curSet = selectedDate ? allRecords.filter(r => r.date === selectedDate) : [];
+    renderPersonalAndLongevity(curSet);
+    attiaCalcAll();
+  }
+  function applyProfileToInputs(p) {
+    document.getElementById('profSex').value = p.sex || '';
+    document.getElementById('profAge').value = p.age || '';
+    document.getElementById('profHeight').value = p.height || '';
+    document.getElementById('profWaist').value = p.waist || '';
+    document.getElementById('profHip').value = p.hip || '';
+    document.getElementById('profGrip').value = p.grip || '';
+    document.getElementById('profRhr').value = p.rhr || '';
+    document.getElementById('profHrv').value = p.hrv || '';
+
+    document.getElementById('mProfSex').value = p.sex || '';
+    document.getElementById('mProfAge').value = p.age || '';
+    document.getElementById('mProfHeight').value = p.height || '';
+    document.getElementById('mProfWaist').value = p.waist || '';
+    document.getElementById('mProfHip').value = p.hip || '';
+    document.getElementById('mProfGrip').value = p.grip || '';
+    document.getElementById('mProfRhr').value = p.rhr || '';
+    document.getElementById('mProfHrv').value = p.hrv || '';
+
+    document.getElementById('attia-waist-input').value = p.waist || '';
+    document.getElementById('attia-hip-input').value = p.hip || '';
+    document.getElementById('attia-grip-input').value = p.grip || '';
+    document.getElementById('attia-src-whr').classList.toggle('visible', Boolean(p.waist && p.hip));
+    document.getElementById('attia-src-grip').classList.toggle('visible', Boolean(p.grip));
+    if (p.grip) { attiaActiveState.grip = true; attiaApplyVisualState('grip'); }
+  }
+  function updateProfileBanner(p) {
+    const missingCore = !p.age || !p.height || !p.waist || !p.sex;
+    document.getElementById('profileAlertBanner').classList.toggle('visible', missingCore);
+  }
+  function readInlineProfileAndSave() {
+    const p = getProfile();
+    p.sex = document.getElementById('profSex').value;
+    p.age = document.getElementById('profAge').value;
+    p.height = document.getElementById('profHeight').value;
+    p.waist = document.getElementById('profWaist').value;
+    p.hip = document.getElementById('profHip').value;
+    p.grip = document.getElementById('profGrip').value;
+    p.rhr = document.getElementById('profRhr').value;
+    p.hrv = document.getElementById('profHrv').value;
+    p.dismissedOnboarding = true;
+    saveProfile(p);
+  }
+  ['profSex', 'profAge', 'profHeight', 'profWaist', 'profHip', 'profGrip', 'profRhr', 'profHrv'].forEach(id => {
+    document.getElementById(id).addEventListener('input', readInlineProfileAndSave);
+    document.getElementById(id).addEventListener('change', readInlineProfileAndSave);
+  });
+  function syncProfileFromAttia() {
+    const p = getProfile();
+    p.waist = document.getElementById('attia-waist-input').value;
+    p.hip = document.getElementById('attia-hip-input').value;
+    p.grip = document.getElementById('attia-grip-input').value;
+    p.dismissedOnboarding = true;
+    saveProfile(p);
+  }
+  function openProfileModal() { applyProfileToInputs(getProfile()); document.getElementById('profileModal').classList.add('open'); }
+  function closeProfileModal() { document.getElementById('profileModal').classList.remove('open'); }
+  document.getElementById('openProfileModalBtn').addEventListener('click', openProfileModal);
+  document.getElementById('bannerOpenProfileBtn').addEventListener('click', openProfileModal);
+  document.getElementById('editProfileInlineBtn').addEventListener('click', openProfileModal);
+  document.getElementById('closeProfileModalBtn').addEventListener('click', () => { const p = getProfile(); p.dismissedOnboarding = true; saveProfile(p); closeProfileModal(); });
+  document.getElementById('skipProfileModalBtn').addEventListener('click', () => { const p = getProfile(); p.dismissedOnboarding = true; saveProfile(p); closeProfileModal(); });
+  document.getElementById('saveProfileModalBtn').addEventListener('click', () => {
+    saveProfile({
+      sex: document.getElementById('mProfSex').value,
+      age: document.getElementById('mProfAge').value,
+      height: document.getElementById('mProfHeight').value,
+      waist: document.getElementById('mProfWaist').value,
+      hip: document.getElementById('mProfHip').value,
+      grip: document.getElementById('mProfGrip').value,
+      rhr: document.getElementById('mProfRhr').value,
+      hrv: document.getElementById('mProfHrv').value,
+      dismissedOnboarding: true
+    });
+    closeProfileModal();
+    showStatus('Dine personlige oplysninger er gemt lokalt i browseren.');
+  });
+  document.getElementById('clearProfileBtn').addEventListener('click', () => {
+    if (confirm('Vil du rydde dine indtastede personlige oplysninger?')) {
+      saveProfile({ sex: '', age: '', height: '', waist: '', hip: '', grip: '', rhr: '', hrv: '', dismissedOnboarding: true });
+      showStatus('Personlig profil er ryddet.');
+    }
+  });
+
+  // =========================================================================
+  // 2. VISUALISERING, LONGEVITY & OPTIMERINGSGUIDE
+  // =========================================================================
+  function clampPct(v) { return Math.max(4, Math.min(96, v)); }
+
+  function renderPersonalAndLongevity(currentSet) {
+    const p = getProfile();
+    const age = parseFloat(p.age);
+    const height = parseFloat(p.height);
+    const waist = parseFloat(p.waist);
+    const hip = parseFloat(p.hip);
+    const grip = parseFloat(p.grip);
+    const rhr = parseFloat(p.rhr);
+    const hrv = parseFloat(p.hrv);
+    const sex = p.sex || 'male';
+
+    const byCode = new Map((currentSet || []).map(r => [String(r.code || '').toUpperCase(), r]));
+    const getV = (...codes) => { for (const c of codes) { const rec = byCode.get(c); if (rec && Number.isFinite(rec.value)) return rec.value; } return NaN; };
+
+    let scoreWhtr = null;
+    const tileBri = document.getElementById('tileBRI'), valBri = document.getElementById('valBRI'), badgeBri = document.getElementById('badgeBRI'), descBri = document.getElementById('descBRI');
+    tileBri.classList.remove('opt', 'ref', 'out'); badgeBri.classList.remove('opt', 'ref', 'out');
+    if (Number.isFinite(height) && height > 100 && Number.isFinite(waist) && waist > 30) {
+      const whtr = waist / height;
+      const eccInner = 1 - Math.pow((waist / (2 * Math.PI)) / (0.5 * height), 2);
+      const bri = 364.2 - 365.5 * Math.sqrt(Math.max(0, eccInner));
+      valBri.textContent = `BRI ${fmtDa(bri, 2)} · WHtR ${fmtDa(whtr, 2)}`;
+      document.getElementById('pgWhtrVal').textContent = fmtDa(whtr, 2);
+      const whtrDot = document.getElementById('pgWhtrDot');
+      whtrDot.style.display = 'block';
+      whtrDot.style.left = clampPct(((whtr - 0.38) / (0.65 - 0.38)) * 100) + '%';
+      if (whtr < 0.50 && bri >= 1.5 && bri <= 4.5) {
+        tileBri.classList.add('opt'); badgeBri.classList.add('opt'); badgeBri.textContent = 'Optimal kropsform';
+        descBri.textContent = `Taljen er ${Math.round(whtr * 100)} % af din højde (under målet på 50 %).`;
+        scoreWhtr = Math.round(92 + Math.max(0, (0.50 - whtr) / 0.1) * 8);
+      } else if (whtr < 0.55) {
+        tileBri.classList.add('ref'); badgeBri.classList.add('ref'); badgeBri.textContent = 'Let forhøjet / opmærksomhed';
+        descBri.textContent = `Talje-højde-ratio på ${fmtDa(whtr, 2)} ligger lige over 0,50.`;
+        scoreWhtr = Math.round(78 - ((whtr - 0.50) / 0.05) * 18);
+      } else {
+        tileBri.classList.add('out'); badgeBri.classList.add('out'); badgeBri.textContent = 'Øget visceralt fedt';
+        descBri.textContent = `WHtR over 0,55 og BRI ${fmtDa(bri, 2)} indikerer øget central fedtlagring.`;
+        scoreWhtr = Math.max(25, Math.round(55 - ((whtr - 0.55) / 0.12) * 30));
+      }
+    } else {
+      valBri.textContent = '–'; badgeBri.textContent = 'Mangler højde & talje';
+      descBri.textContent = 'Indtast din højde og taljemål ovenfor for at se BRI og talje-højde-ratio.';
+      document.getElementById('pgWhtrVal').textContent = '–'; document.getElementById('pgWhtrDot').style.display = 'none';
+    }
+
+    let scoreWhr = null;
+    const whrLow = sex === 'female' ? 0.75 : 0.85, whrHigh = sex === 'female' ? 0.82 : 0.92;
+    document.getElementById('pgWhrLow').textContent = `Opt (<${fmtDa(whrLow, 2)})`;
+    document.getElementById('pgWhrHigh').textContent = `Høj (>${fmtDa(whrHigh, 2)})`;
+    if (Number.isFinite(waist) && Number.isFinite(hip) && hip > 40) {
+      const whr = waist / hip;
+      document.getElementById('pgWhrVal').textContent = fmtDa(whr, 2);
+      const whrDot = document.getElementById('pgWhrDot');
+      whrDot.style.display = 'block';
+      whrDot.style.left = clampPct(((whr - (whrLow - 0.12)) / ((whrHigh + 0.12) - (whrLow - 0.12))) * 100) + '%';
+      if (whr <= whrLow) scoreWhr = 95;
+      else if (whr <= whrHigh) scoreWhr = Math.round(80 - ((whr - whrLow) / (whrHigh - whrLow)) * 20);
+      else scoreWhr = Math.max(25, Math.round(55 - ((whr - whrHigh) / 0.15) * 30));
+    } else { document.getElementById('pgWhrVal').textContent = '–'; document.getElementById('pgWhrDot').style.display = 'none'; }
+
+    let scoreGrip = null;
+    if (Number.isFinite(grip) && grip > 5) {
+      const gOpt = sex === 'female' ? 30 : 45, gMid = sex === 'female' ? 22 : 35;
+      document.getElementById('pgGripVal').textContent = `${fmtDa(grip, 0)} kg`;
+      const gripDot = document.getElementById('pgGripDot');
+      gripDot.style.display = 'block';
+      gripDot.style.left = clampPct(((grip - (gMid - 12)) / ((gOpt + 15) - (gMid - 12))) * 100) + '%';
+      if (grip >= gOpt) scoreGrip = Math.min(100, Math.round(88 + ((grip - gOpt) / 20) * 12));
+      else if (grip >= gMid) scoreGrip = Math.round(60 + ((grip - gMid) / (gOpt - gMid)) * 26);
+      else scoreGrip = Math.max(20, Math.round((grip / gMid) * 55));
+    } else { document.getElementById('pgGripVal').textContent = '–'; document.getElementById('pgGripDot').style.display = 'none'; }
+
+    let scoreRhr = null;
+    if (Number.isFinite(rhr) && rhr >= 30 && rhr <= 120) {
+      document.getElementById('pgRhrVal').textContent = `${fmtDa(rhr, 0)} bpm`;
+      const rhrDot = document.getElementById('pgRhrDot');
+      rhrDot.style.display = 'block';
+      rhrDot.style.left = clampPct(((rhr - 42) / (82 - 42)) * 100) + '%';
+      if (rhr <= 55) scoreRhr = 96;
+      else if (rhr <= 65) scoreRhr = Math.round(90 - ((rhr - 55) / 10) * 18);
+      else if (rhr <= 75) scoreRhr = Math.round(70 - ((rhr - 65) / 10) * 20);
+      else scoreRhr = Math.max(25, Math.round(48 - ((rhr - 75) / 15) * 20));
+    } else { document.getElementById('pgRhrVal').textContent = '–'; document.getElementById('pgRhrDot').style.display = 'none'; }
+
+    let scoreHrv = null;
+    if (Number.isFinite(hrv) && hrv >= 5 && hrv <= 200) {
+      document.getElementById('pgHrvVal').textContent = `${fmtDa(hrv, 0)} ms`;
+      const hrvDot = document.getElementById('pgHrvDot');
+      hrvDot.style.display = 'block';
+      hrvDot.style.left = clampPct(((hrv - 20) / (90 - 20)) * 100) + '%';
+      if (hrv >= 65) scoreHrv = Math.min(100, Math.round(88 + ((hrv - 65) / 30) * 12));
+      else if (hrv >= 40) scoreHrv = Math.round(62 + ((hrv - 40) / 25) * 24);
+      else scoreHrv = Math.max(25, Math.round((hrv / 40) * 60));
+    } else { document.getElementById('pgHrvVal').textContent = '–'; document.getElementById('pgHrvDot').style.display = 'none'; }
+
+    let scoreTyg = null;
+    const tileTyg = document.getElementById('tileTyG'), valTyg = document.getElementById('valTyG'), badgeTyg = document.getElementById('badgeTyG'), descTyg = document.getElementById('descTyG');
+    const tgVal = getV('TG'), gluVal = getV('GLU');
+    tileTyg.classList.remove('opt', 'ref', 'out'); badgeTyg.classList.remove('opt', 'ref', 'out');
+    if (Number.isFinite(tgVal) && Number.isFinite(gluVal) && tgVal > 0 && gluVal > 0) {
+      const tyg = Math.log(((tgVal * 88.57) * (gluVal * 18.0182)) / 2);
+      valTyg.textContent = fmtDa(tyg, 2);
+      if (tyg < 8.5) { tileTyg.classList.add('opt'); badgeTyg.classList.add('opt'); badgeTyg.textContent = 'Optimal insulinfølsomhed'; descTyg.textContent = `Beregnet fra TG (${fmtDa(tgVal)}) og GLU (${fmtDa(gluVal)} mmol/L).`; scoreTyg = 95; }
+      else if (tyg <= 8.9) { tileTyg.classList.add('ref'); badgeTyg.classList.add('ref'); badgeTyg.textContent = 'Moderat / gråzone'; descTyg.textContent = 'Mellem 8,5 og 8,9 er værd at følge over tid.'; scoreTyg = 70; }
+      else { tileTyg.classList.add('out'); badgeTyg.classList.add('out'); badgeTyg.textContent = 'Forhøjet TyG-indeks'; descTyg.textContent = 'Over 8,9 kan pege på nedsat insulinfølsomhed.'; scoreTyg = 40; }
+    } else { valTyg.textContent = '–'; badgeTyg.textContent = 'Afventer TG & GLU'; descTyg.textContent = 'Indlæs bloddata med triglycerider (TG) og glukose (GLU).'; }
+
+    let scorePheno = null;
+    lastComputedPhenoAge = null;
+    const tilePa = document.getElementById('tilePhenoAge'), valPa = document.getElementById('valPhenoAge'), badgePa = document.getElementById('badgePhenoAge'), descPa = document.getElementById('descPhenoAge');
+    tilePa.classList.remove('opt', 'ref', 'out'); badgePa.classList.remove('opt', 'ref', 'out');
+
+    const paMarkers = {
+      ALB: getV('ALB'), CREA: getV('CREA'), GLU: gluVal, CRP: getV('CRP', 'HS-CRP'),
+      'LYMP%': getV('LYMP%'), MCV: getV('MCV'), 'RDW-CV': getV('RDW-CV'), ALP: getV('ALP'), WBC: getV('WBC')
+    };
+    const missing = Object.entries(paMarkers).filter(([, v]) => !Number.isFinite(v)).map(([k]) => k);
+
+    if (missing.length === 0 && Number.isFinite(age) && age >= 18) {
+      const crpMgDl = Math.max(0.01, paMarkers.CRP / 10);
+      const xb = -19.9067 - 0.0336 * paMarkers.ALB + 0.0095 * paMarkers.CREA + 0.1953 * paMarkers.GLU
+        + 0.0954 * Math.log(crpMgDl) - 0.0120 * paMarkers['LYMP%'] + 0.0268 * paMarkers.MCV
+        + 0.3306 * paMarkers['RDW-CV'] + 0.00188 * paMarkers.ALP + 0.0554 * paMarkers.WBC + 0.0804 * age;
+      const gamma = 0.0076927;
+      let m = 1 - Math.exp(-Math.exp(xb) * (Math.exp(120 * gamma) - 1) / gamma);
+      m = Math.min(Math.max(m, 1e-12), 1 - 1e-12);
+      const phenoAge = 141.50225 + Math.log(-0.00553 * Math.log(1 - m)) / 0.090165;
+      lastComputedPhenoAge = +phenoAge.toFixed(1);
+      const diff = +(phenoAge - age).toFixed(1);
+
+      valPa.textContent = `${fmtDa(phenoAge, 1)} år`;
+      document.getElementById('pgAgeVal').textContent = `${diff > 0 ? '+' : ''}${fmtDa(diff, 1)} år`;
+      const ageDot = document.getElementById('pgAgeDot');
+      ageDot.style.display = 'block';
+      ageDot.style.left = clampPct(((diff + 10) / 20) * 100) + '%';
+
+      if (diff <= -1) { tilePa.classList.add('opt'); badgePa.classList.add('opt'); badgePa.textContent = `${fmtDa(diff, 1)} år yngre end din alder`; scorePheno = Math.min(100, Math.round(90 + Math.min(10, Math.abs(diff)))); }
+      else if (diff <= 2) { tilePa.classList.add('ref'); badgePa.classList.add('ref'); badgePa.textContent = `${diff > 0 ? '+' : ''}${fmtDa(diff, 1)} år ift. kronologisk alder`; scorePheno = Math.round(80 - Math.max(0, diff) * 6); }
+      else { tilePa.classList.add('out'); badgePa.classList.add('out'); badgePa.textContent = `+${fmtDa(diff, 1)} år over kronologisk alder`; scorePheno = Math.max(25, Math.round(62 - (diff - 2) * 5)); }
+      descPa.textContent = `Beregnet ud fra alle 9 Levine-markører og din indtastede alder (${age} år).`;
+    } else {
+      valPa.textContent = '–'; document.getElementById('pgAgeVal').textContent = '–'; document.getElementById('pgAgeDot').style.display = 'none';
+      if (!Number.isFinite(age) || age < 18) { badgePa.textContent = 'Indtast din alder ovenfor'; descPa.textContent = 'PhenoAge kræver din kronologiske alder samt de 9 blodmarkører.'; }
+      else { badgePa.textContent = `Mangler ${missing.length} af 9 markører`; descPa.textContent = `Mangler i denne måling: ${missing.join(', ')}.`; }
+    }
+
+    const guideBox = document.getElementById('optGuideBox');
+    if (window.OptimizationGuide) {
+      const guide = OptimizationGuide.buildOptimizationGuide({
+        age,
+        phenoAge: lastComputedPhenoAge ?? NaN,
+        bloodMap: paMarkers,
+        profile: { rhr: p.rhr, hrv: p.hrv }
+      });
+
+      if (guide.drivers.length > 0) {
+        guideBox.innerHTML = `
+          <div class="opt-guide-head">
+            <h3>Sådan kan du optimere din biologiske alder og nøgletal</h3>
+            <span class="ai-badge" style="margin:0;">Konkret 3-punkts handlingsguide</span>
+          </div>
+          <p class="opt-guide-lead">${escapeHtml(guide.summarySentence || 'Her er de vigtigste løftestænger baseret på dine indtastede data:')}</p>
+          <div class="opt-driver-grid">
+            ${guide.drivers.map(d => `
+              <div class="opt-driver-card">
+                <div class="opt-driver-top">
+                  <span class="opt-driver-title">${escapeHtml(d.title)}</span>
+                  <span class="opt-driver-dir ${d.urgent ? 'urgent' : ''}">Bør ${escapeHtml(d.want)}</span>
+                </div>
+                <div class="opt-driver-meta">Aktuel: <strong>${escapeHtml(d.currentDisplay)}</strong> · Mål: ${escapeHtml(d.targetDisplay)}</div>
+                <ol class="opt-driver-steps">${d.tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ol>
+              </div>`).join('')}
+          </div>`;
+        guideBox.style.display = 'block';
+      } else if (guide.summarySentence) {
+        guideBox.innerHTML = `<div class="opt-guide-head"><h3>Stærkt udgangspunkt for din biologiske alder</h3></div><p class="opt-guide-lead" style="margin:0;">${escapeHtml(guide.summarySentence)}</p>`;
+        guideBox.style.display = 'block';
+      } else {
+        guideBox.style.display = 'none';
+      }
+    }
+
+    const ctx = document.getElementById('personalProfileChart').getContext('2d');
+    if (personalChartInstance) personalChartInstance.destroy();
+    const chartLabels = ['Biologisk alder', 'Talje-højde (WHtR)', 'Talje-hofte (WHR)', 'Grebsstyrke', 'Hvilepuls (RHR)', 'HRV (RMSSD)', 'TyG-indeks'];
+    const chartScores = [scorePheno ?? 0, scoreWhtr ?? 0, scoreWhr ?? 0, scoreGrip ?? 0, scoreRhr ?? 0, scoreHrv ?? 0, scoreTyg ?? 0];
+    const hasFlags = [scorePheno !== null, scoreWhtr !== null, scoreWhr !== null, scoreGrip !== null, scoreRhr !== null, scoreHrv !== null, scoreTyg !== null];
+    const barColors = chartScores.map((s, i) => !hasFlags[i] ? 'rgba(148, 133, 123, 0.25)' : (s >= 82 ? '#2E6F5E' : (s >= 60 ? '#A67638' : '#9E4742')));
+
+    personalChartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: { labels: chartLabels, datasets: [{ data: chartScores, backgroundColor: barColors, borderRadius: 6, barThickness: 18 }] },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => hasFlags[c.dataIndex] ? `Score: ${c.parsed.x} / 100` : 'Mangler indtastning / blodtal' } } },
+        scales: { x: { min: 0, max: 100, ticks: { stepSize: 25, font: { size: 10 } }, grid: { color: 'rgba(148,133,123,0.18)' } }, y: { grid: { display: false }, ticks: { color: '#151F28', font: { size: 11, weight: '600' } } } }
+      }
+    });
+  }
+
+  // =========================================================================
+  // 3. RANDOMISERET TESTDATASÆT (FLEST NORMALE + REALISTISKE OUTLIERS)
+  // =========================================================================
+  function randBetween(min, max) { return min + Math.random() * (max - min); }
+  function generateRandomDemoData() {
+    const coreCodes = ['VITD', 'T', 'TC', 'LDL', 'HDL', 'TG', 'RBC', 'HCT', 'HGB', 'MCV', 'RDW-CV', 'ALT', 'AST', 'GGT', 'ALP', 'ALB', 'TP', 'GLU', 'HBA1C', 'NA+', 'K+', 'CA', 'CL-', 'TCO2', 'CRP', 'WBC', 'PLT', 'NEU%', 'LYMP%', 'MON%', 'EOS%', 'BAS%', 'CREA', 'BUN', 'TBIL'];
+    const now = new Date();
+    const dates = [180, 90, 2].map(daysAgo => new Date(now.getTime() - daysAgo * 86400000).toISOString().slice(0, 10));
+    const shuffled = [...coreCodes].sort(() => Math.random() - 0.5);
+    const outlierCount = 3 + Math.floor(Math.random() * 2);
+    const outlierSet = new Set(shuffled.slice(0, outlierCount));
+    const refOnlySet = new Set(shuffled.slice(outlierCount, outlierCount + 5));
+
+    const records = [];
+    for (const code of coreCodes) {
+      const m = BIOMARKER_DB[code];
+      const [oMin, oMax] = m.opt, [rMin, rMax] = m.ref;
+      const span = Math.max(rMax - rMin, 0.5);
+      let baseVal;
+      if (outlierSet.has(code)) {
+        const goHigh = rMin <= 0.1 || Math.random() > 0.35;
+        baseVal = goHigh ? randBetween(rMax + span * 0.08, rMax + span * 0.32) : Math.max(0.05, randBetween(rMin - span * 0.22, rMin - span * 0.05));
+      } else if (refOnlySet.has(code)) {
+        const canHigh = rMax > oMax + 0.05, canLow = oMin > rMin + 0.05;
+        if (canHigh && (!canLow || Math.random() > 0.45)) baseVal = randBetween(oMax + (rMax - oMax) * 0.15, rMax - (rMax - oMax) * 0.08);
+        else if (canLow) baseVal = randBetween(rMin + (oMin - rMin) * 0.08, oMin - (oMin - rMin) * 0.15);
+        else baseVal = randBetween(oMin, oMax);
+      } else {
+        baseVal = randBetween(oMin + (oMax - oMin) * 0.1, oMax - (oMax - oMin) * 0.1);
+      }
+      const driftPerStep = (Math.random() - 0.48) * span * 0.09;
+      dates.forEach((dt, idx) => {
+        let v = baseVal + (idx - 2) * driftPerStep + (Math.random() - 0.5) * span * 0.04;
+        if (v < 0.05) v = 0.05;
+        v = Number(v.toFixed(rMax >= 50 ? 1 : 2));
+        records.push(enrichRecord({ code, value: v, unit: m.unit, optMin: oMin, optMax: oMax, refMin: rMin, refMax: rMax, date: dt }));
+      });
+    }
+    return { records, outlierCodes: [...outlierSet] };
+  }
+
+  function loadRandomDemoDataset() {
+    const { records, outlierCodes } = generateRandomDemoData();
+    const label = 'Testdatasæt (tilfældigt)';
+    const existing = window.savedDatasets.find(d => d.name === label);
+    if (existing) { updateExistingDataset(existing.id, label, records); activateDataset(existing.id); }
+    else { saveNewDataset(label, records); }
+    document.getElementById('importDrawer').classList.remove('open');
+    showStatus(`Genererede nyt tilfældigt testdatasæt (${records.length / 3} markører · 3 datoer · outliers bl.a.: ${outlierCodes.join(', ')}).`);
+  }
+
+  // =========================================================================
+  // 4. BONFRI AI-INDLÆSNING (MULTI-DATO GEMINI 3.5 FLASH-LITE) + LOKAL CSV
+  // =========================================================================
+  function getWorkerUrl() {
+    return (localStorage.getItem(WORKER_URL_KEY) || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
+  }
+  function updateTokenIndicator() {
+    document.getElementById('tokenStatusDot').classList.toggle('ok', Boolean((localStorage.getItem(TOKEN_KEY) || '').trim()));
+  }
+
+  async function handleFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    document.getElementById('importDrawer').classList.remove('open');
+    const datasetLabel = files.length === 1 ? files[0].name.replace(/\.[^.]+$/, '') : `${files[0].name.replace(/\.[^.]+$/, '')} (+${files.length - 1})`;
+    let extracted = [], usedAi = false;
+
+    try {
+      for (const file of files) {
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (ext === 'csv') {
+          const parsed = Papa.parse(await file.text(), { header: true, skipEmptyLines: true });
+          const localRows = mapRowsToRecords(parsed.data, new Date().toISOString().slice(0, 10));
+          if (localRows.length >= 2) { extracted = extracted.concat(localRows); continue; }
+        }
+        if (!window.BloodParser) throw new Error('blood-parser.js kunne ikke indlæses.');
+        const token = BloodParser.getAppToken();
+        if (!token) {
+          openTokenModal();
+          showStatus('Indtast din AI-kode for at udtrække data fra PDF, billeder eller Excel med Gemini 3.5 Flash-Lite.');
+          return;
+        }
+        usedAi = true;
+        showLoader(`Udtrækker alle datoer og markører fra "${file.name}" med Gemini 3.5 Flash-Lite...`);
+        const aiRes = await BloodParser.parseBloodTestFile(file, { workerUrl: getWorkerUrl(), token });
+
+        if (Array.isArray(aiRes.dates) && aiRes.dates.length > 0) {
+          // Kompakt MULTI-DATO skema (f.eks. hele Pandonia Complete Results med 6 datoer)
+          for (const m of (aiRes.markers || [])) {
+            const vals = Array.isArray(m.values) ? m.values : [];
+            aiRes.dates.forEach((dt, idx) => {
+              const v = vals[idx];
+              if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return;
+              extracted.push(enrichRecord({
+                code: m.code || m.raw_name,
+                canonical_id: m.canonical_id,
+                value: v,
+                unit: m.unit,
+                optMin: m.opt_min,
+                optMax: m.opt_max,
+                refMin: m.ref_min,
+                refMax: m.ref_max,
+                date: dt,
+                confidence: m.confidence
+              }));
+            });
+          }
+        } else {
+          // Bagudkompatibelt enkelt-dato skema
+          const testDate = aiRes.test_date || new Date().toISOString().slice(0, 10);
+          for (const m of (aiRes.markers || [])) {
+            extracted.push(enrichRecord({
+              code: m.code || m.raw_name,
+              canonical_id: m.canonical_id,
+              value: m.value,
+              unit: m.unit,
+              optMin: m.opt_min,
+              optMax: m.opt_max,
+              refMin: m.ref_min,
+              refMax: m.ref_max,
+              date: testDate,
+              confidence: m.confidence
+            }));
+          }
+        }
+      }
+      hideLoader();
+      if (!extracted.length) { showStatus('Ingen blodmarkører blev fundet i filen.'); return; }
+      if (usedAi) {
+        const uniqueDates = [...new Set(extracted.map(r => r.date))].sort();
+        showStatus(`Gemini 3.5 Flash-Lite fandt ${extracted.length} målinger fordelt på ${uniqueDates.length} dato(er). Kontrollér tallene herunder og klik "Godkend, gem & vis dashboard".`);
+        openReviewTable(extracted, null, datasetLabel);
+      } else { saveOrMergeDataset(datasetLabel, extracted); }
+    } catch (err) {
+      hideLoader();
+      showStatus(`Fejl ved indlæsning: ${err.message}`);
+    }
+  }
+
+  function isDateHeader(h) { const s = String(h || '').trim(); return /^\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}$/.test(s) || /^\d{4}[\/.\-]\d{1,2}[\/.\-]\d{1,2}$/.test(s); }
+  function parseRangeStr(str) {
+    if (!str) return { min: null, max: null };
+    const s = String(str).trim().replace(/,/g, '.');
+    const m = s.match(/([\d.]+)\s*[-–—]\s*([\d.]+)/);
+    if (m) return { min: parseFloat(m[1]), max: parseFloat(m[2]) };
+    const lt = s.match(/^[<≤]\s*([\d.]+)/);
+    if (lt) return { min: 0, max: parseFloat(lt[1]) };
+    return { min: null, max: null };
+  }
+  function mapRowsToRecords(rows, fallbackDate) {
+    if (!rows || !rows.length) return [];
+    const headers = Object.keys(rows[0]).map(h => String(h).trim());
+    const findKey = (re) => headers.find(h => re.test(h.toLowerCase()));
+    const kName = findKey(/analyse|biomark|navn|kode|marker|parameter/) || headers[0];
+    const kUnit = findKey(/enhed|unit/), kOpt = findKey(/optimal/), kRef = findKey(/ref|interval|normal|klinisk/);
+    const dateHeaders = headers.filter(h => h !== kName && isDateHeader(h));
+    const out = [];
+    if (dateHeaders.length >= 1) {
+      for (const row of rows) {
+        const name = row[kName]; if (!name || !String(name).trim()) continue;
+        const opt = parseRangeStr(kOpt ? row[kOpt] : ''), ref = parseRangeStr(kRef ? row[kRef] : '');
+        for (const dh of dateHeaders) {
+          const val = parseDanishNumber(row[dh]); if (!Number.isFinite(val)) continue;
+          out.push(enrichRecord({ code: name, value: val, unit: kUnit ? row[kUnit] : '', optMin: opt.min, optMax: opt.max, refMin: ref.min, refMax: ref.max, date: dh }));
+        }
+      }
+      return out;
+    }
+    const kVal = findKey(/resultat|værdi|value|måling|tal/) || headers[1], kDate = findKey(/dato|date/);
+    for (const row of rows) {
+      const name = row[kName], val = parseDanishNumber(row[kVal]); if (!name || !Number.isFinite(val)) continue;
+      const opt = parseRangeStr(kOpt ? row[kOpt] : ''), ref = parseRangeStr(kRef ? row[kRef] : '');
+      out.push(enrichRecord({ code: name, value: val, unit: kUnit ? row[kUnit] : '', optMin: opt.min, optMax: opt.max, refMin: ref.min, refMax: ref.max, date: (kDate && row[kDate]) ? row[kDate] : fallbackDate }));
+    }
+    return out;
+  }
+
+  // =========================================================================
+  // 5. DATALAGER & EKSAKT PANDONIA-SCORING
+  // =========================================================================
+  function loadSavedDatasetsFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) window.savedDatasets = parsed.map(ds => ({ id: ds.id || 'ds_' + Date.now(), name: ds.name || 'Unavngivet datasæt', createdAt: ds.createdAt || new Date().toISOString(), updatedAt: ds.updatedAt || new Date().toISOString(), records: Array.isArray(ds.records) ? ds.records.map(enrichRecord) : [] }));
+      }
+    } catch (_) { window.savedDatasets = []; }
+  }
+  function persistSavedDatasets() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(window.savedDatasets)); } catch (_) {} }
+  function saveNewDataset(name, records) {
+    if (window.savedDatasets.length >= MAX_DATASETS) { showStatus(`Maks. ${MAX_DATASETS} gemte datasæt nået.`); document.getElementById('datasetsDrawer').classList.add('open'); return null; }
+    const now = new Date().toISOString();
+    const ds = { id: 'ds_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), name: (name || 'Indlæst datasæt').trim(), createdAt: now, updatedAt: now, records: records.map(enrichRecord) };
+    window.savedDatasets.unshift(ds); persistSavedDatasets(); activateDataset(ds.id); return ds;
+  }
+  function saveOrMergeDataset(name, records) { saveNewDataset(name, records); showStatus(`Gemte "${name}" (${records.length} målinger).`); }
+  function updateExistingDataset(id, name, records) {
+    const ds = window.savedDatasets.find(d => d.id === id); if (!ds) return;
+    ds.name = (name || ds.name).trim(); ds.records = records.map(enrichRecord); ds.updatedAt = new Date().toISOString(); persistSavedDatasets();
+    if (activeDatasetId === id) allRecords = ds.records.map(r => ({ ...r }));
+    refreshDatasetUI(); renderDashboard();
+  }
+  function deleteDataset(id) {
+    const idx = window.savedDatasets.findIndex(d => d.id === id); if (idx === -1) return;
+    window.savedDatasets.splice(idx, 1); persistSavedDatasets();
+    if (activeDatasetId === id) { activeDatasetId = null; allRecords = []; }
+    refreshDatasetUI(); renderDashboard();
+  }
+  function activateDataset(id) {
+    const ds = window.savedDatasets.find(d => d.id === id);
+    if (!ds) { activeDatasetId = null; allRecords = []; } else { activeDatasetId = ds.id; allRecords = ds.records.map(r => ({ ...r })); }
+    document.getElementById('dateSelect').value = '';
+    document.getElementById('aiSynthesisBox').classList.remove('visible');
+    refreshDatasetUI(); renderDashboard();
+  }
+
+  // Pandonia SD & Penalization opslagstabeller (fra Pandonia-Biomarkers-MWH-290725.xlsx)
+  const PANDONIA_W1_TABLE = [
+    [0.0, 0.500], [0.5, 0.517], [1.0, 0.533], [1.5, 0.550], [2.0, 0.567],
+    [2.5, 0.583], [3.0, 0.600], [4.0, 0.617], [5.0, 0.633], [6.0, 0.650],
+    [7.0, 0.800]
+  ];
+
+  const PANDONIA_PEN_TABLE = [
+    [0.0, 1.0], [1.0, 1.0], [2.0, 1.0], [3.0, 1.1], [3.3, 1.5],
+    [3.6, 1.2], [3.9, 1.5], [4.2, 1.75], [4.5, 2.0], [4.8, 2.25],
+    [5.1, 3.0], [5.4, 3.33]
+  ];
+
+  const PANDONIA_SCORE_TABLE = [
+    [0.0, 100], [0.3, 100], [0.6, 99], [0.9, 98], [1.0, 97],
+    [2.0, 94], [3.0, 92], [3.3, 90], [3.6, 85], [3.9, 70],
+    [4.2, 65], [5.0, 60], [5.5, 50], [5.7, 40], [6.0, 30]
+  ];
+
+  const SIGNALING_ADDON_CODES = new Set(['PSA', 'TSH', 'FT4', 'T3', 'TPOAB', 'SHBG', 'FT']);
+
+  function pandoniaVLookup(val, table) {
+    let res = table[0][1];
+    for (let i = 0; i < table.length; i++) {
+      if (val >= table[i][0]) res = table[i][1];
+      else break;
+    }
+    return res;
+  }
+
+  function computePandoniaMarkerScore(r) {
+    const hasRef = Number.isFinite(r.refMin) && Number.isFinite(r.refMax) && r.refMax > r.refMin;
+    const hasOpt = Number.isFinite(r.optMin) && Number.isFinite(r.optMax) && r.optMax > r.optMin;
+
+    if (!Number.isFinite(r.value) || (!hasRef && !hasOpt)) {
+      return { score: 95, penalization: 1.0, numSd: 0 };
+    }
+
+    const oMin = hasOpt ? r.optMin : r.refMin;
+    const oMax = hasOpt ? r.optMax : r.refMax;
+    const rMin = hasRef ? r.refMin : oMin;
+    const rMax = hasRef ? r.refMax : oMax;
+
+    const muOpt = (oMin + oMax) / 2;
+    const sdOpt = (oMax - oMin) / 4;
+    const muRef = (rMin + rMax) / 2;
+    const sdRef = (rMax - rMin) / 4;
+
+    const nSdOpt = sdOpt > 0 ? Math.abs(muOpt - muRef) / sdOpt : 0;
+    const w1 = pandoniaVLookup(nSdOpt, PANDONIA_W1_TABLE);
+    const w2 = 1 - w1;
+    const sdComp = w1 * sdOpt + w2 * sdRef;
+
+    const numSd = sdComp > 0 ? Math.abs(muOpt - r.value) / sdComp : 0;
+    let penalization = pandoniaVLookup(numSd, PANDONIA_PEN_TABLE);
+    let score = pandoniaVLookup(numSd, PANDONIA_SCORE_TABLE);
+
+    const isOutOfRef = hasRef && (r.value < rMin || r.value > rMax);
+    if (isOutOfRef) {
+      penalization = Math.max(penalization, 1.25) * 1.35;
+      score = Math.min(score, 70);
+    }
+
+    return { score, penalization, numSd };
+  }
+
+  function computeAxisScoreFromRecords(items, axisId) {
+    if (!items || !items.length) return null;
+    let scoredItems = items;
+    if (axisId === 'Signaling') {
+      const coreItems = items.filter(r => !SIGNALING_ADDON_CODES.has(String(r.code || '').toUpperCase()));
+      if (coreItems.length > 0) scoredItems = coreItems;
+    }
+    let sumWeighted = 0;
+    let sumPen = 0;
+    for (const r of scoredItems) {
+      const ev = evaluateMarker(r);
+      const pen = Number.isFinite(ev.penalization) ? ev.penalization : 1.0;
+      sumWeighted += ev.score * pen;
+      sumPen += pen;
+    }
+    return sumPen > 0 ? Math.round(sumWeighted / sumPen) : null;
+  }
+
+  function evaluateMarker(r, prevVal = NaN) {
+    const hasRef = Number.isFinite(r.refMin) || Number.isFinite(r.refMax);
+    const hasOpt = Number.isFinite(r.optMin) || Number.isFinite(r.optMax);
+    const refMin = Number.isFinite(r.refMin) ? r.refMin : (Number.isFinite(r.optMin) ? r.optMin : 0);
+    const refMax = Number.isFinite(r.refMax) ? r.refMax : (Number.isFinite(r.optMax) ? r.optMax : Math.max(r.value * 1.5, 1));
+    const span = Math.max(refMax - refMin, 0.0001);
+    const scaleMin = refMin - span * 0.25, scaleMax = refMax + span * 0.25;
+    const toPct = (v) => Math.max(0, Math.min(100, ((v - scaleMin) / (scaleMax - scaleMin)) * 100));
+    const dotPos = Math.max(3, Math.min(97, toPct(r.value)));
+    const prevDotPos = Number.isFinite(prevVal) ? Math.max(3, Math.min(97, toPct(prevVal))) : null;
+    const refLeft = toPct(refMin), refWidth = Math.max(2, toPct(refMax) - refLeft);
+    const oMin = Number.isFinite(r.optMin) ? r.optMin : refMin, oMax = Number.isFinite(r.optMax) ? r.optMax : refMax;
+    const optLeft = toPct(oMin), optWidth = hasOpt ? Math.max(2, toPct(oMax) - optLeft) : 0;
+
+    const { score, penalization, numSd } = computePandoniaMarkerScore(r);
+
+    if (hasRef && ((Number.isFinite(r.refMin) && r.value < r.refMin) || (Number.isFinite(r.refMax) && r.value > r.refMax))) {
+      const dir = (Number.isFinite(r.refMin) && r.value < r.refMin) ? 'Under reference' : 'Over reference';
+      return { status: 'out', label: dir, score, penalization, numSd, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
+    }
+    if (hasOpt && ((Number.isFinite(r.optMin) && r.value < r.optMin) || (Number.isFinite(r.optMax) && r.value > r.optMax))) {
+      return { status: 'ref', label: 'Inden for klinisk ref.', score, penalization, numSd, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
+    }
+    return { status: 'opt', label: hasOpt ? 'Optimal' : 'Inden for reference', score, penalization, numSd, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
+  }
+
+  function computeAxisScores(recordsForDate) {
+    const scores = {};
+    for (const ax of AXES) {
+      const items = recordsForDate.filter(r => r.axis === ax.id);
+      scores[ax.id] = computeAxisScoreFromRecords(items, ax.id);
+    }
+    const valid = Object.values(scores).filter(v => v !== null);
+    return { scores, overall: valid.length ? Math.round(valid.reduce((a, b) => a + b, 0) / valid.length) : null };
+  }
+
+  function destroyAreaCharts() { for (const ch of areaChartInstances.values()) { try { ch.destroy(); } catch (_) {} } areaChartInstances.clear(); }
+
+  function renderRadar(currentScores, prevScores, selectedDate, olderDate) {
+    const ctx = document.getElementById('radarChart').getContext('2d');
+    if (radarChartInstance) radarChartInstance.destroy();
+    const overlay = document.getElementById('radarEmptyOverlay');
+    const datasets = [];
+    if (currentScores && selectedDate) {
+      overlay.classList.remove('visible');
+      datasets.push({ label: `Seneste (${formatDateDa(selectedDate)})`, data: AXES.map(a => currentScores[a.id] ?? 0), backgroundColor: 'rgba(1, 63, 88, 0.24)', borderColor: '#013F58', borderWidth: 2.6, pointBackgroundColor: '#013F58', pointRadius: 4.5 });
+      if (olderDate && prevScores) {
+        datasets.push({ label: `Forrige (${formatDateDa(olderDate)})`, data: AXES.map(a => prevScores[a.id] ?? 0), backgroundColor: 'rgba(182, 204, 215, 0.14)', borderColor: 'rgba(148, 133, 123, 0.6)', borderDash: [5, 4], borderWidth: 1.8, pointRadius: 3 });
+        document.getElementById('radarSubtitle').textContent = `Seneste (${formatDateDa(selectedDate)}) vs. forrige (${formatDateDa(olderDate)}).`;
+      } else { document.getElementById('radarSubtitle').textContent = `Beregnet ud fra målingen ${formatDateDa(selectedDate)}.`; }
+    } else {
+      overlay.classList.add('visible');
+      document.getElementById('radarSubtitle').textContent = 'Mangler data – indlæs fil eller generér et testdatasæt.';
+      datasets.push({ label: 'Mangler data', data: AXES.map(() => null), borderColor: 'transparent', backgroundColor: 'transparent', pointRadius: 0 });
+    }
+    radarChartInstance = new Chart(ctx, { type: 'radar', data: { labels: AXES.map(a => a.id), datasets }, options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent', font: { size: 9 } }, pointLabels: { color: '#013F58', font: { family: 'Montserrat', size: 11, weight: '600' } } } }, plugins: { legend: { display: Boolean(currentScores && selectedDate), position: 'bottom' } } } });
+  }
+
+  function renderDynamicAnalysis(currentSet, prevRecordByCode, curAxis, selectedDate, olderDate) {
+    const card = document.getElementById('analysisCard'), grid = document.getElementById('analysisGrid'), ratioStrip = document.getElementById('derivedRatiosStrip');
+    if (!currentSet.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    document.getElementById('analysisSubtitle').textContent = `Måling fra ${formatDateDa(selectedDate)} (${currentSet.length} biomarkører) – lokal regnemotor + valgfri AI-syntese.`;
+
+    const byCode = new Map(currentSet.map(r => [r.code.toUpperCase(), r.value]));
+    const ratios = [];
+    if (byCode.has('TG') && byCode.has('HDL') && byCode.get('HDL') > 0) { const v = +(byCode.get('TG') / byCode.get('HDL')).toFixed(2); ratios.push({ name: 'TG / HDL', val: fmtDa(v, 2), cls: v < 0.85 ? 'opt' : (v <= 1.4 ? 'ref' : 'out') }); }
+    if (byCode.has('TC') && byCode.has('HDL')) { const v = +(byCode.get('TC') - byCode.get('HDL')).toFixed(2); ratios.push({ name: 'Non-HDL', val: `${fmtDa(v, 2)} mmol/L`, cls: v <= 3.2 ? 'opt' : (v <= 3.8 ? 'ref' : 'out') }); }
+    if (byCode.has('TC') && byCode.has('HDL') && byCode.has('LDL')) { const v = +Math.max(0, byCode.get('TC') - byCode.get('HDL') - byCode.get('LDL')).toFixed(2); ratios.push({ name: 'Remnant-kol.', val: `${fmtDa(v, 2)} mmol/L`, cls: v <= 0.5 ? 'opt' : (v <= 0.8 ? 'ref' : 'out') }); }
+    if (byCode.has('T') && byCode.has('SHBG') && byCode.get('SHBG') > 0) { const v = +((byCode.get('T') / byCode.get('SHBG')) * 100).toFixed(1); ratios.push({ name: 'FAI', val: `${fmtDa(v, 1)} %`, cls: v >= 40 && v <= 95 ? 'opt' : 'ref' }); }
+    ratioStrip.innerHTML = ratios.map(rt => `<div class="ratio-pill-card"><span>${rt.name}:</span><strong>${rt.val}</strong><span class="status-chip ${rt.cls}" style="margin:0;">${rt.cls === 'opt' ? 'Optimal' : (rt.cls === 'ref' ? 'Moderat' : 'Fokus')}</span></div>`).join('');
+
+    const evaluated = currentSet.map(r => ({ r, ev: evaluateMarker(r), prev: prevRecordByCode.get(r.code.toUpperCase()) }));
+    const outItems = evaluated.filter(x => x.ev.status === 'out'), refItems = evaluated.filter(x => x.ev.status === 'ref'), optItems = evaluated.filter(x => x.ev.status === 'opt');
+    const bestAxes = AXES.map(a => ({ id: a.id, score: curAxis.scores[a.id] })).filter(a => a.score !== null).sort((a, b) => b.score - a.score).slice(0, 2);
+    const strengths = [`<li><strong>${optItems.length} af ${currentSet.length} markører</strong> ligger i det optimale interval.</li>`].concat(bestAxes.map(a => `<li>Stærkeste område: <strong>${a.id}</strong> (score ${a.score}/100).</li>`));
+    const focus = outItems.slice(0, 4).map(({ r, ev }) => `<li><strong>${escapeHtml(r.name)} (${escapeHtml(r.code)}):</strong> ${fmtDa(r.value)} ${escapeHtml(r.unit)} – <em>${ev.label}</em>.</li>`);
+    if (focus.length < 4) refItems.slice(0, 4 - focus.length).forEach(({ r }) => focus.push(`<li><strong>${escapeHtml(r.name)} (${escapeHtml(r.code)}):</strong> ${fmtDa(r.value)} ${escapeHtml(r.unit)} – inden for klinisk ref., uden for optimal.</li>`));
+    if (!focus.length) focus.push('<li>Alle målte biomarkører ligger optimalt.</li>');
+    const trendLines = [];
+    if (olderDate) evaluated.filter(x => x.prev && Math.abs(x.r.value - x.prev.value) > 0.01).slice(0, 4).forEach(x => trendLines.push(`<li><strong>${escapeHtml(x.r.code)}:</strong> ${fmtDa(x.prev.value)} → ${fmtDa(x.r.value)} ${escapeHtml(x.r.unit)}</li>`));
+    if (!trendLines.length) trendLines.push('<li>Upload flere måledatoer for at følge udviklingen over tid.</li>');
+
+    grid.innerHTML = `<div class="analysis-box ok"><h3>Styrker i rapporten</h3><ul class="analysis-list">${strengths.join('')}</ul></div><div class="analysis-box focus"><h3>Fokus &amp; outliers</h3><ul class="analysis-list">${focus.join('')}</ul></div><div class="analysis-box trend"><h3>Udvikling over tid</h3><ul class="analysis-list">${trendLines.join('')}</ul></div>`;
+  }
+
+  document.getElementById('runAiSynthesisBtn').addEventListener('click', async () => {
+    const selectedDate = document.getElementById('dateSelect').value;
+    const currentSet = allRecords.filter(r => r.date === selectedDate);
+    if (!currentSet.length || !window.BloodParser) return;
+    const token = BloodParser.getAppToken();
+    if (!token) { openTokenModal(); showStatus('Indtast din AI-kode for at køre AI-syntese med Gemini 3.5 Flash-Lite.'); return; }
+
+    const p = getProfile();
+    const summaryPayload = {
+      test_date: selectedDate,
+      biological_age_phenoage: lastComputedPhenoAge,
+      profile_context: {
+        sex: p.sex || 'ikke oplyst',
+        age: p.age ? Number(p.age) : null,
+        whtr: (p.height && p.waist) ? +(p.waist / p.height).toFixed(2) : null,
+        whr: (p.waist && p.hip) ? +(p.waist / p.hip).toFixed(2) : null,
+        grip_kg: p.grip ? Number(p.grip) : null,
+        resting_hr_bpm: p.rhr ? Number(p.rhr) : null,
+        hrv_rmssd_ms: p.hrv ? Number(p.hrv) : null
+      },
+      markers: currentSet.map(r => ({
+        code: r.code, name: r.name, value: r.value, unit: r.unit,
+        zone: evaluateMarker(r).status,
+        optimal: `${r.optMin ?? ''}-${r.optMax ?? ''}`,
+        reference: `${r.refMin ?? ''}-${r.refMax ?? ''}`
+      }))
+    };
+
+    try {
+      showLoader('Genererer handlingsorienteret AI-analyse med Gemini 3.5 Flash-Lite...');
+      const synth = await BloodParser.requestAiSynthesis(summaryPayload, { workerUrl: getWorkerUrl(), token });
+      hideLoader();
+
+      const optGuides = Array.isArray(synth.optimization_guides) ? synth.optimization_guides : [];
+      const patterns = Array.isArray(synth.cross_marker_patterns) ? synth.cross_marker_patterns : [];
+      const strengths = Array.isArray(synth.strengths) ? synth.strengths : [];
+
+      const box = document.getElementById('aiSynthesisBox');
+      box.innerHTML = `
+        <span class="ai-badge">Gemini 3.5 Flash-Lite · Personlig AI-analyse &amp; 3-punkts guider</span>
+        <h3>${escapeHtml(synth.headline || 'Samlet AI-syntese')}</h3>
+        <p style="font-size:0.88rem;margin:4px 0 14px;">${escapeHtml(synth.executive_summary || '')}</p>
+        ${optGuides.length ? `
+          <div class="opt-driver-grid" style="margin-bottom:14px;">
+            ${optGuides.map(g => `
+              <div class="opt-driver-card">
+                <div class="opt-driver-top">
+                  <span class="opt-driver-title">${escapeHtml(g.marker_name)}</span>
+                  <span class="opt-driver-dir">Bør ${escapeHtml(g.direction)}</span>
+                </div>
+                <div class="opt-driver-meta">${escapeHtml(g.why_it_matters || '')}</div>
+                <ol class="opt-driver-steps">${(g.three_actions || []).map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ol>
+              </div>`).join('')}
+          </div>` : ''}
+        ${patterns.length ? `
+          <div style="margin-top:8px;">
+            <strong style="font-size:0.84rem;color:var(--petrol);">Sammenhænge på tværs af markører:</strong>
+            ${patterns.map(pt => `<div class="ai-pattern-card"><strong>${escapeHtml(pt.title)}</strong> <span style="font-size:0.74rem;color:var(--muted);">(${(pt.involved_markers || []).map(escapeHtml).join(', ')})</span><div style="margin-top:3px;">${escapeHtml(pt.insight)}</div></div>`).join('')}
+          </div>` : ''}
+        ${strengths.length ? `
+          <div style="margin-top:12px;font-size:0.84rem;">
+            <strong style="color:var(--status-opt);">Det der allerede fungerer godt:</strong>
+            <ul style="margin:6px 0 0;padding-left:18px;">${strengths.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+          </div>` : ''}
+        <p style="font-size:0.75rem;color:var(--muted);margin:10px 0 0;">${escapeHtml(synth.medical_disclaimer_note || '')}</p>
+      `;
+      box.classList.add('visible');
+    } catch (err) {
+      hideLoader();
+      showStatus(`AI-syntese fejlede: ${err.message}`);
+    }
+  });
+
+  function renderDashboard() {
+    refreshDatasetUI();
+    if (!allRecords.length) {
+      destroyAreaCharts(); renderRadar(null, null, null, null);
+      document.getElementById('scoreCircle').classList.add('empty');
+      document.getElementById('overallScore').textContent = '–';
+      document.getElementById('overviewDateTitle').textContent = 'Mangler bloddata';
+      document.getElementById('overallDeltaRow').innerHTML = '';
+      document.getElementById('axisMiniGrid').innerHTML = AXES.map(ax => `<div class="axis-tile" style="opacity:0.7;"><div class="axis-tile-name">${ax.id}</div><div class="axis-tile-score"><strong style="color:var(--muted-soft);">–</strong></div></div>`).join('');
+      ['kpiTotal', 'kpiOpt', 'kpiRef', 'kpiOut'].forEach(id => document.getElementById(id).textContent = '0');
+      document.getElementById('categoryPills').innerHTML = '';
+      document.getElementById('dateSelect').innerHTML = '<option value="">Ingen datoer</option>';
+      document.getElementById('rangeLegend').style.display = 'none';
+      document.getElementById('trendCard').style.display = 'none';
+      document.getElementById('analysisCard').style.display = 'none';
+      document.getElementById('markersContainer').innerHTML = `<div class="empty-markers-box"><h3>Mangler bloddata</h3><p>Indlæs en Pandonia-PDF, et skærmbillede fra Sundhed.dk eller et Excel-ark – eller prøv et tilfældigt testdatasæt.</p><div class="btn-row" style="justify-content:center;"><button type="button" class="btn btn-primary btn-sm" id="emptyOpenImportBtn">+ Indlæs data (AI / Fil)</button><button type="button" class="btn btn-secondary btn-sm" id="emptyDemoBtn">Generér tilfældigt testdatasæt</button></div></div>`;
+      document.getElementById('emptyOpenImportBtn').addEventListener('click', () => document.getElementById('importDrawer').classList.add('open'));
+      document.getElementById('emptyDemoBtn').addEventListener('click', loadRandomDemoDataset);
+      renderPersonalAndLongevity([]); syncAttiaFromBlood([], null, []);
+      return;
+    }
+
+    document.getElementById('rangeLegend').style.display = 'flex';
+    document.getElementById('scoreCircle').classList.remove('empty');
+    const dates = [...new Set(allRecords.map(r => r.date))].sort().reverse();
+    const dateSelect = document.getElementById('dateSelect');
+    const prevSel = dateSelect.value;
+    dateSelect.innerHTML = dates.map((d, idx) => `<option value="${d}">${idx === 0 ? 'Seneste: ' : 'Måling: '}${formatDateDa(d)}</option>`).join('');
+    dateSelect.value = (prevSel && dates.includes(prevSel)) ? prevSel : dates[0];
+
+    const selectedDate = dateSelect.value;
+    const currentSet = allRecords.filter(r => r.date === selectedDate);
+    const olderDate = dates.find(d => d < selectedDate);
+    const olderSet = olderDate ? allRecords.filter(r => r.date === olderDate) : [];
+    const prevRecordByCode = new Map();
+    allRecords.filter(r => r.date < selectedDate).sort((a, b) => b.date.localeCompare(a.date)).forEach(r => { const k = r.code.toUpperCase(); if (!prevRecordByCode.has(k)) prevRecordByCode.set(k, r); });
+
+    const curAxis = computeAxisScores(currentSet);
+    const prevAxis = olderDate ? computeAxisScores(olderSet) : null;
+    renderRadar(curAxis.scores, prevAxis ? prevAxis.scores : null, selectedDate, olderDate);
+    renderPersonalAndLongevity(currentSet);
+    renderDynamicAnalysis(currentSet, prevRecordByCode, curAxis, selectedDate, olderDate);
+    syncAttiaFromBlood(currentSet, selectedDate, dates);
+
+    document.getElementById('overallScore').textContent = curAxis.overall ?? '–';
+    document.getElementById('overviewDateTitle').textContent = `Overblik – ${formatDateDa(selectedDate)}`;
+    document.getElementById('overviewSummaryText').textContent = 'Klik på en akse herunder for at filtrere biomarkørerne.';
+
+    const overallDeltaRow = document.getElementById('overallDeltaRow');
+    if (curAxis.overall !== null && prevAxis && prevAxis.overall !== null) {
+      const diff = curAxis.overall - prevAxis.overall;
+      overallDeltaRow.innerHTML = `<span class="axis-prev">Forrige (${formatDateDa(olderDate)}): ${prevAxis.overall}</span> <span class="axis-delta ${diff > 0 ? 'up' : (diff < 0 ? 'down' : 'flat')}">${diff > 0 ? `▲ +${diff}` : (diff < 0 ? `▼ ${diff}` : '● 0')}</span>`;
+    } else { overallDeltaRow.innerHTML = '<span class="axis-prev">Første måling i datasættet</span>'; }
+
+    const axisGrid = document.getElementById('axisMiniGrid');
+    axisGrid.innerHTML = AXES.map(ax => `<div class="axis-tile" data-axis="${ax.id}"><div class="axis-tile-name">${ax.id}</div><div class="axis-tile-score"><strong>${curAxis.scores[ax.id] ?? '–'}</strong></div></div>`).join('');
+    axisGrid.querySelectorAll('.axis-tile').forEach(t => t.addEventListener('click', () => { activeAxis = t.dataset.axis; expandedAxes.add(activeAxis); renderDashboard(); document.getElementById('markersContainer').scrollIntoView({ behavior: 'smooth' }); }));
+
+    let optCount = 0, refCount = 0, outCount = 0;
+    currentSet.forEach(r => { const st = evaluateMarker(r).status; if (st === 'opt') optCount++; else if (st === 'ref') refCount++; else outCount++; });
+    document.getElementById('kpiTotal').textContent = currentSet.length;
+    document.getElementById('kpiOpt').textContent = optCount;
+    document.getElementById('kpiRef').textContent = refCount;
+    document.getElementById('kpiOut').textContent = outCount;
+
+    const presentAxes = ['Alle', ...AXES.map(a => a.id).filter(id => currentSet.some(r => r.axis === id))];
+    if (currentSet.some(r => !AXES.some(a => a.id === r.axis))) presentAxes.push('Øvrige');
+    if (!presentAxes.includes(activeAxis)) activeAxis = 'Alle';
+    const pillsWrap = document.getElementById('categoryPills');
+    pillsWrap.innerHTML = presentAxes.map(ax => `<button type="button" class="pill ${ax === activeAxis ? 'active' : ''}" data-ax="${ax}">${ax}</button>`).join('');
+    pillsWrap.querySelectorAll('.pill').forEach(btn => btn.addEventListener('click', () => { activeAxis = btn.dataset.ax; if (activeAxis !== 'Alle') expandedAxes.add(activeAxis); renderDashboard(); }));
+
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const onlyNonOpt = document.getElementById('onlyNonOptimal').checked;
+    const filtered = currentSet.filter(r => (activeAxis === 'Alle' || r.axis === activeAxis) && (!q || r.name.toLowerCase().includes(q) || r.code.toLowerCase().includes(q)) && (!onlyNonOpt || evaluateMarker(r).status !== 'opt'));
+
+    const grouped = new Map();
+    filtered.forEach(r => { if (!grouped.has(r.axis)) grouped.set(r.axis, []); grouped.get(r.axis).push(r); });
+    destroyAreaCharts();
+    const forceExpand = Boolean(q || onlyNonOpt), ascDates = [...dates].reverse(), container = document.getElementById('markersContainer');
+
+    if (!filtered.length) {
+      container.innerHTML = '<p style="color:var(--muted);">Ingen biomarkører matcher filteret.</p>';
+    } else {
+      let html = '';
+      for (const [axisId, items] of grouped.entries()) {
+        const axObj = AXES.find(a => a.id === axisId), axTitle = axObj ? axObj.label : axisId;
+        const isOpen = forceExpand || expandedAxes.has(axisId);
+        const safeCanvasId = 'areaChart_' + axisId.replace(/[^a-zA-Z0-9_-]/g, '_');
+        const axScore = curAxis.scores[axisId];
+        html += `<div class="category-block"><div class="category-header"><div class="category-title-wrap"><h3>${escapeHtml(axTitle)}</h3>${axScore !== null && axScore !== undefined ? `<span class="category-score-badge">Score: ${axScore}</span>` : ''}</div><div class="category-actions"><span class="category-count">${items.length} markører</span><button type="button" class="area-toggle-btn no-print" data-toggle-axis="${escapeHtml(axisId)}" aria-expanded="${isOpen}"><span class="toggle-txt">${isOpen ? 'Skjul detaljer' : 'Vis detaljer'}</span> <span class="chev">&#9662;</span></button></div></div><div class="area-trend-card"><div class="area-trend-top"><span class="area-trend-label">Trend for ${escapeHtml(axTitle)}</span><span class="area-trend-sub">${ascDates.length} målinger</span></div><div class="area-trend-canvas-wrap"><canvas id="${safeCanvasId}"></canvas></div></div><div class="area-details ${isOpen ? 'open' : ''}" data-details-axis="${escapeHtml(axisId)}"><div class="marker-grid">`;
+        for (const r of items) {
+          const prevRec = prevRecordByCode.get(r.code.toUpperCase()), prevVal = prevRec ? prevRec.value : NaN;
+          const ev = evaluateMarker(r, prevVal);
+          const optText = (Number.isFinite(r.optMin) && Number.isFinite(r.optMax)) ? `${fmtDa(r.optMin)}–${fmtDa(r.optMax)} ${r.unit}` : '–';
+          const refText = (Number.isFinite(r.refMin) && Number.isFinite(r.refMax)) ? `${fmtDa(r.refMin)}–${fmtDa(r.refMax)} ${r.unit}` : '–';
+          html += `<article class="marker-card"><div class="marker-top"><div><div class="marker-name"><span>${escapeHtml(r.name)}</span><span class="marker-code">${escapeHtml(r.code)}</span></div><div class="marker-intervals"><span class="interval-tag opt">Optimal: ${escapeHtml(optText)}</span><span class="interval-tag ref">Ref: ${escapeHtml(refText)}</span></div></div><div class="marker-val-wrap"><div><span class="marker-val">${fmtDa(r.value)}</span><span class="marker-unit">${escapeHtml(r.unit)}</span></div>${prevRec ? `<div class="marker-prev-date">Forrige (${formatDateDa(prevRec.date)}): ${fmtDa(prevVal)}</div>` : ''}<span class="status-chip ${ev.status}">${ev.label}</span></div></div><div class="range-wrap"><div class="range-track"><div class="range-ref-zone" style="left:${ev.refLeft}%;width:${ev.refWidth}%;"></div>${ev.hasOpt ? `<div class="range-opt-zone" style="left:${ev.optLeft}%;width:${ev.optWidth}%;"></div>` : ''}${ev.prevDotPos !== null ? `<div class="range-dot-prev" style="left:${ev.prevDotPos}%;"></div>` : ''}<div class="range-dot ${ev.status}" style="left:${ev.dotPos}%;"></div><span class="range-dot-cur-label" style="left:${ev.dotPos}%;">${fmtDa(r.value)}</span></div><div class="range-labels"><span>Lav</span><span>${Number.isFinite(r.refMin) ? fmtDa(r.refMin) : ''}</span><span>${Number.isFinite(r.refMax) ? fmtDa(r.refMax) : ''}</span><span>Høj</span></div></div>${r.note ? `<div class="marker-note">${escapeHtml(r.note)}</div>` : ''}</article>`;
+        }
+        html += '</div></div></div>';
+      }
+      container.innerHTML = html;
+      container.querySelectorAll('button[data-toggle-axis]').forEach(btn => btn.addEventListener('click', () => {
+        const axId = btn.dataset.toggleAxis, det = container.querySelector(`.area-details[data-details-axis="${CSS.escape(axId)}"]`);
+        const open = !det.classList.contains('open'); det.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open)); btn.querySelector('.toggle-txt').textContent = open ? 'Skjul detaljer' : 'Vis detaljer';
+        if (open) expandedAxes.add(axId); else expandedAxes.delete(axId);
+      }));
+      for (const axisId of grouped.keys()) {
+        const canvas = document.getElementById('areaChart_' + axisId.replace(/[^a-zA-Z0-9_-]/g, '_')); if (!canvas) continue;
+        const pts = ascDates.map(d => { const recs = allRecords.filter(r => r.date === d && r.axis === axisId); return computeAxisScoreFromRecords(recs, axisId); });
+        areaChartInstances.set(axisId, new Chart(canvas.getContext('2d'), { type: 'line', data: { labels: ascDates.map(formatDateDa), datasets: [{ data: pts, borderColor: '#013F58', backgroundColor: 'rgba(1,63,88,0.1)', borderWidth: 2.5, fill: true, tension: 0.25, pointRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 105 } } } }));
+      }
+    }
+
+    const trendCard = document.getElementById('trendCard');
+    if (dates.length >= 2) {
+      trendCard.style.display = 'block';
+      const uniqueCodes = [...new Set(allRecords.map(r => r.code))].sort();
+      const sel = document.getElementById('trendMarkerSelect'), cur = sel.value;
+      sel.innerHTML = uniqueCodes.map(c => { const s = allRecords.find(r => r.code === c); return `<option value="${escapeHtml(c)}">${escapeHtml(s.name)} (${escapeHtml(c)})</option>`; }).join('');
+      if (uniqueCodes.includes(cur)) sel.value = cur;
+      renderTrendChart(sel.value);
+    } else { trendCard.style.display = 'none'; }
+  }
+
+  function renderTrendChart(code) {
+    const pts = allRecords.filter(r => r.code === code).sort((a, b) => a.date.localeCompare(b.date));
+    const ctx = document.getElementById('trendChart').getContext('2d');
+    if (trendChartInstance) trendChartInstance.destroy();
+    const last = pts[pts.length - 1] || {};
+    const datasets = [{ label: `${last.name || code} (${last.unit || ''})`, data: pts.map(p => p.value), borderColor: '#013F58', backgroundColor: 'rgba(1,63,88,0.14)', borderWidth: 3, pointRadius: 5, fill: true, tension: 0.25 }];
+    if (Number.isFinite(last.optMax)) datasets.push({ label: `Optimal øvre (${fmtDa(last.optMax)})`, data: pts.map(() => last.optMax), borderColor: '#2E6F5E', borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0 });
+    if (Number.isFinite(last.refMax)) datasets.push({ label: `Klinisk øvre (${fmtDa(last.refMax)})`, data: pts.map(() => last.refMax), borderColor: '#9E4742', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 });
+    trendChartInstance = new Chart(ctx, { type: 'line', data: { labels: pts.map(p => formatDateDa(p.date)), datasets }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } });
+  }
+
+  // =========================================================================
+  // 7. ATTIA-FANE
+  // =========================================================================
+  const attiaActiveState = { ratio: true, hba1c: true, alt: true, whr: true, apob: false, grip: false };
+  function attiaApplyVisualState(id) {
+    const card = document.getElementById('attia-card-' + id), btn = document.getElementById('attia-btn-' + id);
+    if (!card || !btn) return;
+    card.classList.toggle('is-collapsed', !attiaActiveState[id]);
+    btn.classList.toggle('is-on', attiaActiveState[id]);
+  }
+  function attiaToggleCard(id) { attiaActiveState[id] = !attiaActiveState[id]; attiaApplyVisualState(id); attiaCalcAll(); }
+
+  function syncAttiaFromBlood(currentSet, selectedDate, allDates) {
+    const syncText = document.getElementById('attiaSyncText'), attiaDateSel = document.getElementById('attiaDateSelect'), resyncBtn = document.getElementById('attiaResyncBtn');
+    const byCode = new Map((currentSet || []).map(r => [r.code.toUpperCase(), r.value]));
+    if (!currentSet.length || !selectedDate) {
+      syncText.textContent = 'Ingen bloddata indlæst endnu – indlæs en fil eller et testdatasæt, eller indtast manuelt.';
+      attiaDateSel.style.display = 'none'; resyncBtn.style.display = 'none';
+      ['ratio', 'hba1c', 'alt', 'apob'].forEach(id => document.getElementById('attia-src-' + id).classList.remove('visible'));
+      attiaCalcAll(); return;
+    }
+    attiaDateSel.innerHTML = allDates.map((d, i) => `<option value="${d}">${i === 0 ? 'Seneste: ' : ''}${formatDateDa(d)}</option>`).join('');
+    attiaDateSel.value = selectedDate; attiaDateSel.style.display = 'inline-block'; resyncBtn.style.display = 'inline-flex';
+    const synced = [];
+    if (byCode.has('TG') && byCode.has('HDL')) { document.getElementById('attia-tg-input').value = byCode.get('TG'); document.getElementById('attia-hdl-input').value = byCode.get('HDL'); document.getElementById('attia-src-ratio').classList.add('visible'); synced.push('TG/HDL'); }
+    if (byCode.has('HBA1C')) { document.getElementById('attia-hba1c-input').value = byCode.get('HBA1C'); document.getElementById('attia-src-hba1c').classList.add('visible'); synced.push('HbA1c'); }
+    if (byCode.has('ALT')) { document.getElementById('attia-alt-input').value = byCode.get('ALT'); document.getElementById('attia-src-alt').classList.add('visible'); synced.push('ALAT'); }
+    if (byCode.has('APOB')) { document.getElementById('attia-apob-input').value = byCode.get('APOB'); document.getElementById('attia-src-apob').classList.add('visible'); attiaActiveState.apob = true; attiaApplyVisualState('apob'); synced.push('ApoB'); }
+    syncText.innerHTML = `<strong>Synkroniseret (${formatDateDa(selectedDate)}):</strong> ${synced.join(', ')}.`;
+    attiaCalcAll();
+  }
+
+  function attiaCalcAll() {
+    const sex = getProfile().sex || 'male', scores = {};
+    const tg = parseFloat(document.getElementById('attia-tg-input').value), hdl = parseFloat(document.getElementById('attia-hdl-input').value), rBox = document.getElementById('attia-ratio-result');
+    if (Number.isFinite(tg) && Number.isFinite(hdl) && hdl > 0) {
+      const r = tg / hdl;
+      if (r < 0.8) { scores.ratio = 95; rBox.className = 'attia-result-box attia-green'; rBox.textContent = `Optimalt (${fmtDa(r, 2)}): Stærk insulinfølsomhed.`; }
+      else if (r <= 1.3) { scores.ratio = 70; rBox.className = 'attia-result-box attia-yellow'; rBox.textContent = `Moderat (${fmtDa(r, 2)}): Lige over det forebyggende mål (< 0,80).`; }
+      else { scores.ratio = 40; rBox.className = 'attia-result-box attia-red'; rBox.textContent = `Forhøjet (${fmtDa(r, 2)}): Kan pege på nedsat insulinfølsomhed.`; }
+    } else { rBox.className = 'attia-result-box attia-neutral'; rBox.textContent = 'Afventer TG & HDL.'; }
+
+    const hb = parseFloat(document.getElementById('attia-hba1c-input').value), hBox = document.getElementById('attia-hba1c-result');
+    if (Number.isFinite(hb)) {
+      if (hb <= 34) { scores.hba1c = 95; hBox.className = 'attia-result-box attia-green'; hBox.textContent = `Optimalt (${fmtDa(hb, 1)} mmol/mol).`; }
+      else if (hb <= 38) { scores.hba1c = 70; hBox.className = 'attia-result-box attia-yellow'; hBox.textContent = `Moderat (${fmtDa(hb, 1)} mmol/mol).`; }
+      else { scores.hba1c = 40; hBox.className = 'attia-result-box attia-red'; hBox.textContent = `Forhøjet (${fmtDa(hb, 1)} mmol/mol) – drøft med læge.`; }
+    } else { hBox.className = 'attia-result-box attia-neutral'; hBox.textContent = 'Afventer HbA1c.'; }
+
+    const alt = parseFloat(document.getElementById('attia-alt-input').value), aBox = document.getElementById('attia-alt-result');
+    if (Number.isFinite(alt)) {
+      const g = sex === 'female' ? 20 : 25, y = sex === 'female' ? 30 : 40;
+      if (alt <= g) { scores.alt = 95; aBox.className = 'attia-result-box attia-green'; aBox.textContent = `Optimal (${fmtDa(alt, 0)} U/L).`; }
+      else if (alt <= y) { scores.alt = 70; aBox.className = 'attia-result-box attia-yellow'; aBox.textContent = `Let forhøjet (${fmtDa(alt, 0)} U/L).`; }
+      else { scores.alt = 40; aBox.className = 'attia-result-box attia-red'; aBox.textContent = `Forhøjet (${fmtDa(alt, 0)} U/L).`; }
+    } else { aBox.className = 'attia-result-box attia-neutral'; aBox.textContent = 'Afventer ALAT.'; }
+
+    const w = parseFloat(document.getElementById('attia-waist-input').value), h = parseFloat(document.getElementById('attia-hip-input').value), wBox = document.getElementById('attia-whr-result');
+    if (Number.isFinite(w) && Number.isFinite(h) && h > 0) {
+      const r = w / h, g = sex === 'female' ? 0.75 : 0.85, y = sex === 'female' ? 0.82 : 0.92;
+      if (r <= g) { scores.whr = 95; wBox.className = 'attia-result-box attia-green'; wBox.textContent = `Lav risiko (${fmtDa(r, 2)}).`; }
+      else if (r <= y) { scores.whr = 70; wBox.className = 'attia-result-box attia-yellow'; wBox.textContent = `Moderat (${fmtDa(r, 2)}).`; }
+      else { scores.whr = 40; wBox.className = 'attia-result-box attia-red'; wBox.textContent = `Forhøjet (${fmtDa(r, 2)}).`; }
+    } else { wBox.className = 'attia-result-box attia-neutral'; wBox.textContent = 'Indtast talje- og hoftemål i din profil.'; }
+
+    const apob = parseFloat(document.getElementById('attia-apob-input').value), apBox = document.getElementById('attia-apob-result');
+    if (Number.isFinite(apob)) {
+      if (apob <= 0.65) { scores.apob = 95; apBox.className = 'attia-result-box attia-green'; apBox.textContent = `Optimalt (${fmtDa(apob, 2)} g/L).`; }
+      else if (apob <= 0.85) { scores.apob = 72; apBox.className = 'attia-result-box attia-yellow'; apBox.textContent = `Moderat (${fmtDa(apob, 2)} g/L).`; }
+      else { scores.apob = 42; apBox.className = 'attia-result-box attia-red'; apBox.textContent = `Forhøjet (${fmtDa(apob, 2)} g/L).`; }
+    } else { apBox.className = 'attia-result-box attia-neutral'; apBox.textContent = 'Afventer ApoB.'; }
+
+    const grip = parseFloat(document.getElementById('attia-grip-input').value), gBox = document.getElementById('attia-grip-result');
+    if (Number.isFinite(grip)) {
+      const g = sex === 'female' ? 30 : 45, y = sex === 'female' ? 22 : 35;
+      if (grip >= g) { scores.grip = 95; gBox.className = 'attia-result-box attia-green'; gBox.textContent = `Fremragende (${fmtDa(grip, 0)} kg).`; }
+      else if (grip >= y) { scores.grip = 70; gBox.className = 'attia-result-box attia-yellow'; gBox.textContent = `Gennemsnitlig (${fmtDa(grip, 0)} kg).`; }
+      else { scores.grip = 40; gBox.className = 'attia-result-box attia-red'; gBox.textContent = `Lav styrke (${fmtDa(grip, 0)} kg).`; }
+    } else { gBox.className = 'attia-result-box attia-neutral'; gBox.textContent = 'Indtast grebsstyrke i din profil.'; }
+
+    const activeWithData = Object.keys(attiaActiveState).filter(k => attiaActiveState[k] && Number.isFinite(scores[k]));
+    const numEl = document.getElementById('attia-overall-number'), bEl = document.getElementById('attia-overall-badge'), cEl = document.getElementById('attia-overall-circle'), cntEl = document.getElementById('attia-active-count'), tabBadge = document.getElementById('attiaTabScoreBadge');
+    if (!activeWithData.length) { numEl.textContent = '–'; bEl.textContent = 'Afventer data'; cEl.style.backgroundColor = '#9aa5ab'; cntEl.textContent = 'Indlæs bloddata eller udfyld din profil'; tabBadge.textContent = '–'; return; }
+    const avg = Math.round(activeWithData.reduce((a, k) => a + scores[k], 0) / activeWithData.length);
+    numEl.textContent = String(avg); tabBadge.textContent = String(avg); cntEl.textContent = `Baseret på ${activeWithData.length} af 6 målinger`;
+    if (avg >= 80) { bEl.textContent = 'Optimal Sundhed'; cEl.style.backgroundColor = '#2E6F5E'; bEl.style.background = 'rgba(46,111,94,0.15)'; bEl.style.color = '#2E6F5E'; }
+    else if (avg >= 58) { bEl.textContent = 'Plads til optimering'; cEl.style.backgroundColor = '#d48c1c'; bEl.style.background = 'rgba(249,168,37,0.2)'; bEl.style.color = '#7a5200'; }
+    else { bEl.textContent = 'Forhøjet belastning'; cEl.style.backgroundColor = '#9E4742'; bEl.style.background = 'rgba(158,71,66,0.15)'; bEl.style.color = '#9E4742'; }
+  }
+
+  // =========================================================================
+  // 8. REVIEW-TABEL, DATASÆT-UI & EVENTS
+  // =========================================================================
+  function openReviewTable(records, datasetId, datasetName) {
+    editingDatasetId = datasetId || null; pendingRecords = records.map(r => ({ ...r }));
+    document.getElementById('reviewTitle').textContent = editingDatasetId ? 'Redigér gemt datasæt' : 'Kontrollér aflæste data';
+    document.getElementById('reviewDatasetName').value = datasetName || 'Indlæst datasæt';
+    renderReviewRows();
+    document.getElementById('reviewCard').style.display = 'block';
+    document.getElementById('reviewCard').scrollIntoView({ behavior: 'smooth' });
+  }
+  function renderReviewRows() {
+    const tbody = document.querySelector('#reviewTable tbody');
+    tbody.innerHTML = pendingRecords.map((r, idx) => `<tr class="${r.confidence === 'low' ? 'low-conf' : ''}"><td><input data-idx="${idx}" data-field="code" value="${escapeHtml(r.code)}" /></td><td><input data-idx="${idx}" data-field="value" value="${Number.isFinite(r.value) ? r.value : ''}" /></td><td><input data-idx="${idx}" data-field="unit" value="${escapeHtml(r.unit)}" /></td><td><input data-idx="${idx}" data-field="optMin" value="${r.optMin ?? ''}" /></td><td><input data-idx="${idx}" data-field="optMax" value="${r.optMax ?? ''}" /></td><td><input data-idx="${idx}" data-field="refMin" value="${r.refMin ?? ''}" /></td><td><input data-idx="${idx}" data-field="refMax" value="${r.refMax ?? ''}" /></td><td><input data-idx="${idx}" data-field="date" value="${escapeHtml(r.date)}" /></td><td><input data-idx="${idx}" data-field="axis" value="${escapeHtml(r.axis)}" /></td><td><button type="button" class="btn btn-danger btn-sm" data-del-row="${idx}">&times;</button></td></tr>`).join('');
+    tbody.querySelectorAll('button[data-del-row]').forEach(btn => btn.addEventListener('click', () => { syncReviewInputs(); pendingRecords.splice(Number(btn.dataset.delRow), 1); renderReviewRows(); }));
+  }
+  function syncReviewInputs() { document.querySelectorAll('#reviewTable tbody input').forEach(inp => { const idx = Number(inp.dataset.idx); if (pendingRecords[idx]) pendingRecords[idx][inp.dataset.field] = inp.value; }); }
+  document.getElementById('addRowBtn').addEventListener('click', () => { syncReviewInputs(); pendingRecords.unshift({ code: '', value: '', unit: '', optMin: '', optMax: '', refMin: '', refMax: '', date: new Date().toISOString().slice(0, 10), axis: 'Energy' }); renderReviewRows(); });
+  document.getElementById('approveReviewBtn').addEventListener('click', () => {
+    syncReviewInputs();
+    const valid = pendingRecords.map(enrichRecord).filter(r => r.code && Number.isFinite(r.value));
+    const dsName = document.getElementById('reviewDatasetName').value.trim() || 'Indlæst datasæt';
+    if (!valid.length) { showStatus('Ingen gyldige rækker at gemme.'); return; }
+    document.getElementById('reviewCard').style.display = 'none';
+    if (editingDatasetId) updateExistingDataset(editingDatasetId, dsName, valid); else saveOrMergeDataset(dsName, valid);
+    editingDatasetId = null;
+  });
+  document.getElementById('cancelReviewBtn').addEventListener('click', () => { editingDatasetId = null; document.getElementById('reviewCard').style.display = 'none'; });
+
+  function refreshDatasetUI() {
+    const datasets = window.savedDatasets;
+    document.getElementById('savedCountBadge').textContent = datasets.length;
+    const dsSel = document.getElementById('datasetSelect');
+    dsSel.innerHTML = datasets.length ? '<option value="">— Vælg datasæt (tom visning) —</option>' + datasets.map(ds => `<option value="${ds.id}">${escapeHtml(ds.name)}</option>`).join('') : '<option value="">Ingen gemte datasæt</option>';
+    dsSel.value = activeDatasetId || '';
+    document.getElementById('emptyActionSelect').innerHTML = '<option value="">Vælg data eller handling...</option>' + (datasets.length ? '<optgroup label="Gemte datasæt">' + datasets.map(ds => `<option value="ds:${ds.id}">${escapeHtml(ds.name)}</option>`).join('') + '</optgroup>' : '') + '<optgroup label="Kom i gang"><option value="action:import">Indlæs fil (PDF, billede, Excel, CSV)</option><option value="action:demo">Generér tilfældigt testdatasæt</option></optgroup>';
+    const listEl = document.getElementById('datasetList');
+    listEl.innerHTML = datasets.length ? datasets.map(ds => `<div class="dataset-item ${ds.id === activeDatasetId ? 'active' : ''}"><div><div class="dataset-name">${escapeHtml(ds.name)} ${ds.id === activeDatasetId ? '<span class="dataset-badge">Aktiv</span>' : ''}</div><div class="dataset-sub">${ds.records.length} målinger</div></div><div class="btn-row">${ds.id !== activeDatasetId ? `<button type="button" class="btn btn-primary btn-sm" data-act="load" data-id="${ds.id}">Hent</button>` : ''}<button type="button" class="btn btn-secondary btn-sm" data-act="edit" data-id="${ds.id}">Ret</button><button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="${ds.id}">Slet</button></div></div>`).join('') : '<p style="color:var(--muted);font-size:0.85rem;">Ingen gemte datasæt endnu.</p>';
+    listEl.querySelectorAll('button[data-act]').forEach(btn => btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      if (btn.dataset.act === 'load') { activateDataset(id); document.getElementById('datasetsDrawer').classList.remove('open'); }
+      else if (btn.dataset.act === 'edit') { const ds = datasets.find(d => d.id === id); if (ds) openReviewTable(ds.records, ds.id, ds.name); }
+      else if (btn.dataset.act === 'delete' && confirm('Slet dette datasæt?')) deleteDataset(id);
+    }));
+  }
+
+  function openTokenModal() { document.getElementById('tokenInput').value = localStorage.getItem(TOKEN_KEY) || ''; document.getElementById('workerUrlInput').value = getWorkerUrl(); document.getElementById('tokenModal').classList.add('open'); }
+  document.getElementById('openTokenModalBtn').addEventListener('click', openTokenModal);
+  document.getElementById('closeTokenModalBtn').addEventListener('click', () => document.getElementById('tokenModal').classList.remove('open'));
+  document.getElementById('saveTokenBtn').addEventListener('click', () => {
+    const t = document.getElementById('tokenInput').value.trim(), u = document.getElementById('workerUrlInput').value.trim().replace(/\/+$/, '');
+    if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY);
+    if (u) localStorage.setItem(WORKER_URL_KEY, u);
+    updateTokenIndicator(); document.getElementById('tokenModal').classList.remove('open'); showStatus('AI-indstillinger er gemt lokalt.');
+  });
+  document.getElementById('clearTokenBtn').addEventListener('click', () => { localStorage.removeItem(TOKEN_KEY); updateTokenIndicator(); document.getElementById('tokenModal').classList.remove('open'); showStatus('AI-adgangskode er fjernet.'); });
+
+  document.querySelectorAll('.lab-tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    const isAttia = btn.dataset.tab === 'attia';
+    document.getElementById('dashboardSection').style.display = isAttia ? 'none' : 'block';
+    document.getElementById('attiaSection').style.display = isAttia ? 'block' : 'none';
+    document.getElementById('tabBtnPandonia').classList.toggle('active', !isAttia);
+    document.getElementById('tabBtnAttia').classList.toggle('active', isAttia);
+  }));
+  document.getElementById('toggleImportBtn').addEventListener('click', () => document.getElementById('importDrawer').classList.add('open'));
+  document.getElementById('closeImportBtn').addEventListener('click', () => document.getElementById('importDrawer').classList.remove('open'));
+  document.getElementById('toggleDatasetsBtn').addEventListener('click', () => document.getElementById('datasetsDrawer').classList.toggle('open'));
+  document.getElementById('closeDatasetsBtn').addEventListener('click', () => document.getElementById('datasetsDrawer').classList.remove('open'));
+  document.getElementById('quickRandomDemoBtn').addEventListener('click', loadRandomDemoDataset);
+  document.getElementById('demoBtn').addEventListener('click', (e) => { e.stopPropagation(); loadRandomDemoDataset(); });
+  document.getElementById('resetViewBtn').addEventListener('click', () => activateDataset(null));
+  document.getElementById('deleteAllDatasetsBtn').addEventListener('click', () => { if (confirm('Slet alle gemte datasæt?')) { window.savedDatasets = []; persistSavedDatasets(); activateDataset(null); } });
+  document.getElementById('datasetSelect').addEventListener('change', (e) => activateDataset(e.target.value || null));
+  document.getElementById('emptyActionSelect').addEventListener('change', (e) => { const v = e.target.value; e.target.value = ''; if (v === 'action:import') document.getElementById('importDrawer').classList.add('open'); else if (v === 'action:demo') loadRandomDemoDataset(); else if (v.startsWith('ds:')) activateDataset(v.slice(3)); });
+
+  const dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('fileInput');
+  document.getElementById('browseBtn').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+  dropzone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => { handleFiles(e.target.files); fileInput.value = ''; });
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
+
+  document.getElementById('parsePasteBtn').addEventListener('click', () => {
+    const raw = document.getElementById('pasteArea').value.trim(); if (!raw) return;
+    const mapped = mapRowsToRecords(Papa.parse(raw, { header: true, skipEmptyLines: true }).data, new Date().toISOString().slice(0, 10));
+    if (!mapped.length) { showStatus('Kunne ikke tolke tabellen.'); return; }
+    document.getElementById('pasteArea').value = ''; document.getElementById('importDrawer').classList.remove('open');
+    saveOrMergeDataset(`Indsatte data (${formatDateDa(new Date().toISOString().slice(0, 10))})`, mapped);
+  });
+  document.getElementById('downloadTemplateBtn').addEventListener('click', () => {
+    const csv = 'Biomarker,02/07/26,19/08/26,Unit,Optimal range,Reference range\nGLU,4.55,4.33,mmol/L,4.16-5.0,4.16-6.3\nHbA1c,34,32,mmol/mol,20-31,20-44\nVitD,122,138,nmol/L,75-150,50-150';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'rechargelife-lab-skabelon.csv'; a.click();
+  });
+  document.getElementById('editDataBtn').addEventListener('click', () => { if (!allRecords.length) return; const ds = window.savedDatasets.find(d => d.id === activeDatasetId); openReviewTable(allRecords, activeDatasetId, ds ? ds.name : 'Aktuelt datasæt'); });
+  document.getElementById('exportCsvBtn').addEventListener('click', () => {
+    if (!allRecords.length) return;
+    const lines = ['Biomarker,Dato,Værdi,Enhed,Optimal,Reference'];
+    allRecords.forEach(r => lines.push(`${r.code},${r.date},${r.value},${r.unit},${r.optMin ?? ''}-${r.optMax ?? ''},${r.refMin ?? ''}-${r.refMax ?? ''}`));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = 'rechargelife-bloddata.csv'; a.click();
+  });
+  document.getElementById('toggleAllDetailsBtn').addEventListener('click', () => {
+    const blocks = [...document.querySelectorAll('#markersContainer .area-details')];
+    const allOpen = blocks.every(b => b.classList.contains('open'));
+    blocks.forEach(b => { b.classList.toggle('open', !allOpen); const ax = b.dataset.detailsAxis; if (!allOpen) expandedAxes.add(ax); else expandedAxes.delete(ax); });
+    document.getElementById('toggleAllDetailsBtn').textContent = allOpen ? 'Fold alle ud' : 'Fold alle ind';
+  });
+  document.getElementById('dateSelect').addEventListener('change', renderDashboard);
+  document.getElementById('attiaDateSelect').addEventListener('change', (e) => { document.getElementById('dateSelect').value = e.target.value; renderDashboard(); });
+  document.getElementById('attiaResyncBtn').addEventListener('click', renderDashboard);
+  document.getElementById('searchInput').addEventListener('input', renderDashboard);
+  document.getElementById('onlyNonOptimal').addEventListener('change', renderDashboard);
+  document.getElementById('trendMarkerSelect').addEventListener('change', (e) => renderTrendChart(e.target.value));
+
+  // OPSTART
+  updateTokenIndicator();
+  const initialProfile = getProfile();
+  applyProfileToInputs(initialProfile);
+  updateProfileBanner(initialProfile);
+  loadSavedDatasetsFromStorage();
+  if (window.savedDatasets.length > 0) activateDataset(window.savedDatasets[0].id); else renderDashboard();
+  if (!hasAnyProfileData(initialProfile) && !initialProfile.dismissedOnboarding) setTimeout(openProfileModal, 250);
+</script>
+</body>
+</html>

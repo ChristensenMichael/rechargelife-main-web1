@@ -1,0 +1,1075 @@
+{
+  "version": "1.0.0",
+  "locale": "da-DK",
+  "categories": {
+    "cardiovascular": {
+      "id": "cardiovascular",
+      "name_da": "Hjerte-kar & lipider",
+      "description_da": "Kolesterolfraktioner, triglycerider og risikomarkører for kredsløbet.",
+      "color": "#013F58"
+    },
+    "metabolic": {
+      "id": "metabolic",
+      "name_da": "Metabolisk & blodsukker",
+      "description_da": "Insulinfølsomhed, langtidsblodsukker og energiomsætning.",
+      "color": "#2A6B84"
+    },
+    "inflammation": {
+      "id": "inflammation",
+      "name_da": "Inflammation & immunrespons",
+      "description_da": "Lavgradig systemisk inflammation og cellulær belastning.",
+      "color": "#94857B"
+    },
+    "vitamins_minerals": {
+      "id": "vitamins_minerals",
+      "name_da": "Vitaminer & mineraler",
+      "description_da": "Mikronæringsstoffer og jerndepoter til ilttransport og energi.",
+      "color": "#4E7A8E"
+    },
+    "thyroid": {
+      "id": "thyroid",
+      "name_da": "Stofskifte (thyroidea)",
+      "description_da": "Skjoldbruskkirtlens regulering af forbrænding og energiniveau.",
+      "color": "#6B5E55"
+    },
+    "liver_kidney": {
+      "id": "liver_kidney",
+      "name_da": "Lever & nyrer",
+      "description_da": "Afgiftning, enzymstatus og filtreringskapacitet.",
+      "color": "#3C5A6A"
+    },
+    "hormones_recovery": {
+      "id": "hormones_recovery",
+      "name_da": "Hormoner & restitution",
+      "description_da": "Anabol/katabol balance, stressrespons og iltbærende kapacitet.",
+      "color": "#151F28"
+    }
+  },
+  "markers": {
+    "ldl_c": {
+      "id": "ldl_c",
+      "name_da": "LDL-kolesterol",
+      "aliases": [
+        "p-kolesterol ldl",
+        "ldl",
+        "ldl-c",
+        "kolesterol ldl",
+        "ldl cholesterol"
+      ],
+      "categories": [
+        "cardiovascular"
+      ],
+      "primary_unit": "mmol/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 0.02586
+        }
+      },
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 3.0
+      },
+      "optimal_ref": {
+        "min": 1.0,
+        "max": 2.6
+      },
+      "polarity": "lower_better",
+      "weight": 1.2,
+      "short_note_da": "Transporterer kolesterol i blodbanen; vurderes bedst sammen med ApoB og TG/HDL."
+    },
+    "hdl_c": {
+      "id": "hdl_c",
+      "name_da": "HDL-kolesterol",
+      "aliases": [
+        "p-kolesterol hdl",
+        "hdl",
+        "hdl-c",
+        "kolesterol hdl",
+        "hdl cholesterol"
+      ],
+      "categories": [
+        "cardiovascular",
+        "metabolic"
+      ],
+      "primary_unit": "mmol/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 0.02586
+        }
+      },
+      "clinical_ref": {
+        "min": 1.0,
+        "max": 3.5
+      },
+      "optimal_ref": {
+        "min": 1.4,
+        "max": 2.6
+      },
+      "polarity": "higher_better",
+      "weight": 1.0,
+      "short_note_da": "Bidrager til omvendt kolesteroltransport og afspejler ofte god metabolisk sundhed."
+    },
+    "triglycerides": {
+      "id": "triglycerides",
+      "name_da": "Triglycerider",
+      "aliases": [
+        "p-triglycerid",
+        "triglycerid",
+        "triglycerides",
+        "tg",
+        "p-triglycerider"
+      ],
+      "categories": [
+        "cardiovascular",
+        "metabolic"
+      ],
+      "primary_unit": "mmol/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 0.01129
+        }
+      },
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 2.0
+      },
+      "optimal_ref": {
+        "min": 0.4,
+        "max": 1.0
+      },
+      "polarity": "lower_better",
+      "weight": 1.2,
+      "short_note_da": "Blodfedtstoffer som reagerer hurtigt på kulhydratindtag, alkohol og fysisk aktivitet."
+    },
+    "total_cholesterol": {
+      "id": "total_cholesterol",
+      "name_da": "Total kolesterol",
+      "aliases": [
+        "p-kolesterol",
+        "kolesterol",
+        "total cholesterol",
+        "kolesterol total"
+      ],
+      "categories": [
+        "cardiovascular"
+      ],
+      "primary_unit": "mmol/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 0.02586
+        }
+      },
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 5.0
+      },
+      "optimal_ref": {
+        "min": 3.5,
+        "max": 5.2
+      },
+      "polarity": "range",
+      "weight": 0.7,
+      "short_note_da": "Samlet kolesterol; bør altid tolkes ud fra underfraktionerne."
+    },
+    "apob": {
+      "id": "apob",
+      "name_da": "ApoB (Apolipoprotein B)",
+      "aliases": [
+        "p-apolipoprotein b",
+        "apolipoprotein b",
+        "apo b",
+        "apob"
+      ],
+      "categories": [
+        "cardiovascular"
+      ],
+      "primary_unit": "g/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 0.01
+        }
+      },
+      "clinical_ref": {
+        "min": 0.5,
+        "max": 1.3
+      },
+      "optimal_ref": {
+        "min": 0.5,
+        "max": 0.85
+      },
+      "polarity": "lower_better",
+      "weight": 1.5,
+      "short_note_da": "Direkte mål for antallet af aterogene partikler i blodet."
+    },
+    "lp_a": {
+      "id": "lp_a",
+      "name_da": "Lipoprotein(a)",
+      "aliases": [
+        "p-lipoprotein(a)",
+        "lipoprotein a",
+        "lp(a)",
+        "lpa"
+      ],
+      "categories": [
+        "cardiovascular"
+      ],
+      "primary_unit": "nmol/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 2.4
+        }
+      },
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 75.0
+      },
+      "optimal_ref": {
+        "min": 0.0,
+        "max": 50.0
+      },
+      "polarity": "lower_better",
+      "weight": 1.1,
+      "short_note_da": "Overvejende genetisk bestemt kolesterolpartikel."
+    },
+    "hba1c": {
+      "id": "hba1c",
+      "name_da": "HbA1c (Langtidsblodsukker)",
+      "aliases": [
+        "hb(b)-hæmoglobin a1c",
+        "hæmoglobin a1c",
+        "hb a1c",
+        "hba1c",
+        "langtidsblodsukker"
+      ],
+      "categories": [
+        "metabolic"
+      ],
+      "primary_unit": "mmol/mol",
+      "conversions": {
+        "%": {
+          "type": "linear",
+          "factor": 10.929,
+          "offset": -23.5
+        }
+      },
+      "clinical_ref": {
+        "min": 20.0,
+        "max": 48.0
+      },
+      "optimal_ref": {
+        "min": 28.0,
+        "max": 35.0
+      },
+      "polarity": "lower_better",
+      "weight": 1.4,
+      "short_note_da": "Afspejler gennemsnitligt blodsukker over de seneste 8–12 uger."
+    },
+    "fasting_glucose": {
+      "id": "fasting_glucose",
+      "name_da": "Fastende glukose",
+      "aliases": [
+        "p-glukose",
+        "glukose",
+        "fastende blodsukker",
+        "blodsukker",
+        "glucose"
+      ],
+      "categories": [
+        "metabolic"
+      ],
+      "primary_unit": "mmol/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 0.0555
+        }
+      },
+      "clinical_ref": {
+        "min": 4.2,
+        "max": 6.1
+      },
+      "optimal_ref": {
+        "min": 4.2,
+        "max": 5.2
+      },
+      "polarity": "range",
+      "weight": 1.1,
+      "short_note_da": "Øjebliksbillede af blodsukkeret i fastende tilstand."
+    },
+    "fasting_insulin": {
+      "id": "fasting_insulin",
+      "name_da": "Fastende insulin",
+      "aliases": [
+        "p-insulin",
+        "insulin",
+        "fastende insulin",
+        "s-insulin"
+      ],
+      "categories": [
+        "metabolic"
+      ],
+      "primary_unit": "pmol/L",
+      "conversions": {
+        "miu/l": {
+          "type": "multiply",
+          "factor": 6.945
+        },
+        "uiu/ml": {
+          "type": "multiply",
+          "factor": 6.945
+        },
+        "µiu/ml": {
+          "type": "multiply",
+          "factor": 6.945
+        },
+        "mu/l": {
+          "type": "multiply",
+          "factor": 6.945
+        }
+      },
+      "clinical_ref": {
+        "min": 18.0,
+        "max": 173.0
+      },
+      "optimal_ref": {
+        "min": 18.0,
+        "max": 45.0
+      },
+      "polarity": "lower_better",
+      "weight": 1.4,
+      "short_note_da": "Tidlig og følsom markør for insulinfølsomhed."
+    },
+    "hs_crp": {
+      "id": "hs_crp",
+      "name_da": "hs-CRP (Højsensitiv CRP)",
+      "aliases": [
+        "p-c-reaktivt protein",
+        "crp",
+        "hs-crp",
+        "hscrp",
+        "c-reaktivt protein"
+      ],
+      "categories": [
+        "inflammation",
+        "cardiovascular"
+      ],
+      "primary_unit": "mg/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 10.0
+        }
+      },
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 5.0
+      },
+      "optimal_ref": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "polarity": "lower_better",
+      "weight": 1.5,
+      "short_note_da": "Markør for systemisk inflammation; kan stige midlertidigt ved infektion eller hård træning."
+    },
+    "vitamin_d": {
+      "id": "vitamin_d",
+      "name_da": "Vitamin D (25-OH)",
+      "aliases": [
+        "p-25-hydroxy-vitamin d",
+        "vitamin d",
+        "d-vitamin",
+        "25-oh vitamin d",
+        "d3"
+      ],
+      "categories": [
+        "vitamins_minerals",
+        "inflammation"
+      ],
+      "primary_unit": "nmol/L",
+      "conversions": {
+        "ng/ml": {
+          "type": "multiply",
+          "factor": 2.496
+        },
+        "ug/l": {
+          "type": "multiply",
+          "factor": 2.496
+        },
+        "µg/l": {
+          "type": "multiply",
+          "factor": 2.496
+        }
+      },
+      "clinical_ref": {
+        "min": 50.0,
+        "max": 160.0
+      },
+      "optimal_ref": {
+        "min": 90.0,
+        "max": 140.0
+      },
+      "polarity": "range",
+      "weight": 1.3,
+      "short_note_da": "Central for immunforsvar, knogler, muskelfunktion og restitution."
+    },
+    "vitamin_b12": {
+      "id": "vitamin_b12",
+      "name_da": "Vitamin B12",
+      "aliases": [
+        "p-cobalamin",
+        "cobalamin",
+        "b12",
+        "vitamin b12",
+        "b12-vitamin"
+      ],
+      "categories": [
+        "vitamins_minerals"
+      ],
+      "primary_unit": "pmol/L",
+      "conversions": {
+        "pg/ml": {
+          "type": "multiply",
+          "factor": 0.7378
+        },
+        "ng/l": {
+          "type": "multiply",
+          "factor": 0.7378
+        }
+      },
+      "clinical_ref": {
+        "min": 200.0,
+        "max": 600.0
+      },
+      "optimal_ref": {
+        "min": 350.0,
+        "max": 650.0
+      },
+      "polarity": "range",
+      "weight": 1.0,
+      "short_note_da": "Vigtig for nervesystem, bloddannelse og cellulær energi."
+    },
+    "folate": {
+      "id": "folate",
+      "name_da": "Folat (Vitamin B9)",
+      "aliases": [
+        "p-folat",
+        "folat",
+        "folsyre",
+        "folate",
+        "vitamin b9"
+      ],
+      "categories": [
+        "vitamins_minerals"
+      ],
+      "primary_unit": "nmol/L",
+      "conversions": {
+        "ng/ml": {
+          "type": "multiply",
+          "factor": 2.266
+        },
+        "ug/l": {
+          "type": "multiply",
+          "factor": 2.266
+        }
+      },
+      "clinical_ref": {
+        "min": 9.0,
+        "max": 45.0
+      },
+      "optimal_ref": {
+        "min": 18.0,
+        "max": 40.0
+      },
+      "polarity": "range",
+      "weight": 0.9,
+      "short_note_da": "Arbejder tæt sammen med B12 i celledeling og methylering."
+    },
+    "ferritin": {
+      "id": "ferritin",
+      "name_da": "Ferritin (Jerndepot)",
+      "aliases": [
+        "p-ferritin",
+        "ferritin",
+        "s-ferritin"
+      ],
+      "categories": [
+        "vitamins_minerals",
+        "inflammation"
+      ],
+      "primary_unit": "µg/L",
+      "conversions": {
+        "ng/ml": {
+          "type": "multiply",
+          "factor": 1.0
+        },
+        "ug/l": {
+          "type": "multiply",
+          "factor": 1.0
+        }
+      },
+      "clinical_ref": {
+        "min": 20.0,
+        "max": 300.0
+      },
+      "optimal_ref": {
+        "min": 50.0,
+        "max": 150.0
+      },
+      "polarity": "range",
+      "weight": 1.2,
+      "short_note_da": "Afspejler kroppens jerndepot, men kan også stige ved inflammation."
+    },
+    "magnesium": {
+      "id": "magnesium",
+      "name_da": "Magnesium",
+      "aliases": [
+        "p-magnesium",
+        "magnesium",
+        "s-magnesium"
+      ],
+      "categories": [
+        "vitamins_minerals"
+      ],
+      "primary_unit": "mmol/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 0.4114
+        }
+      },
+      "clinical_ref": {
+        "min": 0.71,
+        "max": 0.94
+      },
+      "optimal_ref": {
+        "min": 0.82,
+        "max": 0.94
+      },
+      "polarity": "range",
+      "weight": 0.9,
+      "short_note_da": "Indgår i over 300 enzymprocesser inkl. muskel- og nervefunktion."
+    },
+    "tsh": {
+      "id": "tsh",
+      "name_da": "TSH (Thyrotropin)",
+      "aliases": [
+        "p-thyrotropin",
+        "thyrotropin",
+        "tsh",
+        "p-tsh"
+      ],
+      "categories": [
+        "thyroid"
+      ],
+      "primary_unit": "mIU/L",
+      "conversions": {
+        "miu/l": {
+          "type": "multiply",
+          "factor": 1.0
+        },
+        "uiu/ml": {
+          "type": "multiply",
+          "factor": 1.0
+        },
+        "×10⁻³ int.enh./l": {
+          "type": "multiply",
+          "factor": 1.0
+        }
+      },
+      "clinical_ref": {
+        "min": 0.4,
+        "max": 4.0
+      },
+      "optimal_ref": {
+        "min": 0.8,
+        "max": 2.2
+      },
+      "polarity": "range",
+      "weight": 1.3,
+      "short_note_da": "Hypofysens styresignal til skjoldbruskkirtlen."
+    },
+    "free_t3": {
+      "id": "free_t3",
+      "name_da": "Frit T3",
+      "aliases": [
+        "p-triiodthyronin frit",
+        "frit t3",
+        "ft3",
+        "free t3",
+        "t3 frit"
+      ],
+      "categories": [
+        "thyroid"
+      ],
+      "primary_unit": "pmol/L",
+      "conversions": {
+        "pg/ml": {
+          "type": "multiply",
+          "factor": 1.536
+        }
+      },
+      "clinical_ref": {
+        "min": 3.5,
+        "max": 6.5
+      },
+      "optimal_ref": {
+        "min": 4.5,
+        "max": 6.0
+      },
+      "polarity": "range",
+      "weight": 1.1,
+      "short_note_da": "Det biologisk aktive stofskiftehormon i cellerne."
+    },
+    "free_t4": {
+      "id": "free_t4",
+      "name_da": "Frit T4",
+      "aliases": [
+        "p-thyroxin frit",
+        "frit t4",
+        "ft4",
+        "free t4",
+        "t4 frit"
+      ],
+      "categories": [
+        "thyroid"
+      ],
+      "primary_unit": "pmol/L",
+      "conversions": {
+        "ng/dl": {
+          "type": "multiply",
+          "factor": 12.87
+        }
+      },
+      "clinical_ref": {
+        "min": 12.0,
+        "max": 22.0
+      },
+      "optimal_ref": {
+        "min": 14.0,
+        "max": 20.0
+      },
+      "polarity": "range",
+      "weight": 1.0,
+      "short_note_da": "Forstadiehormon som omdannes til aktivt T3 i vævene."
+    },
+    "alat": {
+      "id": "alat",
+      "name_da": "ALAT (Leverenzym)",
+      "aliases": [
+        "p-alanintransaminase",
+        "alat",
+        "alt",
+        "p-alat"
+      ],
+      "categories": [
+        "liver_kidney"
+      ],
+      "primary_unit": "U/L",
+      "conversions": {},
+      "clinical_ref": {
+        "min": 10.0,
+        "max": 70.0
+      },
+      "optimal_ref": {
+        "min": 10.0,
+        "max": 30.0
+      },
+      "polarity": "lower_better",
+      "weight": 1.2,
+      "short_note_da": "Følsom markør for leverens belastning og metaboliske tilstand."
+    },
+    "asat": {
+      "id": "asat",
+      "name_da": "ASAT",
+      "aliases": [
+        "p-aspartattransaminase",
+        "asat",
+        "ast",
+        "p-asat"
+      ],
+      "categories": [
+        "liver_kidney"
+      ],
+      "primary_unit": "U/L",
+      "conversions": {},
+      "clinical_ref": {
+        "min": 15.0,
+        "max": 45.0
+      },
+      "optimal_ref": {
+        "min": 15.0,
+        "max": 30.0
+      },
+      "polarity": "lower_better",
+      "weight": 0.9,
+      "short_note_da": "Findes i både lever og muskulatur; kan stige efter hård fysisk træning."
+    },
+    "ggt": {
+      "id": "ggt",
+      "name_da": "GGT (Gamma-GT)",
+      "aliases": [
+        "p-gamma-glutamyltransferase",
+        "ggt",
+        "gamma-gt",
+        "p-ggt"
+      ],
+      "categories": [
+        "liver_kidney"
+      ],
+      "primary_unit": "U/L",
+      "conversions": {},
+      "clinical_ref": {
+        "min": 10.0,
+        "max": 80.0
+      },
+      "optimal_ref": {
+        "min": 10.0,
+        "max": 28.0
+      },
+      "polarity": "lower_better",
+      "weight": 1.1,
+      "short_note_da": "Enzym forbundet med leverfunktion, alkoholbelastning og oxidativt stress."
+    },
+    "creatinine": {
+      "id": "creatinine",
+      "name_da": "Kreatinin",
+      "aliases": [
+        "p-kreatinin",
+        "kreatinin",
+        "creatinine"
+      ],
+      "categories": [
+        "liver_kidney"
+      ],
+      "primary_unit": "µmol/L",
+      "conversions": {
+        "mg/dl": {
+          "type": "multiply",
+          "factor": 88.4
+        },
+        "umol/l": {
+          "type": "multiply",
+          "factor": 1.0
+        }
+      },
+      "clinical_ref": {
+        "min": 60.0,
+        "max": 105.0
+      },
+      "optimal_ref": {
+        "min": 65.0,
+        "max": 95.0
+      },
+      "polarity": "range",
+      "weight": 1.0,
+      "short_note_da": "Påvirkes af både nyrefunktion, muskelmasse og kreatintilskud."
+    },
+    "egfr": {
+      "id": "egfr",
+      "name_da": "eGFR (Nyrefiltration)",
+      "aliases": [
+        "egfr",
+        "gfr",
+        "nyrefunktion",
+        "egfr / 1,73m2"
+      ],
+      "categories": [
+        "liver_kidney"
+      ],
+      "primary_unit": "mL/min",
+      "conversions": {},
+      "clinical_ref": {
+        "min": 60.0,
+        "max": 140.0
+      },
+      "optimal_ref": {
+        "min": 85.0,
+        "max": 130.0
+      },
+      "polarity": "higher_better",
+      "weight": 1.2,
+      "short_note_da": "Estimeret filtreringshastighed i nyrerne."
+    },
+    "hemoglobin": {
+      "id": "hemoglobin",
+      "name_da": "Hæmoglobin (Blodprocent)",
+      "aliases": [
+        "b-hæmoglobin",
+        "hæmoglobin",
+        "hemoglobin",
+        "hb",
+        "blodprocent"
+      ],
+      "categories": [
+        "hormones_recovery",
+        "vitamins_minerals"
+      ],
+      "primary_unit": "mmol/L",
+      "conversions": {
+        "g/dl": {
+          "type": "multiply",
+          "factor": 0.6206
+        },
+        "g/l": {
+          "type": "multiply",
+          "factor": 0.06206
+        }
+      },
+      "clinical_ref": {
+        "min": 8.3,
+        "max": 10.5
+      },
+      "optimal_ref": {
+        "min": 8.8,
+        "max": 10.2
+      },
+      "polarity": "range",
+      "weight": 1.1,
+      "short_note_da": "Afgørende for blodets ilttransporterende kapacitet."
+    },
+    "cortisol": {
+      "id": "cortisol",
+      "name_da": "Kortisol (Morgen)",
+      "aliases": [
+        "p-kortisol",
+        "kortisol",
+        "cortisol",
+        "s-kortisol"
+      ],
+      "categories": [
+        "hormones_recovery"
+      ],
+      "primary_unit": "nmol/L",
+      "conversions": {
+        "ug/dl": {
+          "type": "multiply",
+          "factor": 27.59
+        },
+        "µg/dl": {
+          "type": "multiply",
+          "factor": 27.59
+        }
+      },
+      "clinical_ref": {
+        "min": 133.0,
+        "max": 537.0
+      },
+      "optimal_ref": {
+        "min": 250.0,
+        "max": 450.0
+      },
+      "polarity": "range",
+      "weight": 1.0,
+      "short_note_da": "Døgnrytmestyret stress- og vågenhedshormon; skal måles om morgenen."
+    },
+    "testosterone_total": {
+      "id": "testosterone_total",
+      "name_da": "Testosteron (Total)",
+      "aliases": [
+        "p-testosteron",
+        "testosteron",
+        "total testosteron",
+        "testosterone"
+      ],
+      "categories": [
+        "hormones_recovery"
+      ],
+      "primary_unit": "nmol/L",
+      "conversions": {
+        "ng/dl": {
+          "type": "multiply",
+          "factor": 0.03467
+        },
+        "ng/ml": {
+          "type": "multiply",
+          "factor": 3.467
+        }
+      },
+      "clinical_ref": {
+        "min": 8.4,
+        "max": 28.8
+      },
+      "optimal_ref": {
+        "min": 15.0,
+        "max": 27.0
+      },
+      "polarity": "range",
+      "weight": 1.2,
+      "short_note_da": "Vigtig for restitution, muskelmasse, knogletæthed og drive."
+    },
+    "shbg": {
+      "id": "shbg",
+      "name_da": "SHBG",
+      "aliases": [
+        "p-shbg",
+        "shbg",
+        "seksualhormonbindende globulin"
+      ],
+      "categories": [
+        "hormones_recovery"
+      ],
+      "primary_unit": "nmol/L",
+      "conversions": {},
+      "clinical_ref": {
+        "min": 13.0,
+        "max": 71.0
+      },
+      "optimal_ref": {
+        "min": 20.0,
+        "max": 50.0
+      },
+      "polarity": "range",
+      "weight": 0.8,
+      "short_note_da": "Binder kønshormoner i blodet og afgør, hvor meget der er frit tilgængeligt."
+    }
+  },
+  "derived_ratios": [
+    {
+      "id": "tg_hdl_ratio",
+      "name_da": "TG / HDL-ratio",
+      "requires": [
+        "triglycerides",
+        "hdl_c"
+      ],
+      "categories": [
+        "cardiovascular",
+        "metabolic"
+      ],
+      "unit": "ratio",
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 1.5
+      },
+      "optimal_ref": {
+        "min": 0.0,
+        "max": 0.85
+      },
+      "polarity": "lower_better",
+      "weight": 1.3,
+      "short_note_da": "Stærk indikator for insulinfølsomhed og LDL-partikelstørrelse (SI-enheder)."
+    },
+    {
+      "id": "homa_ir",
+      "name_da": "HOMA-IR",
+      "requires": [
+        "fasting_glucose",
+        "fasting_insulin"
+      ],
+      "categories": [
+        "metabolic"
+      ],
+      "unit": "indeks",
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 2.5
+      },
+      "optimal_ref": {
+        "min": 0.5,
+        "max": 1.3
+      },
+      "polarity": "lower_better",
+      "weight": 1.5,
+      "short_note_da": "Beregnet mål for insulinresistens baseret på fastende glukose og insulin."
+    },
+    {
+      "id": "non_hdl_c",
+      "name_da": "Non-HDL kolesterol",
+      "requires": [
+        "total_cholesterol",
+        "hdl_c"
+      ],
+      "categories": [
+        "cardiovascular"
+      ],
+      "unit": "mmol/L",
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 3.8
+      },
+      "optimal_ref": {
+        "min": 0.0,
+        "max": 3.2
+      },
+      "polarity": "lower_better",
+      "weight": 1.1,
+      "short_note_da": "Samlet mængde af potentielt aterogene kolesterolfraktioner."
+    },
+    {
+      "id": "remnant_cholesterol",
+      "name_da": "Remnant-kolesterol",
+      "requires": [
+        "total_cholesterol",
+        "hdl_c",
+        "ldl_c"
+      ],
+      "categories": [
+        "cardiovascular"
+      ],
+      "unit": "mmol/L",
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 0.8
+      },
+      "optimal_ref": {
+        "min": 0.0,
+        "max": 0.5
+      },
+      "polarity": "lower_better",
+      "weight": 1.0,
+      "short_note_da": "Rest-kolesterol (Total - HDL - LDL), tæt koblet til triglycerider."
+    },
+    {
+      "id": "total_hdl_ratio",
+      "name_da": "Total / HDL-ratio",
+      "requires": [
+        "total_cholesterol",
+        "hdl_c"
+      ],
+      "categories": [
+        "cardiovascular"
+      ],
+      "unit": "ratio",
+      "clinical_ref": {
+        "min": 0.0,
+        "max": 4.5
+      },
+      "optimal_ref": {
+        "min": 0.0,
+        "max": 3.5
+      },
+      "polarity": "lower_better",
+      "weight": 0.9,
+      "short_note_da": "Forholdet mellem samlet kolesterol og beskyttende HDL."
+    },
+    {
+      "id": "free_androgen_index",
+      "name_da": "Frit Androgen Indeks (FAI)",
+      "requires": [
+        "testosterone_total",
+        "shbg"
+      ],
+      "categories": [
+        "hormones_recovery"
+      ],
+      "unit": "%",
+      "clinical_ref": {
+        "min": 25.0,
+        "max": 120.0
+      },
+      "optimal_ref": {
+        "min": 40.0,
+        "max": 95.0
+      },
+      "polarity": "range",
+      "weight": 1.0,
+      "short_note_da": "Estimat for frit tilgængeligt testosteron (Testosteron / SHBG × 100)."
+    }
+  ]
+}
