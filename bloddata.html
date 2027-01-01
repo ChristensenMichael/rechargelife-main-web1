@@ -45,23 +45,8 @@
     }
 
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
-      background: var(--sand-light);
-      line-height: 1.5;
-      font-variant-numeric: tabular-nums;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Belleza', 'Playfair Display', Georgia, serif;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      margin: 0;
-    }
-
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); background: var(--sand-light); line-height: 1.5; font-variant-numeric: tabular-nums; }
+    h1, h2, h3 { font-family: 'Belleza', 'Playfair Display', Georgia, serif; font-weight: 400; letter-spacing: 0.01em; margin: 0; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
     /* Header */
@@ -70,14 +55,8 @@
     .brand { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; }
     .brand-title { font-family: 'Belleza', serif; font-size: 1.7rem; letter-spacing: 0.03em; color: var(--white); }
     .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--blue-gray); }
-
     .lab-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .lab-nav a, .lab-nav button.nav-icon-btn {
-      font-family: 'Montserrat', sans-serif; font-size: 0.76rem; font-weight: 600;
-      color: rgba(255, 255, 255, 0.86); text-decoration: none; padding: 7px 12px;
-      border-radius: 999px; border: 1px solid transparent; background: transparent;
-      cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
-    }
+    .lab-nav a, .lab-nav button.nav-icon-btn { font-family: 'Montserrat', sans-serif; font-size: 0.76rem; font-weight: 600; color: rgba(255, 255, 255, 0.86); text-decoration: none; padding: 7px 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px; }
     .lab-nav a:hover, .lab-nav button.nav-icon-btn:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
     .lab-nav a.active { background: rgba(255, 255, 255, 0.2); border-color: rgba(182, 204, 215, 0.55); color: #FFFFFF; }
     .lab-nav a.ext-link { border-color: rgba(182, 204, 215, 0.4); color: #B6CCD7; }
@@ -87,41 +66,23 @@
     main { padding: 20px 0 64px; }
 
     /* Værktøjslinje & bannere */
-    .data-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px 14px; background: rgba(255, 255, 255, 0.84);
-      border: 1px solid rgba(148, 133, 123, 0.24); border-radius: 12px;
-      padding: 10px 14px; margin-bottom: 14px;
-    }
+    .data-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; background: rgba(255, 255, 255, 0.84); border: 1px solid rgba(148, 133, 123, 0.24); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
     .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .toolbar-label { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 
-    .profile-alert-banner {
-      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 12px; background: var(--white); border: 1.5px solid var(--petrol);
-      border-left: 5px solid var(--petrol); border-radius: 12px; padding: 12px 16px;
-      margin-bottom: 14px; box-shadow: var(--shadow);
-    }
+    .profile-alert-banner { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--white); border: 1.5px solid var(--petrol); border-left: 5px solid var(--petrol); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .profile-alert-banner.visible { display: flex; }
     .profile-alert-text { font-size: 0.86rem; color: var(--ink); }
     .profile-alert-text strong { color: var(--petrol); }
 
-    /* Cards */
-    .card {
-      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
-      border: 1px solid rgba(148, 133, 123, 0.22); padding: 24px; margin-bottom: 22px;
-    }
+    /* Cards & Buttons */
+    .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(148, 133, 123, 0.22); padding: 24px; margin-bottom: 22px; }
     .section-title { font-size: 1.55rem; color: var(--petrol); margin-bottom: 6px; }
     .section-desc { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
-
-    /* Buttons */
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn {
-      font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600;
-      padding: 8px 14px; border-radius: 999px; border: 1px solid transparent;
-      cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
-    }
+    .btn { font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px; }
     .btn-sm { font-size: 0.74rem; padding: 6px 11px; }
+    .btn-xs { font-size: 0.68rem; padding: 3px 9px; }
     .btn-primary { background: var(--petrol); color: var(--white); }
     .btn-primary:hover { background: var(--petrol-dark); }
     .btn-secondary { background: var(--white); color: var(--petrol); border-color: rgba(1, 63, 88, 0.45); }
@@ -132,25 +93,13 @@
     .btn-ghost:hover { color: var(--petrol); border-color: var(--petrol); background: var(--petrol-soft); }
     .btn-danger { background: var(--status-out-bg); color: var(--status-out); border-color: rgba(158, 71, 66, 0.35); }
     .btn-danger:hover { background: var(--status-out); color: var(--white); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    #statusBar {
-      display: none; margin-bottom: 14px; padding: 10px 14px; border-radius: 10px;
-      background: var(--blue-gray-soft); border-left: 4px solid var(--petrol);
-      font-size: 0.86rem; color: var(--ink);
-    }
+    #statusBar { display: none; margin-bottom: 14px; padding: 10px 14px; border-radius: 10px; background: var(--blue-gray-soft); border-left: 4px solid var(--petrol); font-size: 0.86rem; color: var(--ink); }
 
     /* Modals */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 30, 0.62);
-      backdrop-filter: blur(3px); z-index: 1400; align-items: center; justify-content: center; padding: 18px;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 30, 0.62); backdrop-filter: blur(3px); z-index: 1400; align-items: center; justify-content: center; padding: 18px; }
     .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: #FAF9F6; border: 1px solid rgba(148, 133, 123, 0.35); border-radius: 18px;
-      box-shadow: 0 22px 54px rgba(1, 31, 46, 0.34); width: 100%; max-width: 780px;
-      max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column;
-    }
+    .modal-box { background: #FAF9F6; border: 1px solid rgba(148, 133, 123, 0.35); border-radius: 18px; box-shadow: 0 22px 54px rgba(1, 31, 46, 0.34); width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; }
     .modal-box.narrow { max-width: 560px; }
     .modal-header { background: var(--petrol); color: var(--white); padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .modal-header h3 { font-size: 1.35rem; color: var(--white); }
@@ -164,12 +113,7 @@
     .dropzone strong { display: block; font-size: 0.94rem; color: var(--petrol); margin-bottom: 4px; }
     .dropzone small { color: var(--muted); font-size: 0.78rem; display: block; margin-bottom: 12px; }
 
-    .ai-badge {
-      display: inline-flex; align-items: center; gap: 6px; font-family: 'Montserrat', sans-serif;
-      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      background: var(--status-opt-bg); color: var(--status-opt); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
-    }
-
+    .ai-badge { display: inline-flex; align-items: center; gap: 6px; font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: var(--status-opt-bg); color: var(--status-opt); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
     .paste-box { display: flex; flex-direction: column; gap: 8px; background: var(--white); border: 1px solid var(--sand); border-radius: 12px; padding: 14px; }
     .paste-box label { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     .paste-box textarea { width: 100%; min-height: 82px; border: 1px solid rgba(148, 133, 123, 0.38); border-radius: 8px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; resize: vertical; background: var(--sand-light); color: var(--ink); }
@@ -232,21 +176,24 @@
     .kpi-card.ref .kpi-value { color: var(--status-ref); }
     .kpi-card.out .kpi-value { color: var(--status-out); }
 
-    /* Personlig profil & visualisering */
+    /* Personlig profil & kosttilskud */
     #longevityCard { border-top: 4px solid var(--petrol); }
     .longevity-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-
-    .profile-form-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-      margin-bottom: 18px; background: var(--sand-light); padding: 14px;
-      border-radius: 12px; border: 1px solid rgba(148, 133, 123, 0.25);
-    }
+    .profile-form-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; background: var(--sand-light); padding: 14px; border-radius: 12px; border: 1px solid rgba(148, 133, 123, 0.25); }
     @media (max-width: 820px) { .profile-form-grid { grid-template-columns: repeat(2, 1fr); } }
-
     .pf-field { display: flex; flex-direction: column; gap: 4px; }
     .pf-field label { font-family: 'Montserrat', sans-serif; font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
     .pf-field input, .pf-field select { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(1, 63, 88, 0.32); background: var(--white); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none; }
     .pf-field input:focus, .pf-field select:focus { border-color: var(--petrol); box-shadow: 0 0 0 2px rgba(1, 63, 88, 0.12); }
+
+    .supplements-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+      background: rgba(1, 63, 88, 0.05); border: 1px solid rgba(1, 63, 88, 0.18);
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; font-size: 0.82rem;
+    }
+    .supplements-bar-title { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--petrol); }
+    .supp-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; color: var(--ink); }
+    .supp-check input { accent-color: var(--petrol); width: 15px; height: 15px; }
 
     .longevity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
     @media (max-width: 860px) { .longevity-grid { grid-template-columns: 1fr; } }
@@ -281,14 +228,7 @@
     .pg-foot { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); margin-top: 3px; }
 
     /* Optimeringsguide */
-    .opt-guide-box {
-      margin-top: 18px;
-      background: linear-gradient(135deg, rgba(1, 63, 88, 0.04) 0%, rgba(182, 204, 215, 0.22) 100%);
-      border: 1.5px solid rgba(1, 63, 88, 0.28);
-      border-left: 5px solid var(--petrol);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
+    .opt-guide-box { margin-top: 18px; background: linear-gradient(135deg, rgba(1, 63, 88, 0.04) 0%, rgba(182, 204, 215, 0.22) 100%); border: 1.5px solid rgba(1, 63, 88, 0.28); border-left: 5px solid var(--petrol); border-radius: 12px; padding: 18px 20px; }
     .opt-guide-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .opt-guide-head h3 { font-size: 1.28rem; color: var(--petrol); }
     .opt-guide-lead { font-size: 0.9rem; color: var(--ink); margin: 0 0 14px; line-height: 1.55; }
@@ -312,11 +252,9 @@
     .analysis-box.trend { border-top: 3px solid var(--petrol); }
     .analysis-box h3 { font-size: 1.12rem; color: var(--petrol); margin-bottom: 8px; }
     .analysis-list { margin: 0; padding-left: 18px; font-size: 0.84rem; color: var(--ink); display: flex; flex-direction: column; gap: 6px; }
-
     .derived-ratios-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .ratio-pill-card { background: var(--white); border: 1px solid rgba(148, 133, 123, 0.3); border-radius: 10px; padding: 8px 12px; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; }
     .ratio-pill-card strong { color: var(--petrol); }
-
     .ai-synthesis-box { display: none; margin-top: 16px; background: linear-gradient(135deg, rgba(1, 63, 88, 0.05) 0%, rgba(182, 204, 215, 0.2) 100%); border: 1.5px solid rgba(1, 63, 88, 0.28); border-radius: 12px; padding: 18px 20px; }
     .ai-synthesis-box.visible { display: block; }
     .ai-synthesis-box h3 { font-size: 1.25rem; color: var(--petrol); margin-bottom: 6px; }
@@ -364,7 +302,8 @@
 
     .marker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (max-width: 820px) { .marker-grid { grid-template-columns: 1fr; } }
-    .marker-card { background: var(--white); border: 1px solid rgba(148, 133, 123, 0.25); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .marker-card { background: var(--white); border: 1px solid rgba(148, 133, 123, 0.25); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; transition: opacity 0.18s ease; }
+    .marker-card.excluded { opacity: 0.68; border-style: dashed; background: #FAF9F6; }
     .marker-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .marker-name { font-weight: 600; font-size: 0.98rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .marker-code { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--petrol); background: var(--blue-gray-soft); padding: 2px 7px; border-radius: 6px; }
@@ -380,6 +319,9 @@
     .status-chip.opt { background: var(--status-opt-bg); color: var(--status-opt); }
     .status-chip.ref { background: var(--status-ref-bg); color: var(--status-ref); }
     .status-chip.out { background: var(--status-out-bg); color: var(--status-out); }
+    .status-chip.excl { background: var(--sand); color: var(--muted); }
+
+    .marker-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid rgba(148, 133, 123, 0.16); }
 
     .range-wrap { position: relative; padding: 18px 0 4px; }
     .range-track { height: 12px; border-radius: 999px; background: rgba(158, 71, 66, 0.18); border: 1px solid rgba(158, 71, 66, 0.22); position: relative; }
@@ -507,7 +449,7 @@
 <main class="container">
   <div class="profile-alert-banner no-print" id="profileAlertBanner" role="status">
     <div class="profile-alert-text">
-      <strong>Udfyld dine egne basisoplysninger</strong> (køn, alder, højde, talje, hofte samt evt. grebsstyrke, hvilepuls og HRV), så din biologiske alder (PhenoAge), kropsvisualisering og optimeringsguide beregnes ud fra <em>dine</em> tal.
+      <strong>Udfyld dine egne basisoplysninger</strong> (køn, alder, højde, talje, hofte samt evt. kosttilskud som kreatin), så din biologiske alder, score og AI-rådgivning passer præcis til dig.
     </div>
     <div class="btn-row">
       <button type="button" class="btn btn-primary btn-sm" id="bannerOpenProfileBtn">Indtast mine oplysninger</button>
@@ -521,8 +463,9 @@
       <button type="button" class="btn btn-ghost btn-sm" id="toggleDatasetsBtn">Administrér gemte (<span id="savedCountBadge">0</span>/10)</button>
     </div>
     <div class="toolbar-group">
-      <button type="button" class="btn btn-primary btn-sm" id="toggleImportBtn">+ Indlæs data (AI / Fil)</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="quickRandomDemoBtn" title="Generér nyt tilfældigt testdatasæt med normale værdier og enkelte outliers">Nyt testdatasæt</button>
+      <button type="button" class="btn btn-primary btn-sm" id="toggleImportBtn">+ Indlæs fil (AI)</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="openManualEntryBtn">+ Indtast måling</button>
+      <button type="button" class="btn btn-subtle btn-sm" id="quickRandomDemoBtn" title="Generér nyt tilfældigt testdatasæt">Nyt testdatasæt</button>
       <button type="button" class="btn btn-ghost btn-sm" id="resetViewBtn">Nulstil visning</button>
     </div>
   </div>
@@ -531,7 +474,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
       <div>
         <h2 class="section-title" style="font-size:1.25rem;margin-bottom:2px;">Gemte datasæt</h2>
-        <p class="section-desc" style="margin:0;font-size:0.83rem;">Gemmes lokalt i din browser (maks. 10 datasæt). Dine data forlader kun din enhed, hvis du aktivt bruger AI-udtræk eller AI-syntese.</p>
+        <p class="section-desc" style="margin:0;font-size:0.83rem;">Gemmes lokalt i din browser (maks. 10 datasæt).</p>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-danger btn-sm" id="deleteAllDatasetsBtn">Slet alle</button>
@@ -545,7 +488,7 @@
 
   <section class="card" id="reviewCard">
     <h2 class="section-title" id="reviewTitle">Kontrollér aflæste data</h2>
-    <p class="section-desc" id="reviewDesc">Gennemgå de udtrukne tal før de gemmes. Rækker med gul baggrund har lavere sikkerhed i AI-aflæsningen og bør lige tjekkes.</p>
+    <p class="section-desc" id="reviewDesc">Gennemgå de udtrukne tal før de gemmes. Rækker med gul baggrund har lavere sikkerhed i AI-aflæsningen.</p>
     <div class="review-meta-row">
       <label for="reviewDatasetName" class="toolbar-label">Navn på datasæt</label>
       <input type="text" id="reviewDatasetName" placeholder="F.eks. Pandonia december 2026" />
@@ -554,9 +497,7 @@
     <div class="table-scroll">
       <table id="reviewTable">
         <thead>
-          <tr>
-            <th>Kode / navn</th><th>Værdi</th><th>Enhed</th><th>Opt. min</th><th>Opt. max</th><th>Ref. min</th><th>Ref. max</th><th>Dato</th><th>Akse</th><th></th>
-          </tr>
+          <tr><th>Kode / navn</th><th>Værdi</th><th>Enhed</th><th>Opt. min</th><th>Opt. max</th><th>Ref. min</th><th>Ref. max</th><th>Dato</th><th>Akse</th><th></th></tr>
         </thead>
         <tbody></tbody>
       </table>
@@ -587,7 +528,7 @@
             <div class="radar-empty-overlay" id="radarEmptyOverlay">
               <div class="radar-empty-pill">
                 <strong>Mangler bloddata</strong>
-                <span>Upload PDF, billede eller Excel – eller afprøv et tilfældigt testdatasæt.</span>
+                <span>Upload PDF, billede eller Excel – eller indtast en måling.</span>
                 <select id="emptyActionSelect" class="empty-action-select" aria-label="Vælg data eller handling"></select>
               </div>
             </div>
@@ -596,14 +537,11 @@
 
         <div>
           <div class="score-hero">
-            <div class="score-circle empty" id="scoreCircle">
-              <span class="num" id="overallScore">–</span>
-              <span class="lbl">Samlet</span>
-            </div>
+            <div class="score-circle empty" id="scoreCircle"><span class="num" id="overallScore">–</span><span class="lbl">Samlet</span></div>
             <div>
               <h2 class="section-title" style="font-size:1.35rem;" id="overviewDateTitle">Mangler data</h2>
               <div id="overallDeltaRow" style="font-size:0.84rem;margin-top:4px;"></div>
-              <p class="section-desc" style="margin:4px 0 0;" id="overviewSummaryText">Klik på "+ Indlæs data" eller "Nyt testdatasæt" øverst for at komme i gang.</p>
+              <p class="section-desc" style="margin:4px 0 0;" id="overviewSummaryText">Klik på "+ Indlæs fil", "+ Indtast måling" eller "Nyt testdatasæt" øverst.</p>
             </div>
           </div>
           <div class="axis-mini-grid" id="axisMiniGrid"></div>
@@ -621,7 +559,7 @@
       <div class="longevity-header">
         <div>
           <h2 class="section-title">Biologisk Alder &amp; Din Personlige Kropsprofil</h2>
-          <p class="section-desc" style="margin-bottom:0;">Beregnes 100 % lokalt ud fra dine indtastede krops- og restitutionsmål samt dine blodtal.</p>
+          <p class="section-desc" style="margin-bottom:0;">Beregnes 100 % lokalt. Marker kosttilskud herunder, så relevante afvigelser ikke forvrænger din score eller AI-rådgivning.</p>
         </div>
         <div class="btn-row no-print">
           <button type="button" class="btn btn-secondary btn-sm" id="editProfileInlineBtn">Åbn profilguide</button>
@@ -638,6 +576,20 @@
         <div class="pf-field"><label for="profGrip">Grebsstyrke (kg)</label><input type="number" id="profGrip" min="10" max="90" step="1" placeholder="F.eks. 46" /></div>
         <div class="pf-field"><label for="profRhr">Hvilepuls (bpm)</label><input type="number" id="profRhr" min="32" max="110" step="1" placeholder="F.eks. 54" /></div>
         <div class="pf-field"><label for="profHrv">HRV · RMSSD (ms)</label><input type="number" id="profHrv" min="10" max="180" step="1" placeholder="F.eks. 62" /></div>
+      </div>
+
+      <!-- Kosttilskud & kontekst (påvirker score-udeladelse og AI-vægtning) -->
+      <div class="supplements-bar no-print">
+        <span class="supplements-bar-title">Kosttilskud &amp; kontekst:</span>
+        <label class="supp-check" title="Udelader Kreatinin (Crea) fra Waste-score og AI-fokus">
+          <input type="checkbox" id="suppCreatine" /> Kreatintilskud (påvirker Crea)
+        </label>
+        <label class="supp-check" title="Tager højde for træningspåvirket AST og CK i score og AI-rådgivning">
+          <input type="checkbox" id="suppTraining" /> Hård træning &lt;48t før prøve (AST/CK)
+        </label>
+        <label class="supp-check" title="Gør AI opmærksom på mulig biotin-interferens på TSH/fT4/T">
+          <input type="checkbox" id="suppBiotin" /> Højdosis Biotin (TSH/fT4/T)
+        </label>
       </div>
 
       <div class="longevity-grid">
@@ -667,30 +619,12 @@
           <div class="personal-canvas-wrap"><canvas id="personalProfileChart"></canvas></div>
         </div>
         <div class="personal-gauges">
-          <div class="pg-card">
-            <div class="pg-top"><span class="pg-title">Biologisk vs. kronologisk alder</span><span class="pg-val" id="pgAgeVal">–</span></div>
-            <div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgAgeDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Yngre (-10 år)</span><span>0 år</span><span>Ældre (+10 år)</span></div></div>
-          </div>
-          <div class="pg-card">
-            <div class="pg-top"><span class="pg-title">Talje-højde-ratio (WHtR)</span><span class="pg-val" id="pgWhtrVal">–</span></div>
-            <div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgWhtrDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Optimal (&lt;0,50)</span><span>0,55</span><span>Høj (&gt;0,62)</span></div></div>
-          </div>
-          <div class="pg-card">
-            <div class="pg-top"><span class="pg-title">Talje-hofte-ratio (WHR)</span><span class="pg-val" id="pgWhrVal">–</span></div>
-            <div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgWhrDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span id="pgWhrLow">Optimal</span><span>Moderat</span><span id="pgWhrHigh">Forhøjet</span></div></div>
-          </div>
-          <div class="pg-card">
-            <div class="pg-top"><span class="pg-title">Håndgrebsstyrke</span><span class="pg-val" id="pgGripVal">–</span></div>
-            <div class="pg-bar-wrap"><div class="pg-track rev"><div class="pg-dot" id="pgGripDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Lav</span><span>Middel</span><span>Stærk</span></div></div>
-          </div>
-          <div class="pg-card">
-            <div class="pg-top"><span class="pg-title">Hvilepuls (RHR)</span><span class="pg-val" id="pgRhrVal">–</span></div>
-            <div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgRhrDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Stærk (&lt;55)</span><span>65</span><span>Høj (&gt;75)</span></div></div>
-          </div>
-          <div class="pg-card">
-            <div class="pg-top"><span class="pg-title">HRV (RMSSD)</span><span class="pg-val" id="pgHrvVal">–</span></div>
-            <div class="pg-bar-wrap"><div class="pg-track rev"><div class="pg-dot" id="pgHrvDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Lav (&lt;30)</span><span>55</span><span>Høj (&gt;75)</span></div></div>
-          </div>
+          <div class="pg-card"><div class="pg-top"><span class="pg-title">Biologisk vs. kronologisk alder</span><span class="pg-val" id="pgAgeVal">–</span></div><div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgAgeDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Yngre (-10 år)</span><span>0 år</span><span>Ældre (+10 år)</span></div></div></div>
+          <div class="pg-card"><div class="pg-top"><span class="pg-title">Talje-højde-ratio (WHtR)</span><span class="pg-val" id="pgWhtrVal">–</span></div><div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgWhtrDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Optimal (&lt;0,50)</span><span>0,55</span><span>Høj (&gt;0,62)</span></div></div></div>
+          <div class="pg-card"><div class="pg-top"><span class="pg-title">Talje-hofte-ratio (WHR)</span><span class="pg-val" id="pgWhrVal">–</span></div><div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgWhrDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span id="pgWhrLow">Optimal</span><span>Moderat</span><span id="pgWhrHigh">Forhøjet</span></div></div></div>
+          <div class="pg-card"><div class="pg-top"><span class="pg-title">Håndgrebsstyrke</span><span class="pg-val" id="pgGripVal">–</span></div><div class="pg-bar-wrap"><div class="pg-track rev"><div class="pg-dot" id="pgGripDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Lav</span><span>Middel</span><span>Stærk</span></div></div></div>
+          <div class="pg-card"><div class="pg-top"><span class="pg-title">Hvilepuls (RHR)</span><span class="pg-val" id="pgRhrVal">–</span></div><div class="pg-bar-wrap"><div class="pg-track"><div class="pg-dot" id="pgRhrDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Stærk (&lt;55)</span><span>65</span><span>Høj (&gt;75)</span></div></div></div>
+          <div class="pg-card"><div class="pg-top"><span class="pg-title">HRV (RMSSD)</span><span class="pg-val" id="pgHrvVal">–</span></div><div class="pg-bar-wrap"><div class="pg-track rev"><div class="pg-dot" id="pgHrvDot" style="left:50%;display:none;"></div></div><div class="pg-foot"><span>Lav (&lt;30)</span><span>55</span><span>Høj (&gt;75)</span></div></div></div>
         </div>
       </div>
 
@@ -710,14 +644,14 @@
       <div class="derived-ratios-strip" id="derivedRatiosStrip"></div>
       <div class="analysis-grid" id="analysisGrid"></div>
       <div class="ai-synthesis-box" id="aiSynthesisBox"></div>
-      <div class="analysis-disclaimer">Bemærk: Analysen er baseret på dine indlæste tal og optimale/kliniske intervaller. Den er ikke medicinsk rådgivning eller diagnostik – drøft altid afvigende værdier med din læge.</div>
+      <div class="analysis-disclaimer">Bemærk: Analysen er baseret på dine indlæste tal og tager højde for dine oplyste kosttilskud/udeladte markører. Ikke medicinsk rådgivning – drøft altid afvigende værdier med din læge.</div>
     </section>
 
     <section class="card">
       <div class="controls-bar">
         <div class="pill-group" id="categoryPills"></div>
         <div class="search-wrap">
-          <select id="dateSelect" title="Vælg måledato"></select>
+          <select id="dateSelect" title="Vælg måledato eller samlet seneste"></select>
           <input type="search" id="searchInput" class="search-input" placeholder="Søg i biomarkører..." />
           <label class="toggle-label"><input type="checkbox" id="onlyNonOptimal" /> Kun uden for optimal</label>
           <button type="button" class="btn btn-ghost btn-sm no-print" id="toggleAllDetailsBtn">Fold alle ud</button>
@@ -740,7 +674,7 @@
       <div class="controls-bar" style="margin-bottom:0;">
         <div>
           <h2 class="section-title">Udvikling over tid</h2>
-          <p class="section-desc" style="margin-bottom:0;">Følg den enkelte biomarkør på tværs af dine måledatoer med optimalt og klinisk interval.</p>
+          <p class="section-desc" style="margin-bottom:0;">Følg den enkelte biomarkør på tværs af dine måledatoer (inkl. manuelt indtastede enkeltmålinger).</p>
         </div>
         <select id="trendMarkerSelect"></select>
       </div>
@@ -752,27 +686,20 @@
   <div id="attiaSection">
     <section class="attia-frame">
       <div class="attia-frame-title">Metabolisk Sundhed</div>
-      <div class="attia-intro">
-        <strong>Tidlige tegn på metabolisk ubalance (Dr. Peter Attia / Outlive):</strong><br />
-        Blodtal synkroniseres automatisk fra dit aktive datasæt, mens talje, hofte, køn og grebsstyrke følger din personlige profil.
-      </div>
+      <div class="attia-intro"><strong>Tidlige tegn på metabolisk ubalance (Dr. Peter Attia / Outlive):</strong><br />Blodtal synkroniseres automatisk fra dit aktive datasæt, mens talje, hofte, køn og grebsstyrke følger din personlige profil.</div>
       <div class="attia-sync-bar no-print">
-        <span id="attiaSyncText">Ingen bloddata indlæst endnu – indlæs en fil eller et testdatasæt, eller justér tallene manuelt.</span>
+        <span id="attiaSyncText">Ingen bloddata indlæst endnu.</span>
         <div class="btn-row">
           <select id="attiaDateSelect" style="display:none;"></select>
           <button type="button" class="btn btn-secondary btn-sm" id="attiaResyncBtn" style="display:none;">Genindlæs fra bloddata</button>
         </div>
       </div>
-
       <div class="attia-dashboard">
         <div class="attia-score-area">
           <h3>Cardio-metabolsk Score</h3>
           <div class="attia-circle-wrap">
             <div id="attia-overall-circle" class="attia-score-circle"><span id="attia-overall-number">–</span><span class="attia-score-label">Point</span></div>
-            <div>
-              <div id="attia-overall-badge" class="attia-status-badge" style="background:rgba(1,63,88,0.12);color:#013F58;">Afventer data</div>
-              <div id="attia-active-count" style="font-size:0.8rem;color:var(--petrol);font-weight:600;margin-top:6px;">Indlæs bloddata eller udfyld din profil</div>
-            </div>
+            <div><div id="attia-overall-badge" class="attia-status-badge" style="background:rgba(1,63,88,0.12);color:#013F58;">Afventer data</div><div id="attia-active-count" style="font-size:0.8rem;color:var(--petrol);font-weight:600;margin-top:6px;">Indlæs bloddata eller udfyld din profil</div></div>
           </div>
         </div>
         <div class="attia-controls">
@@ -788,57 +715,13 @@
           <div class="btn-row"><button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">Print / PDF</button></div>
         </div>
       </div>
-
       <div class="attia-card-grid">
-        <div class="attia-card" id="attia-card-ratio">
-          <div class="attia-card-head"><h2>Triglycerid / HDL<span class="attia-card-sub">Insulinfølsomhed &amp; lipidbalance (mmol/L)</span></h2><span class="attia-source-pill" id="attia-src-ratio">Fra bloddata</span></div>
-          <div class="attia-card-content">
-            <div class="attia-input-group"><label for="attia-tg-input">Triglycerid (mmol/L):</label><div class="attia-input-row"><input type="number" id="attia-tg-input" step="0.01" placeholder="F.eks. 0.85" oninput="attiaCalcAll()" /></div></div>
-            <div class="attia-input-group"><label for="attia-hdl-input">HDL-kolesterol (mmol/L):</label><div class="attia-input-row"><input type="number" id="attia-hdl-input" step="0.01" placeholder="F.eks. 1.65" oninput="attiaCalcAll()" /></div></div>
-            <div id="attia-ratio-result" class="attia-result-box attia-neutral">Afventer TG &amp; HDL.</div>
-          </div>
-        </div>
-
-        <div class="attia-card" id="attia-card-hba1c">
-          <div class="attia-card-head"><h2>HbA1c<span class="attia-card-sub">Langtidsblodsukker (mmol/mol)</span></h2><span class="attia-source-pill" id="attia-src-hba1c">Fra bloddata</span></div>
-          <div class="attia-card-content">
-            <div class="attia-input-group"><label for="attia-hba1c-input">HbA1c (mmol/mol):</label><div class="attia-input-row"><input type="number" id="attia-hba1c-input" step="0.5" placeholder="F.eks. 33" oninput="attiaCalcAll()" /></div></div>
-            <div id="attia-hba1c-result" class="attia-result-box attia-neutral">Afventer HbA1c.</div>
-          </div>
-        </div>
-
-        <div class="attia-card" id="attia-card-alt">
-          <div class="attia-card-head"><h2>ALAT / ALT<span class="attia-card-sub">Leverfunktion (kønsspecifik, U/L)</span></h2><span class="attia-source-pill" id="attia-src-alt">Fra bloddata</span></div>
-          <div class="attia-card-content">
-            <div class="attia-input-group"><label for="attia-alt-input">ALAT (U/L):</label><div class="attia-input-row"><input type="number" id="attia-alt-input" step="1" placeholder="F.eks. 22" oninput="attiaCalcAll()" /></div></div>
-            <div id="attia-alt-result" class="attia-result-box attia-neutral">Afventer ALAT.</div>
-          </div>
-        </div>
-
-        <div class="attia-card" id="attia-card-whr">
-          <div class="attia-card-head"><h2>Talje-hofte-ratio<span class="attia-card-sub">Synkroniseret med din profil (cm)</span></h2><span class="attia-source-pill" id="attia-src-whr">Fra profil</span></div>
-          <div class="attia-card-content">
-            <div class="attia-input-group"><label for="attia-waist-input">Taljemål (cm):</label><div class="attia-input-row"><input type="number" id="attia-waist-input" step="0.5" placeholder="Indtast taljemål" oninput="syncProfileFromAttia()" /></div></div>
-            <div class="attia-input-group"><label for="attia-hip-input">Hoftemål (cm):</label><div class="attia-input-row"><input type="number" id="attia-hip-input" step="0.5" placeholder="Indtast hoftemål" oninput="syncProfileFromAttia()" /></div></div>
-            <div id="attia-whr-result" class="attia-result-box attia-neutral">Indtast talje- og hoftemål i din profil.</div>
-          </div>
-        </div>
-
-        <div class="attia-card is-collapsed" id="attia-card-apob" onclick="if(!attiaActiveState.apob) attiaToggleCard('apob')">
-          <div class="attia-card-head"><h2>ApoB<span class="attia-card-sub">Apolipoprotein B (g/L)</span></h2><span class="attia-source-pill" id="attia-src-apob">Fra bloddata</span></div>
-          <div class="attia-card-content">
-            <div class="attia-input-group"><label for="attia-apob-input">ApoB (g/L):</label><div class="attia-input-row"><input type="number" id="attia-apob-input" step="0.01" placeholder="F.eks. 0.72" oninput="attiaCalcAll()" /></div></div>
-            <div id="attia-apob-result" class="attia-result-box attia-neutral">Afventer ApoB.</div>
-          </div>
-        </div>
-
-        <div class="attia-card is-collapsed" id="attia-card-grip" onclick="if(!attiaActiveState.grip) attiaToggleCard('grip')">
-          <div class="attia-card-head"><h2>Håndgrebsstyrke<span class="attia-card-sub">Synkroniseret med din profil (kg)</span></h2><span class="attia-source-pill" id="attia-src-grip">Fra profil</span></div>
-          <div class="attia-card-content">
-            <div class="attia-input-group"><label for="attia-grip-input">Maksimal grebsstyrke (kg):</label><div class="attia-input-row"><input type="number" id="attia-grip-input" step="1" placeholder="Indtast grebsstyrke" oninput="syncProfileFromAttia()" /></div></div>
-            <div id="attia-grip-result" class="attia-result-box attia-neutral">Indtast grebsstyrke i din profil.</div>
-          </div>
-        </div>
+        <div class="attia-card" id="attia-card-ratio"><div class="attia-card-head"><h2>Triglycerid / HDL<span class="attia-card-sub">Insulinfølsomhed &amp; lipidbalance (mmol/L)</span></h2><span class="attia-source-pill" id="attia-src-ratio">Fra bloddata</span></div><div class="attia-card-content"><div class="attia-input-group"><label for="attia-tg-input">Triglycerid (mmol/L):</label><div class="attia-input-row"><input type="number" id="attia-tg-input" step="0.01" oninput="attiaCalcAll()" /></div></div><div class="attia-input-group"><label for="attia-hdl-input">HDL-kolesterol (mmol/L):</label><div class="attia-input-row"><input type="number" id="attia-hdl-input" step="0.01" oninput="attiaCalcAll()" /></div></div><div id="attia-ratio-result" class="attia-result-box attia-neutral">Afventer TG &amp; HDL.</div></div></div>
+        <div class="attia-card" id="attia-card-hba1c"><div class="attia-card-head"><h2>HbA1c<span class="attia-card-sub">Langtidsblodsukker (mmol/mol)</span></h2><span class="attia-source-pill" id="attia-src-hba1c">Fra bloddata</span></div><div class="attia-card-content"><div class="attia-input-group"><label for="attia-hba1c-input">HbA1c (mmol/mol):</label><div class="attia-input-row"><input type="number" id="attia-hba1c-input" step="0.5" oninput="attiaCalcAll()" /></div></div><div id="attia-hba1c-result" class="attia-result-box attia-neutral">Afventer HbA1c.</div></div></div>
+        <div class="attia-card" id="attia-card-alt"><div class="attia-card-head"><h2>ALAT / ALT<span class="attia-card-sub">Leverfunktion (kønsspecifik, U/L)</span></h2><span class="attia-source-pill" id="attia-src-alt">Fra bloddata</span></div><div class="attia-card-content"><div class="attia-input-group"><label for="attia-alt-input">ALAT (U/L):</label><div class="attia-input-row"><input type="number" id="attia-alt-input" step="1" oninput="attiaCalcAll()" /></div></div><div id="attia-alt-result" class="attia-result-box attia-neutral">Afventer ALAT.</div></div></div>
+        <div class="attia-card" id="attia-card-whr"><div class="attia-card-head"><h2>Talje-hofte-ratio<span class="attia-card-sub">Synkroniseret med din profil (cm)</span></h2><span class="attia-source-pill" id="attia-src-whr">Fra profil</span></div><div class="attia-card-content"><div class="attia-input-group"><label for="attia-waist-input">Taljemål (cm):</label><div class="attia-input-row"><input type="number" id="attia-waist-input" step="0.5" oninput="syncProfileFromAttia()" /></div></div><div class="attia-input-group"><label for="attia-hip-input">Hoftemål (cm):</label><div class="attia-input-row"><input type="number" id="attia-hip-input" step="0.5" oninput="syncProfileFromAttia()" /></div></div><div id="attia-whr-result" class="attia-result-box attia-neutral">Indtast talje- og hoftemål i din profil.</div></div></div>
+        <div class="attia-card is-collapsed" id="attia-card-apob" onclick="if(!attiaActiveState.apob) attiaToggleCard('apob')"><div class="attia-card-head"><h2>ApoB<span class="attia-card-sub">Apolipoprotein B (g/L)</span></h2><span class="attia-source-pill" id="attia-src-apob">Fra bloddata</span></div><div class="attia-card-content"><div class="attia-input-group"><label for="attia-apob-input">ApoB (g/L):</label><div class="attia-input-row"><input type="number" id="attia-apob-input" step="0.01" oninput="attiaCalcAll()" /></div></div><div id="attia-apob-result" class="attia-result-box attia-neutral">Afventer ApoB.</div></div></div>
+        <div class="attia-card is-collapsed" id="attia-card-grip" onclick="if(!attiaActiveState.grip) attiaToggleCard('grip')"><div class="attia-card-head"><h2>Håndgrebsstyrke<span class="attia-card-sub">Synkroniseret med din profil (kg)</span></h2><span class="attia-source-pill" id="attia-src-grip">Fra profil</span></div><div class="attia-card-content"><div class="attia-input-group"><label for="attia-grip-input">Maksimal grebsstyrke (kg):</label><div class="attia-input-row"><input type="number" id="attia-grip-input" step="1" oninput="syncProfileFromAttia()" /></div></div><div id="attia-grip-result" class="attia-result-box attia-neutral">Indtast grebsstyrke i din profil.</div></div></div>
       </div>
     </section>
   </div>
@@ -854,7 +737,7 @@
   </section>
 </main>
 
-<!-- MODAL 1: PROFIL -->
+<!-- MODAL 1: PROFIL & KOSTTILSKUD -->
 <div class="modal-backdrop no-print" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
   <div class="modal-box narrow">
     <div class="modal-header">
@@ -863,9 +746,9 @@
     </div>
     <div class="modal-body">
       <p style="margin:0 0 14px;font-size:0.88rem;color:var(--muted);line-height:1.55;">
-        For at du ikke ser tilfældige standardtal, starter din profil helt tom. Indtast dine egne oplysninger herunder – de gemmes kun lokalt i din browser og bruges til <strong>PhenoAge</strong>, <strong>BRI/WHtR</strong>, <strong>WHR</strong> og din <strong>personlige optimeringsguide</strong>.
+        Din profil starter helt tom uden tilfældige standardtal. Oplysningerne gemmes kun lokalt i din browser og bruges til <strong>PhenoAge</strong>, <strong>kropsvisualisering</strong> og <strong>AI-rådgivning</strong>.
       </p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
         <div class="pf-field"><label for="mProfSex">Biologisk køn</label><select id="mProfSex"><option value="">Vælg køn...</option><option value="male">Mand</option><option value="female">Kvinde</option></select></div>
         <div class="pf-field"><label for="mProfAge">Alder (år)</label><input type="number" id="mProfAge" min="18" max="110" placeholder="F.eks. 48" /></div>
         <div class="pf-field"><label for="mProfHeight">Højde (cm)</label><input type="number" id="mProfHeight" min="120" max="230" placeholder="F.eks. 178" /></div>
@@ -875,6 +758,12 @@
         <div class="pf-field"><label for="mProfRhr">Hvilepuls (bpm, valgfri)</label><input type="number" id="mProfRhr" min="32" max="110" step="1" placeholder="F.eks. 54" /></div>
         <div class="pf-field"><label for="mProfHrv">HRV · RMSSD (ms, valgfri)</label><input type="number" id="mProfHrv" min="10" max="180" step="1" placeholder="F.eks. 62" /></div>
       </div>
+      <div style="background:var(--sand-light);border:1px solid var(--sand);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+        <span class="supplements-bar-title">Kosttilskud &amp; forhold der kan påvirke blodtal:</span>
+        <label class="supp-check"><input type="checkbox" id="mSuppCreatine" /> Jeg tager <strong>kreatintilskud</strong> (forhøjer naturligt Kreatinin/Crea)</label>
+        <label class="supp-check"><input type="checkbox" id="mSuppTraining" /> Jeg træner <strong>hårdt &lt;48 timer før prøver</strong> (kan løfte AST/CK)</label>
+        <label class="supp-check"><input type="checkbox" id="mSuppBiotin" /> Jeg tager <strong>højdosis Biotin (B7)</strong> (kan påvirke TSH/fT4/T)</label>
+      </div>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-ghost btn-sm" id="skipProfileModalBtn">Spring over for nu</button>
@@ -883,7 +772,7 @@
   </div>
 </div>
 
-<!-- MODAL 2: IMPORT -->
+<!-- MODAL 2: IMPORT (AI-UDTRÆK) -->
 <div class="modal-backdrop no-print" id="importDrawer" role="dialog" aria-modal="true" aria-label="Indlæs bloddata">
   <div class="modal-box">
     <div class="modal-header">
@@ -904,7 +793,7 @@
             </div>
           </div>
           <p style="font-size:0.75rem;color:var(--muted);margin:8px 2px 0;">
-            Tip: Struktureret Pandonia-CSV indlæses øjeblikkeligt lokalt. PDF'er, billeder og Excel-ark læses med alle datoer via Gemini 3.5 Flash-Lite (kræver din AI-kode).
+            Tip: Struktureret Pandonia-CSV indlæses øjeblikkeligt lokalt. PDF'er, billeder og Excel-ark læses med alle datoer via Gemini 3.5 Flash-Lite.
           </p>
         </div>
         <div class="paste-box">
@@ -920,7 +809,44 @@
   </div>
 </div>
 
-<!-- MODAL 3: AI-KODE -->
+<!-- MODAL 3: MANUEL INDTASTNING AF ENKELTMÅLING (FX CRP I FORLØB) -->
+<div class="modal-backdrop no-print" id="manualEntryModal" role="dialog" aria-modal="true" aria-labelledby="manualEntryTitle">
+  <div class="modal-box narrow">
+    <div class="modal-header">
+      <h3 id="manualEntryTitle">Indtast enkelt måling (fx CRP i forløb)</h3>
+      <button type="button" class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.35);" id="closeManualEntryBtn">Luk &times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 14px;font-size:0.86rem;color:var(--muted);">
+        Flettes ind i dit aktive datasæt uden at ændre tidligere målinger. Skift dato-vælgeren til <strong>"Samlet seneste (alle markører)"</strong> for at se målingen sammen med dit seneste fulde panel.
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="pf-field" style="grid-column:1 / -1;">
+          <label for="manMarkerSelect">Biomarkør</label>
+          <select id="manMarkerSelect"></select>
+        </div>
+        <div class="pf-field">
+          <label for="manValueInput">Målt værdi (<span id="manUnitHint">–</span>)</label>
+          <input type="number" id="manValueInput" step="any" placeholder="F.eks. 0.4" />
+        </div>
+        <div class="pf-field">
+          <label for="manDateInput">Dato</label>
+          <input type="date" id="manDateInput" />
+        </div>
+        <div class="pf-field" style="grid-column:1 / -1;">
+          <label for="manNoteInput">Valgfri note (fx "Dag 5 i HBOT-forløb")</label>
+          <input type="text" id="manNoteInput" placeholder="Kort kontekst til denne måling..." />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost btn-sm" id="cancelManualEntryBtn">Annuller</button>
+      <button type="button" class="btn btn-primary" id="saveManualEntryBtn">Tilføj måling til datasæt</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4: AI-KODE -->
 <div class="modal-backdrop no-print" id="tokenModal" role="dialog" aria-modal="true" aria-labelledby="tokenModalTitle">
   <div class="modal-box narrow">
     <div class="modal-header">
@@ -928,17 +854,9 @@
       <button type="button" class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.35);" id="closeTokenModalBtn">Luk &times;</button>
     </div>
     <div class="modal-body">
-      <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">
-        Adgangskoden gemmes udelukkende lokalt i din browser (<code>bonfri_app_token_v1</code>) og sendes kun til din Cloudflare Worker med <strong>Gemini 3.5 Flash-Lite</strong>.
-      </p>
-      <div class="pf-field" style="margin-bottom:12px;">
-        <label for="tokenInput">Adgangskode (X-Bonfri-Token)</label>
-        <input type="password" id="tokenInput" placeholder="Indtast din adgangskode..." />
-      </div>
-      <div class="pf-field">
-        <label for="workerUrlInput">Cloudflare Worker URL</label>
-        <input type="text" id="workerUrlInput" placeholder="https://rechargelife-blood-ai.mic-christensen.workers.dev" />
-      </div>
+      <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">Adgangskoden gemmes udelukkende lokalt i din browser (<code>bonfri_app_token_v1</code>) og sendes kun til din Cloudflare Worker med <strong>Gemini 3.5 Flash-Lite</strong>.</p>
+      <div class="pf-field" style="margin-bottom:12px;"><label for="tokenInput">Adgangskode (X-Bonfri-Token)</label><input type="password" id="tokenInput" placeholder="Indtast din adgangskode..." /></div>
+      <div class="pf-field"><label for="workerUrlInput">Cloudflare Worker URL</label><input type="text" id="workerUrlInput" placeholder="https://rechargelife-blood-ai.mic-christensen.workers.dev" /></div>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-danger btn-sm" id="clearTokenBtn">Fjern kode</button>
@@ -975,6 +893,7 @@
 <script>
   const STORAGE_KEY = 'rechargelife_lab_datasets_v1';
   const PROFILE_KEY = 'rechargelife_lab_profile_v2';
+  const EXCLUDED_KEY = 'rechargelife_lab_excluded_v1';
   const WORKER_URL_KEY = 'rechargelife_lab_worker_url_v1';
   const DEFAULT_WORKER_URL = 'https://rechargelife-blood-ai.mic-christensen.workers.dev';
   const TOKEN_KEY = 'bonfri_app_token_v1';
@@ -989,7 +908,6 @@
     { id: 'Waste', label: 'Udskillelse og nyrer (Waste)' }
   ];
 
-  // Komplet Pandonia-biomarkørdatabase (alle 50+ markører på de 6 akser)
   const BIOMARKER_DB = {
     'VITD': { title: 'D-vitamin (25-OH)', axis: 'Signaling', unit: 'nmol/L', opt: [75.0, 150.0], ref: [50.0, 150.0], canonical: 'vitamin_d', note: 'Regulerer kalcium, immunforsvar, knogler og cellulær signalering.' },
     'T': { title: 'Testosteron (total)', axis: 'Signaling', unit: 'nmol/L', opt: [8.63, 31.76], ref: [8.63, 32.0], canonical: 'testosterone_total', note: 'Centralt hormon for muskelmasse, restitution, energi og knoglesundhed.' },
@@ -1049,9 +967,7 @@
   };
 
   const CANONICAL_TO_CODE = {};
-  Object.entries(BIOMARKER_DB).forEach(([code, meta]) => {
-    if (meta.canonical) CANONICAL_TO_CODE[meta.canonical] = code;
-  });
+  Object.entries(BIOMARKER_DB).forEach(([code, meta]) => { if (meta.canonical) CANONICAL_TO_CODE[meta.canonical] = code; });
 
   window.savedDatasets = [];
   let activeDatasetId = null;
@@ -1066,35 +982,17 @@
   let areaChartInstances = new Map();
   let expandedAxes = new Set();
 
-  function fmtDa(num, dec = 2) {
-    if (!Number.isFinite(num)) return '–';
-    return Number(num).toLocaleString('da-DK', { minimumFractionDigits: 0, maximumFractionDigits: dec });
-  }
-  function formatDateDa(isoDate) {
-    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '';
-    const [y, m, d] = isoDate.split('-');
-    return `${d}/${m}/${y.slice(2)}`;
-  }
-  function escapeHtml(str) {
-    return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-  function showStatus(msg) {
-    const el = document.getElementById('statusBar');
-    if (!msg) { el.style.display = 'none'; return; }
-    el.style.display = 'block';
-    el.textContent = msg;
-  }
-  function showLoader(msg) {
-    document.getElementById('rlLoaderMsg').textContent = msg || 'Analyserer...';
-    document.getElementById('rlLoader').classList.add('active');
-  }
+  function fmtDa(num, dec = 2) { if (!Number.isFinite(num)) return '–'; return Number(num).toLocaleString('da-DK', { minimumFractionDigits: 0, maximumFractionDigits: dec }); }
+  function formatDateDa(isoDate) { if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || ''; const [y, m, d] = isoDate.split('-'); return `${d}/${m}/${y.slice(2)}`; }
+  function escapeHtml(str) { return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function showStatus(msg) { const el = document.getElementById('statusBar'); if (!msg) { el.style.display = 'none'; return; } el.style.display = 'block'; el.textContent = msg; }
+  function showLoader(msg) { document.getElementById('rlLoaderMsg').textContent = msg || 'Analyserer...'; document.getElementById('rlLoader').classList.add('active'); }
   function hideLoader() { document.getElementById('rlLoader').classList.remove('active'); }
 
   function parseDanishNumber(raw) {
     if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
     if (raw === null || raw === undefined || raw === '') return NaN;
-    const cleaned = String(raw).replace(/[<>≤≥\s]/g, '').replace(',', '.');
-    const num = parseFloat(cleaned);
+    const num = parseFloat(String(raw).replace(/[<>≤≥\s]/g, '').replace(',', '.'));
     return Number.isFinite(num) ? num : NaN;
   }
   function normalizeDateStr(d) {
@@ -1123,16 +1021,10 @@
     else if (up === 'FT') code = 'fT';
 
     let unit = String(unitRaw || '').trim()
-      .replace(/%9/g, '%')
-      .replace(/^\s*pct\.?\s*$/i, '%')
-      .replace(/(?:h|u|µ|μ)\s*m?mol\s*\/\s*l/gi, 'µmol/L')
-      .replace(/umol/gi, 'µmol')
-      .replace(/10\s*\^\s*9\/L/i, '10^9/L')
-      .replace(/10\s*\^\s*12\/L/i, '10^12/L');
-
-    if (code.toUpperCase() === 'HBA1C' && unit === 'mmol/L' && value > 15) {
-      unit = 'mmol/mol';
-    }
+      .replace(/%9/g, '%').replace(/^\s*pct\.?\s*$/i, '%')
+      .replace(/(?:h|u|µ|μ)\s*m?mol\s*\/\s*l/gi, 'µmol/L').replace(/umol/gi, 'µmol')
+      .replace(/10\s*\^\s*9\/L/i, '10^9/L').replace(/10\s*\^\s*12\/L/i, '10^12/L');
+    if (code.toUpperCase() === 'HBA1C' && unit === 'mmol/L' && value > 15) unit = 'mmol/mol';
     return { code, unit };
   }
 
@@ -1141,18 +1033,15 @@
     let rawCode = String(rec.code || rec.raw_name || '').trim();
     if (rec.canonical_id && CANONICAL_TO_CODE[rec.canonical_id]) rawCode = CANONICAL_TO_CODE[rec.canonical_id];
     const { code, unit } = cleanCodeAndUnit(rawCode, rec.unit, val);
-
     const meta = BIOMARKER_DB[code.toUpperCase()];
-    const optMin = Number.isFinite(parseDanishNumber(rec.optMin)) ? parseDanishNumber(rec.optMin) : (meta ? meta.opt[0] : null);
-    const optMax = Number.isFinite(parseDanishNumber(rec.optMax)) ? parseDanishNumber(rec.optMax) : (meta ? meta.opt[1] : null);
-    const refMin = Number.isFinite(parseDanishNumber(rec.refMin)) ? parseDanishNumber(rec.refMin) : (meta ? meta.ref[0] : null);
-    const refMax = Number.isFinite(parseDanishNumber(rec.refMax)) ? parseDanishNumber(rec.refMax) : (meta ? meta.ref[1] : null);
-
     return {
       code, name: rec.name || (meta ? meta.title : code),
       value: Number.isFinite(val) ? Math.round(val * 1000) / 1000 : NaN,
       unit: unit || (meta ? meta.unit : ''),
-      optMin, optMax, refMin, refMax,
+      optMin: Number.isFinite(parseDanishNumber(rec.optMin)) ? parseDanishNumber(rec.optMin) : (meta ? meta.opt[0] : null),
+      optMax: Number.isFinite(parseDanishNumber(rec.optMax)) ? parseDanishNumber(rec.optMax) : (meta ? meta.opt[1] : null),
+      refMin: Number.isFinite(parseDanishNumber(rec.refMin)) ? parseDanishNumber(rec.refMin) : (meta ? meta.ref[0] : null),
+      refMax: Number.isFinite(parseDanishNumber(rec.refMax)) ? parseDanishNumber(rec.refMax) : (meta ? meta.ref[1] : null),
       date: normalizeDateStr(rec.date),
       axis: rec.axis || (meta ? meta.axis : 'Øvrige'),
       note: rec.note || (meta ? meta.note : ''),
@@ -1161,23 +1050,57 @@
   }
 
   // =========================================================================
-  // 1. PERSONLIG PROFIL (8 FELTER, TOM SOM STANDARD)
+  // 1. UDELADTE MARKØRER & KOSTTILSKUD
+  // =========================================================================
+  function getManualExclusions() {
+    try { const raw = localStorage.getItem(EXCLUDED_KEY); if (raw) return JSON.parse(raw); } catch (_) {}
+    return {};
+  }
+  function saveManualExclusions(map) {
+    try { localStorage.setItem(EXCLUDED_KEY, JSON.stringify(map)); } catch (_) {}
+  }
+  function toggleMarkerExclusion(code) {
+    const k = String(code || '').toUpperCase();
+    const map = getManualExclusions();
+    if (map[k]) delete map[k];
+    else map[k] = 'Udeladt manuelt';
+    saveManualExclusions(map);
+    renderDashboard();
+  }
+  function getExclusionReason(code) {
+    const k = String(code || '').toUpperCase();
+    const p = getProfile();
+    const manual = getManualExclusions();
+    if (manual[k]) return manual[k];
+    if (p.suppCreatine && k === 'CREA') return 'Påvirket af kreatintilskud';
+    if (p.suppTraining && (k === 'AST' || k === 'CK')) return 'Påvirket af hård træning (<48t)';
+    if (p.suppBiotin && (k === 'TSH' || k === 'FT4' || k === 'T')) return 'Mulig påvirkning af biotin';
+    return null;
+  }
+  function getAllExcludedCodes() {
+    const p = getProfile();
+    const set = new Set(Object.keys(getManualExclusions()));
+    if (p.suppCreatine) set.add('CREA');
+    if (p.suppTraining) { set.add('AST'); set.add('CK'); }
+    if (p.suppBiotin) { set.add('TSH'); set.add('FT4'); set.add('T'); }
+    return [...set];
+  }
+
+  // =========================================================================
+  // 2. PERSONLIG PROFIL (8 FELTER + 3 KOSTTILSKUD)
   // =========================================================================
   function getProfile() {
     try { const raw = localStorage.getItem(PROFILE_KEY); if (raw) return JSON.parse(raw); } catch (_) {}
-    return { sex: '', age: '', height: '', waist: '', hip: '', grip: '', rhr: '', hrv: '', dismissedOnboarding: false };
+    return { sex: '', age: '', height: '', waist: '', hip: '', grip: '', rhr: '', hrv: '', suppCreatine: false, suppTraining: false, suppBiotin: false, dismissedOnboarding: false };
   }
   function hasAnyProfileData(p) {
-    return Boolean(p.sex || p.age || p.height || p.waist || p.hip || p.grip || p.rhr || p.hrv);
+    return Boolean(p.sex || p.age || p.height || p.waist || p.hip || p.grip || p.rhr || p.hrv || p.suppCreatine || p.suppTraining || p.suppBiotin);
   }
   function saveProfile(p) {
     try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (_) {}
     applyProfileToInputs(p);
     updateProfileBanner(p);
-    const selectedDate = document.getElementById('dateSelect').value;
-    const curSet = selectedDate ? allRecords.filter(r => r.date === selectedDate) : [];
-    renderPersonalAndLongevity(curSet);
-    attiaCalcAll();
+    renderDashboard();
   }
   function applyProfileToInputs(p) {
     document.getElementById('profSex').value = p.sex || '';
@@ -1188,6 +1111,9 @@
     document.getElementById('profGrip').value = p.grip || '';
     document.getElementById('profRhr').value = p.rhr || '';
     document.getElementById('profHrv').value = p.hrv || '';
+    document.getElementById('suppCreatine').checked = Boolean(p.suppCreatine);
+    document.getElementById('suppTraining').checked = Boolean(p.suppTraining);
+    document.getElementById('suppBiotin').checked = Boolean(p.suppBiotin);
 
     document.getElementById('mProfSex').value = p.sex || '';
     document.getElementById('mProfAge').value = p.age || '';
@@ -1197,6 +1123,9 @@
     document.getElementById('mProfGrip').value = p.grip || '';
     document.getElementById('mProfRhr').value = p.rhr || '';
     document.getElementById('mProfHrv').value = p.hrv || '';
+    document.getElementById('mSuppCreatine').checked = Boolean(p.suppCreatine);
+    document.getElementById('mSuppTraining').checked = Boolean(p.suppTraining);
+    document.getElementById('mSuppBiotin').checked = Boolean(p.suppBiotin);
 
     document.getElementById('attia-waist-input').value = p.waist || '';
     document.getElementById('attia-hip-input').value = p.hip || '';
@@ -1206,8 +1135,7 @@
     if (p.grip) { attiaActiveState.grip = true; attiaApplyVisualState('grip'); }
   }
   function updateProfileBanner(p) {
-    const missingCore = !p.age || !p.height || !p.waist || !p.sex;
-    document.getElementById('profileAlertBanner').classList.toggle('visible', missingCore);
+    document.getElementById('profileAlertBanner').classList.toggle('visible', !p.age || !p.height || !p.waist || !p.sex);
   }
   function readInlineProfileAndSave() {
     const p = getProfile();
@@ -1219,10 +1147,13 @@
     p.grip = document.getElementById('profGrip').value;
     p.rhr = document.getElementById('profRhr').value;
     p.hrv = document.getElementById('profHrv').value;
+    p.suppCreatine = document.getElementById('suppCreatine').checked;
+    p.suppTraining = document.getElementById('suppTraining').checked;
+    p.suppBiotin = document.getElementById('suppBiotin').checked;
     p.dismissedOnboarding = true;
     saveProfile(p);
   }
-  ['profSex', 'profAge', 'profHeight', 'profWaist', 'profHip', 'profGrip', 'profRhr', 'profHrv'].forEach(id => {
+  ['profSex', 'profAge', 'profHeight', 'profWaist', 'profHip', 'profGrip', 'profRhr', 'profHrv', 'suppCreatine', 'suppTraining', 'suppBiotin'].forEach(id => {
     document.getElementById(id).addEventListener('input', readInlineProfileAndSave);
     document.getElementById(id).addEventListener('change', readInlineProfileAndSave);
   });
@@ -1251,34 +1182,95 @@
       grip: document.getElementById('mProfGrip').value,
       rhr: document.getElementById('mProfRhr').value,
       hrv: document.getElementById('mProfHrv').value,
+      suppCreatine: document.getElementById('mSuppCreatine').checked,
+      suppTraining: document.getElementById('mSuppTraining').checked,
+      suppBiotin: document.getElementById('mSuppBiotin').checked,
       dismissedOnboarding: true
     });
     closeProfileModal();
-    showStatus('Dine personlige oplysninger er gemt lokalt i browseren.');
+    showStatus('Dine personlige oplysninger og kosttilskud er gemt lokalt.');
   });
   document.getElementById('clearProfileBtn').addEventListener('click', () => {
     if (confirm('Vil du rydde dine indtastede personlige oplysninger?')) {
-      saveProfile({ sex: '', age: '', height: '', waist: '', hip: '', grip: '', rhr: '', hrv: '', dismissedOnboarding: true });
+      saveProfile({ sex: '', age: '', height: '', waist: '', hip: '', grip: '', rhr: '', hrv: '', suppCreatine: false, suppTraining: false, suppBiotin: false, dismissedOnboarding: true });
       showStatus('Personlig profil er ryddet.');
     }
   });
 
   // =========================================================================
-  // 2. VISUALISERING, LONGEVITY & OPTIMERINGSGUIDE
+  // 3. MANUEL INDTASTNING AF ENKELTMÅLING (NON-DESTRUKTIV)
+  // =========================================================================
+  function populateManualMarkerSelect() {
+    const sel = document.getElementById('manMarkerSelect');
+    const entries = Object.entries(BIOMARKER_DB).sort((a, b) => a[1].title.localeCompare(b[1].title, 'da'));
+    sel.innerHTML = entries.map(([code, m]) => `<option value="${code}">${escapeHtml(m.title)} (${code}) — ${escapeHtml(m.unit)}</option>`).join('');
+    sel.value = 'CRP';
+    updateManualUnitHint();
+  }
+  function updateManualUnitHint() {
+    const code = document.getElementById('manMarkerSelect').value;
+    const m = BIOMARKER_DB[code];
+    document.getElementById('manUnitHint').textContent = m ? m.unit : '–';
+  }
+  document.getElementById('manMarkerSelect').addEventListener('change', updateManualUnitHint);
+
+  function openManualEntryModal() {
+    document.getElementById('manDateInput').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('manValueInput').value = '';
+    document.getElementById('manNoteInput').value = '';
+    updateManualUnitHint();
+    document.getElementById('manualEntryModal').classList.add('open');
+  }
+  function closeManualEntryModal() { document.getElementById('manualEntryModal').classList.remove('open'); }
+  document.getElementById('openManualEntryBtn').addEventListener('click', openManualEntryModal);
+  document.getElementById('closeManualEntryBtn').addEventListener('click', closeManualEntryModal);
+  document.getElementById('cancelManualEntryBtn').addEventListener('click', closeManualEntryModal);
+
+  document.getElementById('saveManualEntryBtn').addEventListener('click', () => {
+    const code = document.getElementById('manMarkerSelect').value;
+    const val = parseDanishNumber(document.getElementById('manValueInput').value);
+    const date = normalizeDateStr(document.getElementById('manDateInput').value);
+    const note = document.getElementById('manNoteInput').value.trim();
+
+    if (!Number.isFinite(val)) { showStatus('Indtast en gyldig talværdi.'); return; }
+    const newRec = enrichRecord({ code, value: val, date, note: note || undefined });
+
+    if (activeDatasetId) {
+      const ds = window.savedDatasets.find(d => d.id === activeDatasetId);
+      if (ds) {
+        const existingIdx = ds.records.findIndex(r => r.code.toUpperCase() === newRec.code.toUpperCase() && r.date === newRec.date);
+        if (existingIdx !== -1) {
+          ds.records[existingIdx] = newRec;
+        } else {
+          ds.records.push(newRec);
+        }
+        ds.updatedAt = new Date().toISOString();
+        persistSavedDatasets();
+        allRecords = ds.records.map(r => ({ ...r }));
+        // Skift til "Samlet seneste" så den nye måling vises sammen med resten af panelet
+        document.getElementById('dateSelect').value = '__LATEST_COMBINED__';
+        renderDashboard();
+        closeManualEntryModal();
+        showStatus(`Tilføjede ${newRec.name} (${fmtDa(newRec.value)} ${newRec.unit}) d. ${formatDateDa(newRec.date)} til "${ds.name}".`);
+        return;
+      }
+    }
+
+    // Hvis intet datasæt er aktivt, opret et nyt
+    saveNewDataset(`Egne målinger (${formatDateDa(date)})`, [newRec]);
+    closeManualEntryModal();
+    showStatus(`Oprettede nyt datasæt med ${newRec.name} (${fmtDa(newRec.value)} ${newRec.unit}).`);
+  });
+
+  // =========================================================================
+  // 4. VISUALISERING, LONGEVITY & OPTIMERINGSGUIDE
   // =========================================================================
   function clampPct(v) { return Math.max(4, Math.min(96, v)); }
 
   function renderPersonalAndLongevity(currentSet) {
     const p = getProfile();
-    const age = parseFloat(p.age);
-    const height = parseFloat(p.height);
-    const waist = parseFloat(p.waist);
-    const hip = parseFloat(p.hip);
-    const grip = parseFloat(p.grip);
-    const rhr = parseFloat(p.rhr);
-    const hrv = parseFloat(p.hrv);
+    const age = parseFloat(p.age), height = parseFloat(p.height), waist = parseFloat(p.waist), hip = parseFloat(p.hip), grip = parseFloat(p.grip), rhr = parseFloat(p.rhr), hrv = parseFloat(p.hrv);
     const sex = p.sex || 'male';
-
     const byCode = new Map((currentSet || []).map(r => [String(r.code || '').toUpperCase(), r]));
     const getV = (...codes) => { for (const c of codes) { const rec = byCode.get(c); if (rec && Number.isFinite(rec.value)) return rec.value; } return NaN; };
 
@@ -1287,80 +1279,45 @@
     tileBri.classList.remove('opt', 'ref', 'out'); badgeBri.classList.remove('opt', 'ref', 'out');
     if (Number.isFinite(height) && height > 100 && Number.isFinite(waist) && waist > 30) {
       const whtr = waist / height;
-      const eccInner = 1 - Math.pow((waist / (2 * Math.PI)) / (0.5 * height), 2);
-      const bri = 364.2 - 365.5 * Math.sqrt(Math.max(0, eccInner));
+      const bri = 364.2 - 365.5 * Math.sqrt(Math.max(0, 1 - Math.pow((waist / (2 * Math.PI)) / (0.5 * height), 2)));
       valBri.textContent = `BRI ${fmtDa(bri, 2)} · WHtR ${fmtDa(whtr, 2)}`;
       document.getElementById('pgWhtrVal').textContent = fmtDa(whtr, 2);
-      const whtrDot = document.getElementById('pgWhtrDot');
-      whtrDot.style.display = 'block';
-      whtrDot.style.left = clampPct(((whtr - 0.38) / (0.65 - 0.38)) * 100) + '%';
-      if (whtr < 0.50 && bri >= 1.5 && bri <= 4.5) {
-        tileBri.classList.add('opt'); badgeBri.classList.add('opt'); badgeBri.textContent = 'Optimal kropsform';
-        descBri.textContent = `Taljen er ${Math.round(whtr * 100)} % af din højde (under målet på 50 %).`;
-        scoreWhtr = Math.round(92 + Math.max(0, (0.50 - whtr) / 0.1) * 8);
-      } else if (whtr < 0.55) {
-        tileBri.classList.add('ref'); badgeBri.classList.add('ref'); badgeBri.textContent = 'Let forhøjet / opmærksomhed';
-        descBri.textContent = `Talje-højde-ratio på ${fmtDa(whtr, 2)} ligger lige over 0,50.`;
-        scoreWhtr = Math.round(78 - ((whtr - 0.50) / 0.05) * 18);
-      } else {
-        tileBri.classList.add('out'); badgeBri.classList.add('out'); badgeBri.textContent = 'Øget visceralt fedt';
-        descBri.textContent = `WHtR over 0,55 og BRI ${fmtDa(bri, 2)} indikerer øget central fedtlagring.`;
-        scoreWhtr = Math.max(25, Math.round(55 - ((whtr - 0.55) / 0.12) * 30));
-      }
-    } else {
-      valBri.textContent = '–'; badgeBri.textContent = 'Mangler højde & talje';
-      descBri.textContent = 'Indtast din højde og taljemål ovenfor for at se BRI og talje-højde-ratio.';
-      document.getElementById('pgWhtrVal').textContent = '–'; document.getElementById('pgWhtrDot').style.display = 'none';
-    }
+      const whtrDot = document.getElementById('pgWhtrDot'); whtrDot.style.display = 'block'; whtrDot.style.left = clampPct(((whtr - 0.38) / (0.65 - 0.38)) * 100) + '%';
+      if (whtr < 0.50 && bri >= 1.5 && bri <= 4.5) { tileBri.classList.add('opt'); badgeBri.classList.add('opt'); badgeBri.textContent = 'Optimal kropsform'; descBri.textContent = `Taljen er ${Math.round(whtr * 100)} % af din højde.`; scoreWhtr = Math.round(92 + Math.max(0, (0.50 - whtr) / 0.1) * 8); }
+      else if (whtr < 0.55) { tileBri.classList.add('ref'); badgeBri.classList.add('ref'); badgeBri.textContent = 'Let forhøjet / opmærksomhed'; descBri.textContent = `WHtR på ${fmtDa(whtr, 2)} ligger lige over 0,50.`; scoreWhtr = Math.round(78 - ((whtr - 0.50) / 0.05) * 18); }
+      else { tileBri.classList.add('out'); badgeBri.classList.add('out'); badgeBri.textContent = 'Øget visceralt fedt'; descBri.textContent = `WHtR over 0,55 og BRI ${fmtDa(bri, 2)}.`; scoreWhtr = Math.max(25, Math.round(55 - ((whtr - 0.55) / 0.12) * 30)); }
+    } else { valBri.textContent = '–'; badgeBri.textContent = 'Mangler højde & talje'; descBri.textContent = 'Indtast din højde og taljemål ovenfor.'; document.getElementById('pgWhtrVal').textContent = '–'; document.getElementById('pgWhtrDot').style.display = 'none'; }
 
     let scoreWhr = null;
     const whrLow = sex === 'female' ? 0.75 : 0.85, whrHigh = sex === 'female' ? 0.82 : 0.92;
-    document.getElementById('pgWhrLow').textContent = `Opt (<${fmtDa(whrLow, 2)})`;
-    document.getElementById('pgWhrHigh').textContent = `Høj (>${fmtDa(whrHigh, 2)})`;
+    document.getElementById('pgWhrLow').textContent = `Opt (<${fmtDa(whrLow, 2)})`; document.getElementById('pgWhrHigh').textContent = `Høj (>${fmtDa(whrHigh, 2)})`;
     if (Number.isFinite(waist) && Number.isFinite(hip) && hip > 40) {
       const whr = waist / hip;
       document.getElementById('pgWhrVal').textContent = fmtDa(whr, 2);
-      const whrDot = document.getElementById('pgWhrDot');
-      whrDot.style.display = 'block';
-      whrDot.style.left = clampPct(((whr - (whrLow - 0.12)) / ((whrHigh + 0.12) - (whrLow - 0.12))) * 100) + '%';
-      if (whr <= whrLow) scoreWhr = 95;
-      else if (whr <= whrHigh) scoreWhr = Math.round(80 - ((whr - whrLow) / (whrHigh - whrLow)) * 20);
-      else scoreWhr = Math.max(25, Math.round(55 - ((whr - whrHigh) / 0.15) * 30));
+      const whrDot = document.getElementById('pgWhrDot'); whrDot.style.display = 'block'; whrDot.style.left = clampPct(((whr - (whrLow - 0.12)) / ((whrHigh + 0.12) - (whrLow - 0.12))) * 100) + '%';
+      scoreWhr = whr <= whrLow ? 95 : (whr <= whrHigh ? Math.round(80 - ((whr - whrLow) / (whrHigh - whrLow)) * 20) : Math.max(25, Math.round(55 - ((whr - whrHigh) / 0.15) * 30)));
     } else { document.getElementById('pgWhrVal').textContent = '–'; document.getElementById('pgWhrDot').style.display = 'none'; }
 
     let scoreGrip = null;
     if (Number.isFinite(grip) && grip > 5) {
       const gOpt = sex === 'female' ? 30 : 45, gMid = sex === 'female' ? 22 : 35;
       document.getElementById('pgGripVal').textContent = `${fmtDa(grip, 0)} kg`;
-      const gripDot = document.getElementById('pgGripDot');
-      gripDot.style.display = 'block';
-      gripDot.style.left = clampPct(((grip - (gMid - 12)) / ((gOpt + 15) - (gMid - 12))) * 100) + '%';
-      if (grip >= gOpt) scoreGrip = Math.min(100, Math.round(88 + ((grip - gOpt) / 20) * 12));
-      else if (grip >= gMid) scoreGrip = Math.round(60 + ((grip - gMid) / (gOpt - gMid)) * 26);
-      else scoreGrip = Math.max(20, Math.round((grip / gMid) * 55));
+      const gripDot = document.getElementById('pgGripDot'); gripDot.style.display = 'block'; gripDot.style.left = clampPct(((grip - (gMid - 12)) / ((gOpt + 15) - (gMid - 12))) * 100) + '%';
+      scoreGrip = grip >= gOpt ? Math.min(100, Math.round(88 + ((grip - gOpt) / 20) * 12)) : (grip >= gMid ? Math.round(60 + ((grip - gMid) / (gOpt - gMid)) * 26) : Math.max(20, Math.round((grip / gMid) * 55)));
     } else { document.getElementById('pgGripVal').textContent = '–'; document.getElementById('pgGripDot').style.display = 'none'; }
 
     let scoreRhr = null;
     if (Number.isFinite(rhr) && rhr >= 30 && rhr <= 120) {
       document.getElementById('pgRhrVal').textContent = `${fmtDa(rhr, 0)} bpm`;
-      const rhrDot = document.getElementById('pgRhrDot');
-      rhrDot.style.display = 'block';
-      rhrDot.style.left = clampPct(((rhr - 42) / (82 - 42)) * 100) + '%';
-      if (rhr <= 55) scoreRhr = 96;
-      else if (rhr <= 65) scoreRhr = Math.round(90 - ((rhr - 55) / 10) * 18);
-      else if (rhr <= 75) scoreRhr = Math.round(70 - ((rhr - 65) / 10) * 20);
-      else scoreRhr = Math.max(25, Math.round(48 - ((rhr - 75) / 15) * 20));
+      const rhrDot = document.getElementById('pgRhrDot'); rhrDot.style.display = 'block'; rhrDot.style.left = clampPct(((rhr - 42) / (82 - 42)) * 100) + '%';
+      scoreRhr = rhr <= 55 ? 96 : (rhr <= 65 ? Math.round(90 - ((rhr - 55) / 10) * 18) : (rhr <= 75 ? Math.round(70 - ((rhr - 65) / 10) * 20) : Math.max(25, Math.round(48 - ((rhr - 75) / 15) * 20))));
     } else { document.getElementById('pgRhrVal').textContent = '–'; document.getElementById('pgRhrDot').style.display = 'none'; }
 
     let scoreHrv = null;
     if (Number.isFinite(hrv) && hrv >= 5 && hrv <= 200) {
       document.getElementById('pgHrvVal').textContent = `${fmtDa(hrv, 0)} ms`;
-      const hrvDot = document.getElementById('pgHrvDot');
-      hrvDot.style.display = 'block';
-      hrvDot.style.left = clampPct(((hrv - 20) / (90 - 20)) * 100) + '%';
-      if (hrv >= 65) scoreHrv = Math.min(100, Math.round(88 + ((hrv - 65) / 30) * 12));
-      else if (hrv >= 40) scoreHrv = Math.round(62 + ((hrv - 40) / 25) * 24);
-      else scoreHrv = Math.max(25, Math.round((hrv / 40) * 60));
+      const hrvDot = document.getElementById('pgHrvDot'); hrvDot.style.display = 'block'; hrvDot.style.left = clampPct(((hrv - 20) / (90 - 20)) * 100) + '%';
+      scoreHrv = hrv >= 65 ? Math.min(100, Math.round(88 + ((hrv - 65) / 30) * 12)) : (hrv >= 40 ? Math.round(62 + ((hrv - 40) / 25) * 24) : Math.max(25, Math.round((hrv / 40) * 60)));
     } else { document.getElementById('pgHrvVal').textContent = '–'; document.getElementById('pgHrvDot').style.display = 'none'; }
 
     let scoreTyg = null;
@@ -1370,25 +1327,29 @@
     if (Number.isFinite(tgVal) && Number.isFinite(gluVal) && tgVal > 0 && gluVal > 0) {
       const tyg = Math.log(((tgVal * 88.57) * (gluVal * 18.0182)) / 2);
       valTyg.textContent = fmtDa(tyg, 2);
-      if (tyg < 8.5) { tileTyg.classList.add('opt'); badgeTyg.classList.add('opt'); badgeTyg.textContent = 'Optimal insulinfølsomhed'; descTyg.textContent = `Beregnet fra TG (${fmtDa(tgVal)}) og GLU (${fmtDa(gluVal)} mmol/L).`; scoreTyg = 95; }
-      else if (tyg <= 8.9) { tileTyg.classList.add('ref'); badgeTyg.classList.add('ref'); badgeTyg.textContent = 'Moderat / gråzone'; descTyg.textContent = 'Mellem 8,5 og 8,9 er værd at følge over tid.'; scoreTyg = 70; }
+      if (tyg < 8.5) { tileTyg.classList.add('opt'); badgeTyg.classList.add('opt'); badgeTyg.textContent = 'Optimal insulinfølsomhed'; descTyg.textContent = `Beregnet fra TG (${fmtDa(tgVal)}) og GLU (${fmtDa(gluVal)}).`; scoreTyg = 95; }
+      else if (tyg <= 8.9) { tileTyg.classList.add('ref'); badgeTyg.classList.add('ref'); badgeTyg.textContent = 'Moderat / gråzone'; descTyg.textContent = 'Mellem 8,5 og 8,9 er værd at følge.'; scoreTyg = 70; }
       else { tileTyg.classList.add('out'); badgeTyg.classList.add('out'); badgeTyg.textContent = 'Forhøjet TyG-indeks'; descTyg.textContent = 'Over 8,9 kan pege på nedsat insulinfølsomhed.'; scoreTyg = 40; }
-    } else { valTyg.textContent = '–'; badgeTyg.textContent = 'Afventer TG & GLU'; descTyg.textContent = 'Indlæs bloddata med triglycerider (TG) og glukose (GLU).'; }
+    } else { valTyg.textContent = '–'; badgeTyg.textContent = 'Afventer TG & GLU'; descTyg.textContent = 'Indlæs bloddata med TG og GLU.'; }
 
     let scorePheno = null;
     lastComputedPhenoAge = null;
     const tilePa = document.getElementById('tilePhenoAge'), valPa = document.getElementById('valPhenoAge'), badgePa = document.getElementById('badgePhenoAge'), descPa = document.getElementById('descPhenoAge');
     tilePa.classList.remove('opt', 'ref', 'out'); badgePa.classList.remove('opt', 'ref', 'out');
-
     const paMarkers = {
       ALB: getV('ALB'), CREA: getV('CREA'), GLU: gluVal, CRP: getV('CRP', 'HS-CRP'),
-      'LYMP%': getV('LYMP%'), MCV: getV('MCV'), 'RDW-CV': getV('RDW-CV'), ALP: getV('ALP'), WBC: getV('WBC')
+      'LYMP%': getV('LYMP%'), MCV: getV('MCV'), 'RDW-CV': getV('RDW-CV'), ALP: getV('ALP'), WBC: getV('WBC'),
+      HBA1C: getV('HBA1C'), VITD: getV('VITD')
     };
-    const missing = Object.entries(paMarkers).filter(([, v]) => !Number.isFinite(v)).map(([k]) => k);
+    const core9 = ['ALB', 'CREA', 'GLU', 'CRP', 'LYMP%', 'MCV', 'RDW-CV', 'ALP', 'WBC'];
+    const missing = core9.filter(k => !Number.isFinite(paMarkers[k]));
 
     if (missing.length === 0 && Number.isFinite(age) && age >= 18) {
+      // Hvis brugeren tager kreatin og Crea er udeladt, bruger vi neutral Crea (82) til estimatet og oplyser om det
+      const creaExcluded = Boolean(getExclusionReason('CREA'));
+      const effectiveCrea = creaExcluded ? 82.0 : paMarkers.CREA;
       const crpMgDl = Math.max(0.01, paMarkers.CRP / 10);
-      const xb = -19.9067 - 0.0336 * paMarkers.ALB + 0.0095 * paMarkers.CREA + 0.1953 * paMarkers.GLU
+      const xb = -19.9067 - 0.0336 * paMarkers.ALB + 0.0095 * effectiveCrea + 0.1953 * paMarkers.GLU
         + 0.0954 * Math.log(crpMgDl) - 0.0120 * paMarkers['LYMP%'] + 0.0268 * paMarkers.MCV
         + 0.3306 * paMarkers['RDW-CV'] + 0.00188 * paMarkers.ALP + 0.0554 * paMarkers.WBC + 0.0804 * age;
       const gamma = 0.0076927;
@@ -1400,18 +1361,18 @@
 
       valPa.textContent = `${fmtDa(phenoAge, 1)} år`;
       document.getElementById('pgAgeVal').textContent = `${diff > 0 ? '+' : ''}${fmtDa(diff, 1)} år`;
-      const ageDot = document.getElementById('pgAgeDot');
-      ageDot.style.display = 'block';
-      ageDot.style.left = clampPct(((diff + 10) / 20) * 100) + '%';
+      const ageDot = document.getElementById('pgAgeDot'); ageDot.style.display = 'block'; ageDot.style.left = clampPct(((diff + 10) / 20) * 100) + '%';
 
       if (diff <= -1) { tilePa.classList.add('opt'); badgePa.classList.add('opt'); badgePa.textContent = `${fmtDa(diff, 1)} år yngre end din alder`; scorePheno = Math.min(100, Math.round(90 + Math.min(10, Math.abs(diff)))); }
       else if (diff <= 2) { tilePa.classList.add('ref'); badgePa.classList.add('ref'); badgePa.textContent = `${diff > 0 ? '+' : ''}${fmtDa(diff, 1)} år ift. kronologisk alder`; scorePheno = Math.round(80 - Math.max(0, diff) * 6); }
       else { tilePa.classList.add('out'); badgePa.classList.add('out'); badgePa.textContent = `+${fmtDa(diff, 1)} år over kronologisk alder`; scorePheno = Math.max(25, Math.round(62 - (diff - 2) * 5)); }
-      descPa.textContent = `Beregnet ud fra alle 9 Levine-markører og din indtastede alder (${age} år).`;
+      descPa.textContent = creaExcluded
+        ? `Beregnet ud fra din alder (${age} år) med neutraliseret Crea pga. kreatintilskud/udeladelse.`
+        : `Beregnet ud fra alle 9 Levine-markører og din indtastede alder (${age} år).`;
     } else {
       valPa.textContent = '–'; document.getElementById('pgAgeVal').textContent = '–'; document.getElementById('pgAgeDot').style.display = 'none';
       if (!Number.isFinite(age) || age < 18) { badgePa.textContent = 'Indtast din alder ovenfor'; descPa.textContent = 'PhenoAge kræver din kronologiske alder samt de 9 blodmarkører.'; }
-      else { badgePa.textContent = `Mangler ${missing.length} af 9 markører`; descPa.textContent = `Mangler i denne måling: ${missing.join(', ')}.`; }
+      else { badgePa.textContent = `Mangler ${missing.length} af 9 markører`; descPa.textContent = `Mangler: ${missing.join(', ')}.`; }
     }
 
     const guideBox = document.getElementById('optGuideBox');
@@ -1420,7 +1381,8 @@
         age,
         phenoAge: lastComputedPhenoAge ?? NaN,
         bloodMap: paMarkers,
-        profile: { rhr: p.rhr, hrv: p.hrv }
+        profile: { rhr: p.rhr, hrv: p.hrv },
+        excludedCodes: getAllExcludedCodes()
       });
 
       if (guide.drivers.length > 0) {
@@ -1429,25 +1391,15 @@
             <h3>Sådan kan du optimere din biologiske alder og nøgletal</h3>
             <span class="ai-badge" style="margin:0;">Konkret 3-punkts handlingsguide</span>
           </div>
-          <p class="opt-guide-lead">${escapeHtml(guide.summarySentence || 'Her er de vigtigste løftestænger baseret på dine indtastede data:')}</p>
+          <p class="opt-guide-lead">${escapeHtml(guide.summarySentence || 'Her er de vigtigste løftestænger baseret på dine data:')}</p>
           <div class="opt-driver-grid">
-            ${guide.drivers.map(d => `
-              <div class="opt-driver-card">
-                <div class="opt-driver-top">
-                  <span class="opt-driver-title">${escapeHtml(d.title)}</span>
-                  <span class="opt-driver-dir ${d.urgent ? 'urgent' : ''}">Bør ${escapeHtml(d.want)}</span>
-                </div>
-                <div class="opt-driver-meta">Aktuel: <strong>${escapeHtml(d.currentDisplay)}</strong> · Mål: ${escapeHtml(d.targetDisplay)}</div>
-                <ol class="opt-driver-steps">${d.tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ol>
-              </div>`).join('')}
+            ${guide.drivers.map(d => `<div class="opt-driver-card"><div class="opt-driver-top"><span class="opt-driver-title">${escapeHtml(d.title)}</span><span class="opt-driver-dir ${d.urgent ? 'urgent' : ''}">Bør ${escapeHtml(d.want)}</span></div><div class="opt-driver-meta">Aktuel: <strong>${escapeHtml(d.currentDisplay)}</strong> · Mål: ${escapeHtml(d.targetDisplay)}</div><ol class="opt-driver-steps">${d.tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ol></div>`).join('')}
           </div>`;
         guideBox.style.display = 'block';
       } else if (guide.summarySentence) {
         guideBox.innerHTML = `<div class="opt-guide-head"><h3>Stærkt udgangspunkt for din biologiske alder</h3></div><p class="opt-guide-lead" style="margin:0;">${escapeHtml(guide.summarySentence)}</p>`;
         guideBox.style.display = 'block';
-      } else {
-        guideBox.style.display = 'none';
-      }
+      } else { guideBox.style.display = 'none'; }
     }
 
     const ctx = document.getElementById('personalProfileChart').getContext('2d');
@@ -1456,20 +1408,11 @@
     const chartScores = [scorePheno ?? 0, scoreWhtr ?? 0, scoreWhr ?? 0, scoreGrip ?? 0, scoreRhr ?? 0, scoreHrv ?? 0, scoreTyg ?? 0];
     const hasFlags = [scorePheno !== null, scoreWhtr !== null, scoreWhr !== null, scoreGrip !== null, scoreRhr !== null, scoreHrv !== null, scoreTyg !== null];
     const barColors = chartScores.map((s, i) => !hasFlags[i] ? 'rgba(148, 133, 123, 0.25)' : (s >= 82 ? '#2E6F5E' : (s >= 60 ? '#A67638' : '#9E4742')));
-
-    personalChartInstance = new Chart(ctx, {
-      type: 'bar',
-      data: { labels: chartLabels, datasets: [{ data: chartScores, backgroundColor: barColors, borderRadius: 6, barThickness: 18 }] },
-      options: {
-        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => hasFlags[c.dataIndex] ? `Score: ${c.parsed.x} / 100` : 'Mangler indtastning / blodtal' } } },
-        scales: { x: { min: 0, max: 100, ticks: { stepSize: 25, font: { size: 10 } }, grid: { color: 'rgba(148,133,123,0.18)' } }, y: { grid: { display: false }, ticks: { color: '#151F28', font: { size: 11, weight: '600' } } } }
-      }
-    });
+    personalChartInstance = new Chart(ctx, { type: 'bar', data: { labels: chartLabels, datasets: [{ data: chartScores, backgroundColor: barColors, borderRadius: 6, barThickness: 18 }] }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => hasFlags[c.dataIndex] ? `Score: ${c.parsed.x} / 100` : 'Mangler indtastning / blodtal' } } }, scales: { x: { min: 0, max: 100, ticks: { stepSize: 25, font: { size: 10 } }, grid: { color: 'rgba(148,133,123,0.18)' } }, y: { grid: { display: false }, ticks: { color: '#151F28', font: { size: 11, weight: '600' } } } } } });
   }
 
   // =========================================================================
-  // 3. RANDOMISERET TESTDATASÆT (FLEST NORMALE + REALISTISKE OUTLIERS)
+  // 5. RANDOMISERET TESTDATASÆT
   // =========================================================================
   function randBetween(min, max) { return min + Math.random() * (max - min); }
   function generateRandomDemoData() {
@@ -1480,60 +1423,45 @@
     const outlierCount = 3 + Math.floor(Math.random() * 2);
     const outlierSet = new Set(shuffled.slice(0, outlierCount));
     const refOnlySet = new Set(shuffled.slice(outlierCount, outlierCount + 5));
-
     const records = [];
     for (const code of coreCodes) {
-      const m = BIOMARKER_DB[code];
-      const [oMin, oMax] = m.opt, [rMin, rMax] = m.ref;
-      const span = Math.max(rMax - rMin, 0.5);
+      const m = BIOMARKER_DB[code], [oMin, oMax] = m.opt, [rMin, rMax] = m.ref, span = Math.max(rMax - rMin, 0.5);
       let baseVal;
-      if (outlierSet.has(code)) {
-        const goHigh = rMin <= 0.1 || Math.random() > 0.35;
-        baseVal = goHigh ? randBetween(rMax + span * 0.08, rMax + span * 0.32) : Math.max(0.05, randBetween(rMin - span * 0.22, rMin - span * 0.05));
-      } else if (refOnlySet.has(code)) {
+      if (outlierSet.has(code)) baseVal = (rMin <= 0.1 || Math.random() > 0.35) ? randBetween(rMax + span * 0.08, rMax + span * 0.32) : Math.max(0.05, randBetween(rMin - span * 0.22, rMin - span * 0.05));
+      else if (refOnlySet.has(code)) {
         const canHigh = rMax > oMax + 0.05, canLow = oMin > rMin + 0.05;
         if (canHigh && (!canLow || Math.random() > 0.45)) baseVal = randBetween(oMax + (rMax - oMax) * 0.15, rMax - (rMax - oMax) * 0.08);
         else if (canLow) baseVal = randBetween(rMin + (oMin - rMin) * 0.08, oMin - (oMin - rMin) * 0.15);
         else baseVal = randBetween(oMin, oMax);
-      } else {
-        baseVal = randBetween(oMin + (oMax - oMin) * 0.1, oMax - (oMax - oMin) * 0.1);
-      }
+      } else baseVal = randBetween(oMin + (oMax - oMin) * 0.1, oMax - (oMax - oMin) * 0.1);
       const driftPerStep = (Math.random() - 0.48) * span * 0.09;
       dates.forEach((dt, idx) => {
-        let v = baseVal + (idx - 2) * driftPerStep + (Math.random() - 0.5) * span * 0.04;
-        if (v < 0.05) v = 0.05;
-        v = Number(v.toFixed(rMax >= 50 ? 1 : 2));
-        records.push(enrichRecord({ code, value: v, unit: m.unit, optMin: oMin, optMax: oMax, refMin: rMin, refMax: rMax, date: dt }));
+        let v = Math.max(0.05, baseVal + (idx - 2) * driftPerStep + (Math.random() - 0.5) * span * 0.04);
+        records.push(enrichRecord({ code, value: Number(v.toFixed(rMax >= 50 ? 1 : 2)), unit: m.unit, optMin: oMin, optMax: oMax, refMin: rMin, refMax: rMax, date: dt }));
       });
     }
     return { records, outlierCodes: [...outlierSet] };
   }
-
   function loadRandomDemoDataset() {
     const { records, outlierCodes } = generateRandomDemoData();
     const label = 'Testdatasæt (tilfældigt)';
     const existing = window.savedDatasets.find(d => d.name === label);
     if (existing) { updateExistingDataset(existing.id, label, records); activateDataset(existing.id); }
-    else { saveNewDataset(label, records); }
+    else saveNewDataset(label, records);
     document.getElementById('importDrawer').classList.remove('open');
-    showStatus(`Genererede nyt tilfældigt testdatasæt (${records.length / 3} markører · 3 datoer · outliers bl.a.: ${outlierCodes.join(', ')}).`);
+    showStatus(`Genererede nyt tilfældigt testdatasæt (3 datoer · outliers bl.a.: ${outlierCodes.join(', ')}).`);
   }
 
   // =========================================================================
-  // 4. BONFRI AI-INDLÆSNING (MULTI-DATO GEMINI 3.5 FLASH-LITE) + LOKAL CSV
+  // 6. BONFRI AI-INDLÆSNING (MULTI-DATO) + LOKAL CSV
   // =========================================================================
-  function getWorkerUrl() {
-    return (localStorage.getItem(WORKER_URL_KEY) || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
-  }
-  function updateTokenIndicator() {
-    document.getElementById('tokenStatusDot').classList.toggle('ok', Boolean((localStorage.getItem(TOKEN_KEY) || '').trim()));
-  }
+  function getWorkerUrl() { return (localStorage.getItem(WORKER_URL_KEY) || DEFAULT_WORKER_URL).trim().replace(/\/+$/, ''); }
+  function updateTokenIndicator() { document.getElementById('tokenStatusDot').classList.toggle('ok', Boolean((localStorage.getItem(TOKEN_KEY) || '').trim())); }
 
   async function handleFiles(fileList) {
     document.getElementById('importDrawer').classList.remove('open');
     const files = Array.from(fileList || []);
     if (!files.length) return;
-    document.getElementById('importDrawer').classList.remove('open');
     const datasetLabel = files.length === 1 ? files[0].name.replace(/\.[^.]+$/, '') : `${files[0].name.replace(/\.[^.]+$/, '')} (+${files.length - 1})`;
     let extracted = [], usedAi = false;
 
@@ -1547,65 +1475,38 @@
         }
         if (!window.BloodParser) throw new Error('blood-parser.js kunne ikke indlæses.');
         const token = BloodParser.getAppToken();
-        if (!token) {
-          openTokenModal();
-          showStatus('Indtast din AI-kode for at udtrække data fra PDF, billeder eller Excel med Gemini 3.5 Flash-Lite.');
-          return;
-        }
+        if (!token) { openTokenModal(); showStatus('Indtast din AI-kode for at udtrække data fra PDF, billeder eller Excel.'); return; }
         usedAi = true;
         showLoader(`Udtrækker alle datoer og markører fra "${file.name}" med Gemini 3.5 Flash-Lite...`);
         const aiRes = await BloodParser.parseBloodTestFile(file, { workerUrl: getWorkerUrl(), token });
 
         if (Array.isArray(aiRes.dates) && aiRes.dates.length > 0) {
-          // Kompakt MULTI-DATO skema (f.eks. hele Pandonia Complete Results med 6 datoer)
           for (const m of (aiRes.markers || [])) {
             const vals = Array.isArray(m.values) ? m.values : [];
             aiRes.dates.forEach((dt, idx) => {
               const v = vals[idx];
               if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return;
-              extracted.push(enrichRecord({
-                code: m.code || m.raw_name,
-                canonical_id: m.canonical_id,
-                value: v,
-                unit: m.unit,
-                optMin: m.opt_min,
-                optMax: m.opt_max,
-                refMin: m.ref_min,
-                refMax: m.ref_max,
-                date: dt,
-                confidence: m.confidence
-              }));
+              extracted.push(enrichRecord({ code: m.code || m.raw_name, canonical_id: m.canonical_id, value: v, unit: m.unit, optMin: m.opt_min, optMax: m.opt_max, refMin: m.ref_min, refMax: m.ref_max, date: dt, confidence: m.confidence }));
             });
           }
         } else {
-          // Bagudkompatibelt enkelt-dato skema
           const testDate = aiRes.test_date || new Date().toISOString().slice(0, 10);
           for (const m of (aiRes.markers || [])) {
-            extracted.push(enrichRecord({
-              code: m.code || m.raw_name,
-              canonical_id: m.canonical_id,
-              value: m.value,
-              unit: m.unit,
-              optMin: m.opt_min,
-              optMax: m.opt_max,
-              refMin: m.ref_min,
-              refMax: m.ref_max,
-              date: testDate,
-              confidence: m.confidence
-            }));
+            extracted.push(enrichRecord({ code: m.code || m.raw_name, canonical_id: m.canonical_id, value: m.value, unit: m.unit, optMin: m.opt_min, optMax: m.opt_max, refMin: m.ref_min, refMax: m.ref_max, date: testDate, confidence: m.confidence }));
           }
         }
       }
-      hideLoader();
       if (!extracted.length) { showStatus('Ingen blodmarkører blev fundet i filen.'); return; }
       if (usedAi) {
         const uniqueDates = [...new Set(extracted.map(r => r.date))].sort();
-        showStatus(`Gemini 3.5 Flash-Lite fandt ${extracted.length} målinger fordelt på ${uniqueDates.length} dato(er). Kontrollér tallene herunder og klik "Godkend, gem & vis dashboard".`);
+        showStatus(`Gemini 3.5 Flash-Lite fandt ${extracted.length} målinger fordelt på ${uniqueDates.length} dato(er). Kontrollér tallene herunder.`);
         openReviewTable(extracted, null, datasetLabel);
       } else { saveOrMergeDataset(datasetLabel, extracted); }
     } catch (err) {
-      hideLoader();
       showStatus(`Fejl ved indlæsning: ${err.message}`);
+    } finally {
+      hideLoader();
+      document.getElementById('importDrawer').classList.remove('open');
     }
   }
 
@@ -1648,7 +1549,7 @@
   }
 
   // =========================================================================
-  // 5. DATALAGER & EKSAKT PANDONIA-SCORING
+  // 7. DATALAGER & EKSAKT PANDONIA-SCORING (RESPEKTERER UDELADTE MARKØRER)
   // =========================================================================
   function loadSavedDatasetsFromStorage() {
     try {
@@ -1687,86 +1588,41 @@
     refreshDatasetUI(); renderDashboard();
   }
 
-  // Pandonia SD & Penalization opslagstabeller (fra Pandonia-Biomarkers-MWH-290725.xlsx)
-  const PANDONIA_W1_TABLE = [
-    [0.0, 0.500], [0.5, 0.517], [1.0, 0.533], [1.5, 0.550], [2.0, 0.567],
-    [2.5, 0.583], [3.0, 0.600], [4.0, 0.617], [5.0, 0.633], [6.0, 0.650],
-    [7.0, 0.800]
-  ];
-
-  const PANDONIA_PEN_TABLE = [
-    [0.0, 1.0], [1.0, 1.0], [2.0, 1.0], [3.0, 1.1], [3.3, 1.5],
-    [3.6, 1.2], [3.9, 1.5], [4.2, 1.75], [4.5, 2.0], [4.8, 2.25],
-    [5.1, 3.0], [5.4, 3.33]
-  ];
-
-  const PANDONIA_SCORE_TABLE = [
-    [0.0, 100], [0.3, 100], [0.6, 99], [0.9, 98], [1.0, 97],
-    [2.0, 94], [3.0, 92], [3.3, 90], [3.6, 85], [3.9, 70],
-    [4.2, 65], [5.0, 60], [5.5, 50], [5.7, 40], [6.0, 30]
-  ];
-
+  const PANDONIA_W1_TABLE = [[0.0,0.500],[0.5,0.517],[1.0,0.533],[1.5,0.550],[2.0,0.567],[2.5,0.583],[3.0,0.600],[4.0,0.617],[5.0,0.633],[6.0,0.650],[7.0,0.800]];
+  const PANDONIA_PEN_TABLE = [[0.0,1.0],[1.0,1.0],[2.0,1.0],[3.0,1.1],[3.3,1.5],[3.6,1.2],[3.9,1.5],[4.2,1.75],[4.5,2.0],[4.8,2.25],[5.1,3.0],[5.4,3.33]];
+  const PANDONIA_SCORE_TABLE = [[0.0,100],[0.3,100],[0.6,99],[0.9,98],[1.0,97],[2.0,94],[3.0,92],[3.3,90],[3.6,85],[3.9,70],[4.2,65],[5.0,60],[5.5,50],[5.7,40],[6.0,30]];
   const SIGNALING_ADDON_CODES = new Set(['PSA', 'TSH', 'FT4', 'T3', 'TPOAB', 'SHBG', 'FT']);
 
-  function pandoniaVLookup(val, table) {
-    let res = table[0][1];
-    for (let i = 0; i < table.length; i++) {
-      if (val >= table[i][0]) res = table[i][1];
-      else break;
-    }
-    return res;
-  }
+  function pandoniaVLookup(val, table) { let res = table[0][1]; for (let i = 0; i < table.length; i++) { if (val >= table[i][0]) res = table[i][1]; else break; } return res; }
 
   function computePandoniaMarkerScore(r) {
     const hasRef = Number.isFinite(r.refMin) && Number.isFinite(r.refMax) && r.refMax > r.refMin;
     const hasOpt = Number.isFinite(r.optMin) && Number.isFinite(r.optMax) && r.optMax > r.optMin;
-
-    if (!Number.isFinite(r.value) || (!hasRef && !hasOpt)) {
-      return { score: 95, penalization: 1.0, numSd: 0 };
-    }
-
-    const oMin = hasOpt ? r.optMin : r.refMin;
-    const oMax = hasOpt ? r.optMax : r.refMax;
-    const rMin = hasRef ? r.refMin : oMin;
-    const rMax = hasRef ? r.refMax : oMax;
-
-    const muOpt = (oMin + oMax) / 2;
-    const sdOpt = (oMax - oMin) / 4;
-    const muRef = (rMin + rMax) / 2;
-    const sdRef = (rMax - rMin) / 4;
-
-    const nSdOpt = sdOpt > 0 ? Math.abs(muOpt - muRef) / sdOpt : 0;
-    const w1 = pandoniaVLookup(nSdOpt, PANDONIA_W1_TABLE);
-    const w2 = 1 - w1;
-    const sdComp = w1 * sdOpt + w2 * sdRef;
-
+    if (!Number.isFinite(r.value) || (!hasRef && !hasOpt)) return { score: 95, penalization: 1.0, numSd: 0 };
+    const oMin = hasOpt ? r.optMin : r.refMin, oMax = hasOpt ? r.optMax : r.refMax, rMin = hasRef ? r.refMin : oMin, rMax = hasRef ? r.refMax : oMax;
+    const muOpt = (oMin + oMax) / 2, sdOpt = (oMax - oMin) / 4, muRef = (rMin + rMax) / 2, sdRef = (rMax - rMin) / 4;
+    const w1 = pandoniaVLookup(sdOpt > 0 ? Math.abs(muOpt - muRef) / sdOpt : 0, PANDONIA_W1_TABLE);
+    const sdComp = w1 * sdOpt + (1 - w1) * sdRef;
     const numSd = sdComp > 0 ? Math.abs(muOpt - r.value) / sdComp : 0;
-    let penalization = pandoniaVLookup(numSd, PANDONIA_PEN_TABLE);
-    let score = pandoniaVLookup(numSd, PANDONIA_SCORE_TABLE);
-
-    const isOutOfRef = hasRef && (r.value < rMin || r.value > rMax);
-    if (isOutOfRef) {
-      penalization = Math.max(penalization, 1.25) * 1.35;
-      score = Math.min(score, 70);
-    }
-
+    let penalization = pandoniaVLookup(numSd, PANDONIA_PEN_TABLE), score = pandoniaVLookup(numSd, PANDONIA_SCORE_TABLE);
+    if (hasRef && (r.value < rMin || r.value > rMax)) { penalization = Math.max(penalization, 1.25) * 1.35; score = Math.min(score, 70); }
     return { score, penalization, numSd };
   }
 
   function computeAxisScoreFromRecords(items, axisId) {
     if (!items || !items.length) return null;
-    let scoredItems = items;
+    // Udelad markører påvirket af kosttilskud eller manuelt markeret som irrelevant
+    let activeItems = items.filter(r => !getExclusionReason(r.code));
+    if (!activeItems.length) return null;
     if (axisId === 'Signaling') {
-      const coreItems = items.filter(r => !SIGNALING_ADDON_CODES.has(String(r.code || '').toUpperCase()));
-      if (coreItems.length > 0) scoredItems = coreItems;
+      const coreItems = activeItems.filter(r => !SIGNALING_ADDON_CODES.has(String(r.code || '').toUpperCase()));
+      if (coreItems.length > 0) activeItems = coreItems;
     }
-    let sumWeighted = 0;
-    let sumPen = 0;
-    for (const r of scoredItems) {
+    let sumWeighted = 0, sumPen = 0;
+    for (const r of activeItems) {
       const ev = evaluateMarker(r);
       const pen = Number.isFinite(ev.penalization) ? ev.penalization : 1.0;
-      sumWeighted += ev.score * pen;
-      sumPen += pen;
+      sumWeighted += ev.score * pen; sumPen += pen;
     }
     return sumPen > 0 ? Math.round(sumWeighted / sumPen) : null;
   }
@@ -1784,12 +1640,10 @@
     const refLeft = toPct(refMin), refWidth = Math.max(2, toPct(refMax) - refLeft);
     const oMin = Number.isFinite(r.optMin) ? r.optMin : refMin, oMax = Number.isFinite(r.optMax) ? r.optMax : refMax;
     const optLeft = toPct(oMin), optWidth = hasOpt ? Math.max(2, toPct(oMax) - optLeft) : 0;
-
     const { score, penalization, numSd } = computePandoniaMarkerScore(r);
 
     if (hasRef && ((Number.isFinite(r.refMin) && r.value < r.refMin) || (Number.isFinite(r.refMax) && r.value > r.refMax))) {
-      const dir = (Number.isFinite(r.refMin) && r.value < r.refMin) ? 'Under reference' : 'Over reference';
-      return { status: 'out', label: dir, score, penalization, numSd, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
+      return { status: 'out', label: (Number.isFinite(r.refMin) && r.value < r.refMin) ? 'Under reference' : 'Over reference', score, penalization, numSd, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
     }
     if (hasOpt && ((Number.isFinite(r.optMin) && r.value < r.optMin) || (Number.isFinite(r.optMax) && r.value > r.optMax))) {
       return { status: 'ref', label: 'Inden for klinisk ref.', score, penalization, numSd, dotPos, prevDotPos, refLeft, refWidth, optLeft, optWidth, hasOpt };
@@ -1799,41 +1653,49 @@
 
   function computeAxisScores(recordsForDate) {
     const scores = {};
-    for (const ax of AXES) {
-      const items = recordsForDate.filter(r => r.axis === ax.id);
-      scores[ax.id] = computeAxisScoreFromRecords(items, ax.id);
-    }
+    for (const ax of AXES) scores[ax.id] = computeAxisScoreFromRecords(recordsForDate.filter(r => r.axis === ax.id), ax.id);
     const valid = Object.values(scores).filter(v => v !== null);
     return { scores, overall: valid.length ? Math.round(valid.reduce((a, b) => a + b, 0) / valid.length) : null };
   }
 
+  // Hjælper: Bygger "Samlet seneste" (nyeste måling pr. markør på tværs af alle datoer)
+  function getCombinedLatestSet() {
+    const map = new Map();
+    const sorted = [...allRecords].sort((a, b) => b.date.localeCompare(a.date));
+    for (const r of sorted) {
+      const k = r.code.toUpperCase();
+      if (!map.has(k)) map.set(k, r);
+    }
+    return [...map.values()];
+  }
+
   function destroyAreaCharts() { for (const ch of areaChartInstances.values()) { try { ch.destroy(); } catch (_) {} } areaChartInstances.clear(); }
 
-  function renderRadar(currentScores, prevScores, selectedDate, olderDate) {
+  function renderRadar(currentScores, prevScores, labelCurrent, olderDate) {
     const ctx = document.getElementById('radarChart').getContext('2d');
     if (radarChartInstance) radarChartInstance.destroy();
     const overlay = document.getElementById('radarEmptyOverlay');
     const datasets = [];
-    if (currentScores && selectedDate) {
+    if (currentScores && labelCurrent) {
       overlay.classList.remove('visible');
-      datasets.push({ label: `Seneste (${formatDateDa(selectedDate)})`, data: AXES.map(a => currentScores[a.id] ?? 0), backgroundColor: 'rgba(1, 63, 88, 0.24)', borderColor: '#013F58', borderWidth: 2.6, pointBackgroundColor: '#013F58', pointRadius: 4.5 });
+      datasets.push({ label: labelCurrent, data: AXES.map(a => currentScores[a.id] ?? 0), backgroundColor: 'rgba(1, 63, 88, 0.24)', borderColor: '#013F58', borderWidth: 2.6, pointBackgroundColor: '#013F58', pointRadius: 4.5 });
       if (olderDate && prevScores) {
         datasets.push({ label: `Forrige (${formatDateDa(olderDate)})`, data: AXES.map(a => prevScores[a.id] ?? 0), backgroundColor: 'rgba(182, 204, 215, 0.14)', borderColor: 'rgba(148, 133, 123, 0.6)', borderDash: [5, 4], borderWidth: 1.8, pointRadius: 3 });
-        document.getElementById('radarSubtitle').textContent = `Seneste (${formatDateDa(selectedDate)}) vs. forrige (${formatDateDa(olderDate)}).`;
-      } else { document.getElementById('radarSubtitle').textContent = `Beregnet ud fra målingen ${formatDateDa(selectedDate)}.`; }
+        document.getElementById('radarSubtitle').textContent = `${labelCurrent} vs. forrige (${formatDateDa(olderDate)}).`;
+      } else { document.getElementById('radarSubtitle').textContent = `Beregnet ud fra ${labelCurrent}.`; }
     } else {
       overlay.classList.add('visible');
-      document.getElementById('radarSubtitle').textContent = 'Mangler data – indlæs fil eller generér et testdatasæt.';
+      document.getElementById('radarSubtitle').textContent = 'Mangler data – indlæs fil, indtast måling eller generér testdatasæt.';
       datasets.push({ label: 'Mangler data', data: AXES.map(() => null), borderColor: 'transparent', backgroundColor: 'transparent', pointRadius: 0 });
     }
-    radarChartInstance = new Chart(ctx, { type: 'radar', data: { labels: AXES.map(a => a.id), datasets }, options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent', font: { size: 9 } }, pointLabels: { color: '#013F58', font: { family: 'Montserrat', size: 11, weight: '600' } } } }, plugins: { legend: { display: Boolean(currentScores && selectedDate), position: 'bottom' } } } });
+    radarChartInstance = new Chart(ctx, { type: 'radar', data: { labels: AXES.map(a => a.id), datasets }, options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent', font: { size: 9 } }, pointLabels: { color: '#013F58', font: { family: 'Montserrat', size: 11, weight: '600' } } } }, plugins: { legend: { display: Boolean(currentScores && labelCurrent), position: 'bottom' } } } });
   }
 
-  function renderDynamicAnalysis(currentSet, prevRecordByCode, curAxis, selectedDate, olderDate) {
+  function renderDynamicAnalysis(currentSet, prevRecordByCode, curAxis, viewLabel, olderDate) {
     const card = document.getElementById('analysisCard'), grid = document.getElementById('analysisGrid'), ratioStrip = document.getElementById('derivedRatiosStrip');
     if (!currentSet.length) { card.style.display = 'none'; return; }
     card.style.display = 'block';
-    document.getElementById('analysisSubtitle').textContent = `Måling fra ${formatDateDa(selectedDate)} (${currentSet.length} biomarkører) – lokal regnemotor + valgfri AI-syntese.`;
+    document.getElementById('analysisSubtitle').textContent = `${viewLabel} (${currentSet.length} biomarkører) – lokal regnemotor + valgfri AI-syntese.`;
 
     const byCode = new Map(currentSet.map(r => [r.code.toUpperCase(), r.value]));
     const ratios = [];
@@ -1843,91 +1705,76 @@
     if (byCode.has('T') && byCode.has('SHBG') && byCode.get('SHBG') > 0) { const v = +((byCode.get('T') / byCode.get('SHBG')) * 100).toFixed(1); ratios.push({ name: 'FAI', val: `${fmtDa(v, 1)} %`, cls: v >= 40 && v <= 95 ? 'opt' : 'ref' }); }
     ratioStrip.innerHTML = ratios.map(rt => `<div class="ratio-pill-card"><span>${rt.name}:</span><strong>${rt.val}</strong><span class="status-chip ${rt.cls}" style="margin:0;">${rt.cls === 'opt' ? 'Optimal' : (rt.cls === 'ref' ? 'Moderat' : 'Fokus')}</span></div>`).join('');
 
-    const evaluated = currentSet.map(r => ({ r, ev: evaluateMarker(r), prev: prevRecordByCode.get(r.code.toUpperCase()) }));
-    const outItems = evaluated.filter(x => x.ev.status === 'out'), refItems = evaluated.filter(x => x.ev.status === 'ref'), optItems = evaluated.filter(x => x.ev.status === 'opt');
+    // Filtrér udeladte/tilskudspåvirkede markører fra Fokus-listen
+    const activeEvaluated = currentSet.filter(r => !getExclusionReason(r.code)).map(r => ({ r, ev: evaluateMarker(r), prev: prevRecordByCode.get(r.code.toUpperCase()) }));
+    const outItems = activeEvaluated.filter(x => x.ev.status === 'out'), refItems = activeEvaluated.filter(x => x.ev.status === 'ref'), optItems = activeEvaluated.filter(x => x.ev.status === 'opt');
     const bestAxes = AXES.map(a => ({ id: a.id, score: curAxis.scores[a.id] })).filter(a => a.score !== null).sort((a, b) => b.score - a.score).slice(0, 2);
-    const strengths = [`<li><strong>${optItems.length} af ${currentSet.length} markører</strong> ligger i det optimale interval.</li>`].concat(bestAxes.map(a => `<li>Stærkeste område: <strong>${a.id}</strong> (score ${a.score}/100).</li>`));
+    const strengths = [`<li><strong>${optItems.length} af ${activeEvaluated.length} aktive markører</strong> ligger i det optimale interval.</li>`].concat(bestAxes.map(a => `<li>Stærkeste område: <strong>${a.id}</strong> (score ${a.score}/100).</li>`));
     const focus = outItems.slice(0, 4).map(({ r, ev }) => `<li><strong>${escapeHtml(r.name)} (${escapeHtml(r.code)}):</strong> ${fmtDa(r.value)} ${escapeHtml(r.unit)} – <em>${ev.label}</em>.</li>`);
     if (focus.length < 4) refItems.slice(0, 4 - focus.length).forEach(({ r }) => focus.push(`<li><strong>${escapeHtml(r.name)} (${escapeHtml(r.code)}):</strong> ${fmtDa(r.value)} ${escapeHtml(r.unit)} – inden for klinisk ref., uden for optimal.</li>`));
-    if (!focus.length) focus.push('<li>Alle målte biomarkører ligger optimalt.</li>');
+    if (!focus.length) focus.push('<li>Alle relevante biomarkører ligger optimalt.</li>');
     const trendLines = [];
-    if (olderDate) evaluated.filter(x => x.prev && Math.abs(x.r.value - x.prev.value) > 0.01).slice(0, 4).forEach(x => trendLines.push(`<li><strong>${escapeHtml(x.r.code)}:</strong> ${fmtDa(x.prev.value)} → ${fmtDa(x.r.value)} ${escapeHtml(x.r.unit)}</li>`));
-    if (!trendLines.length) trendLines.push('<li>Upload flere måledatoer for at følge udviklingen over tid.</li>');
+    if (olderDate) activeEvaluated.filter(x => x.prev && Math.abs(x.r.value - x.prev.value) > 0.01).slice(0, 4).forEach(x => trendLines.push(`<li><strong>${escapeHtml(x.r.code)}:</strong> ${fmtDa(x.prev.value)} → ${fmtDa(x.r.value)} ${escapeHtml(x.r.unit)}</li>`));
+    if (!trendLines.length) trendLines.push('<li>Tilføj flere måledatoer for at følge udviklingen over tid.</li>');
 
     grid.innerHTML = `<div class="analysis-box ok"><h3>Styrker i rapporten</h3><ul class="analysis-list">${strengths.join('')}</ul></div><div class="analysis-box focus"><h3>Fokus &amp; outliers</h3><ul class="analysis-list">${focus.join('')}</ul></div><div class="analysis-box trend"><h3>Udvikling over tid</h3><ul class="analysis-list">${trendLines.join('')}</ul></div>`;
   }
 
+  // Lag 2: AI-syntese med kosttilskud & udeladte markører
   document.getElementById('runAiSynthesisBtn').addEventListener('click', async () => {
-    const selectedDate = document.getElementById('dateSelect').value;
-    const currentSet = allRecords.filter(r => r.date === selectedDate);
+    const selVal = document.getElementById('dateSelect').value;
+    const currentSet = selVal === '__LATEST_COMBINED__' ? getCombinedLatestSet() : allRecords.filter(r => r.date === selVal);
     if (!currentSet.length || !window.BloodParser) return;
     const token = BloodParser.getAppToken();
-    if (!token) { openTokenModal(); showStatus('Indtast din AI-kode for at køre AI-syntese med Gemini 3.5 Flash-Lite.'); return; }
+    if (!token) { openTokenModal(); showStatus('Indtast din AI-kode for at køre AI-syntese.'); return; }
 
     const p = getProfile();
+    const supplements = [];
+    if (p.suppCreatine) supplements.push('Kreatintilskud (forhøjer naturligt Kreatinin/Crea)');
+    if (p.suppTraining) supplements.push('Hård træning <48t før blodprøve (kan påvirke AST/CK)');
+    if (p.suppBiotin) supplements.push('Højdosis Biotin (kan påvirke TSH/fT4/T)');
+
     const summaryPayload = {
-      test_date: selectedDate,
+      view_date: selVal === '__LATEST_COMBINED__' ? 'Samlet seneste på tværs af datoer' : selVal,
       biological_age_phenoage: lastComputedPhenoAge,
+      supplements_and_context: supplements,
       profile_context: {
-        sex: p.sex || 'ikke oplyst',
-        age: p.age ? Number(p.age) : null,
+        sex: p.sex || 'ikke oplyst', age: p.age ? Number(p.age) : null,
         whtr: (p.height && p.waist) ? +(p.waist / p.height).toFixed(2) : null,
         whr: (p.waist && p.hip) ? +(p.waist / p.hip).toFixed(2) : null,
-        grip_kg: p.grip ? Number(p.grip) : null,
-        resting_hr_bpm: p.rhr ? Number(p.rhr) : null,
-        hrv_rmssd_ms: p.hrv ? Number(p.hrv) : null
+        grip_kg: p.grip ? Number(p.grip) : null, resting_hr_bpm: p.rhr ? Number(p.rhr) : null, hrv_rmssd_ms: p.hrv ? Number(p.hrv) : null
       },
-      markers: currentSet.map(r => ({
-        code: r.code, name: r.name, value: r.value, unit: r.unit,
-        zone: evaluateMarker(r).status,
-        optimal: `${r.optMin ?? ''}-${r.optMax ?? ''}`,
-        reference: `${r.refMin ?? ''}-${r.refMax ?? ''}`
-      }))
+      markers: currentSet.map(r => {
+        const exclReason = getExclusionReason(r.code);
+        return {
+          code: r.code, name: r.name, value: r.value, unit: r.unit, date: r.date,
+          zone: evaluateMarker(r).status,
+          optimal: `${r.optMin ?? ''}-${r.optMax ?? ''}`,
+          reference: `${r.refMin ?? ''}-${r.refMax ?? ''}`,
+          excluded_from_score: Boolean(exclReason),
+          exclude_reason: exclReason || null
+        };
+      })
     };
 
     try {
-      showLoader('Genererer handlingsorienteret AI-analyse med Gemini 3.5 Flash-Lite...');
+      showLoader('Genererer kontekstbevidst AI-analyse med Gemini 3.5 Flash-Lite...');
       const synth = await BloodParser.requestAiSynthesis(summaryPayload, { workerUrl: getWorkerUrl(), token });
-      hideLoader();
-
       const optGuides = Array.isArray(synth.optimization_guides) ? synth.optimization_guides : [];
       const patterns = Array.isArray(synth.cross_marker_patterns) ? synth.cross_marker_patterns : [];
       const strengths = Array.isArray(synth.strengths) ? synth.strengths : [];
-
       const box = document.getElementById('aiSynthesisBox');
       box.innerHTML = `
-        <span class="ai-badge">Gemini 3.5 Flash-Lite · Personlig AI-analyse &amp; 3-punkts guider</span>
+        <span class="ai-badge">Gemini 3.5 Flash-Lite · Kontekstbevidst AI-analyse</span>
         <h3>${escapeHtml(synth.headline || 'Samlet AI-syntese')}</h3>
         <p style="font-size:0.88rem;margin:4px 0 14px;">${escapeHtml(synth.executive_summary || '')}</p>
-        ${optGuides.length ? `
-          <div class="opt-driver-grid" style="margin-bottom:14px;">
-            ${optGuides.map(g => `
-              <div class="opt-driver-card">
-                <div class="opt-driver-top">
-                  <span class="opt-driver-title">${escapeHtml(g.marker_name)}</span>
-                  <span class="opt-driver-dir">Bør ${escapeHtml(g.direction)}</span>
-                </div>
-                <div class="opt-driver-meta">${escapeHtml(g.why_it_matters || '')}</div>
-                <ol class="opt-driver-steps">${(g.three_actions || []).map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ol>
-              </div>`).join('')}
-          </div>` : ''}
-        ${patterns.length ? `
-          <div style="margin-top:8px;">
-            <strong style="font-size:0.84rem;color:var(--petrol);">Sammenhænge på tværs af markører:</strong>
-            ${patterns.map(pt => `<div class="ai-pattern-card"><strong>${escapeHtml(pt.title)}</strong> <span style="font-size:0.74rem;color:var(--muted);">(${(pt.involved_markers || []).map(escapeHtml).join(', ')})</span><div style="margin-top:3px;">${escapeHtml(pt.insight)}</div></div>`).join('')}
-          </div>` : ''}
-        ${strengths.length ? `
-          <div style="margin-top:12px;font-size:0.84rem;">
-            <strong style="color:var(--status-opt);">Det der allerede fungerer godt:</strong>
-            <ul style="margin:6px 0 0;padding-left:18px;">${strengths.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
-          </div>` : ''}
-        <p style="font-size:0.75rem;color:var(--muted);margin:10px 0 0;">${escapeHtml(synth.medical_disclaimer_note || '')}</p>
-      `;
+        ${optGuides.length ? `<div class="opt-driver-grid" style="margin-bottom:14px;">${optGuides.map(g => `<div class="opt-driver-card"><div class="opt-driver-top"><span class="opt-driver-title">${escapeHtml(g.marker_name)}</span><span class="opt-driver-dir">Bør ${escapeHtml(g.direction)}</span></div><div class="opt-driver-meta">${escapeHtml(g.why_it_matters || '')}</div><ol class="opt-driver-steps">${(g.three_actions || []).map(a => `<li>${escapeHtml(a)}</li>`).join('')}</ol></div>`).join('')}</div>` : ''}
+        ${patterns.length ? `<div style="margin-top:8px;"><strong style="font-size:0.84rem;color:var(--petrol);">Sammenhænge på tværs af markører:</strong>${patterns.map(pt => `<div class="ai-pattern-card"><strong>${escapeHtml(pt.title)}</strong> <span style="font-size:0.74rem;color:var(--muted);">(${(pt.involved_markers || []).map(escapeHtml).join(', ')})</span><div style="margin-top:3px;">${escapeHtml(pt.insight)}</div></div>`).join('')}</div>` : ''}
+        ${strengths.length ? `<div style="margin-top:12px;font-size:0.84rem;"><strong style="color:var(--status-opt);">Det der allerede fungerer godt:</strong><ul style="margin:6px 0 0;padding-left:18px;">${strengths.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul></div>` : ''}
+        <p style="font-size:0.75rem;color:var(--muted);margin:10px 0 0;">${escapeHtml(synth.medical_disclaimer_note || '')}</p>`;
       box.classList.add('visible');
-    } catch (err) {
-      hideLoader();
-      showStatus(`AI-syntese fejlede: ${err.message}`);
-    }
+    } catch (err) { showStatus(`AI-syntese fejlede: ${err.message}`); }
+    finally { hideLoader(); }
   });
 
   function renderDashboard() {
@@ -1945,8 +1792,9 @@
       document.getElementById('rangeLegend').style.display = 'none';
       document.getElementById('trendCard').style.display = 'none';
       document.getElementById('analysisCard').style.display = 'none';
-      document.getElementById('markersContainer').innerHTML = `<div class="empty-markers-box"><h3>Mangler bloddata</h3><p>Indlæs en Pandonia-PDF, et skærmbillede fra Sundhed.dk eller et Excel-ark – eller prøv et tilfældigt testdatasæt.</p><div class="btn-row" style="justify-content:center;"><button type="button" class="btn btn-primary btn-sm" id="emptyOpenImportBtn">+ Indlæs data (AI / Fil)</button><button type="button" class="btn btn-secondary btn-sm" id="emptyDemoBtn">Generér tilfældigt testdatasæt</button></div></div>`;
+      document.getElementById('markersContainer').innerHTML = `<div class="empty-markers-box"><h3>Mangler bloddata</h3><p>Indlæs en Pandonia-PDF, indtast en enkelt måling (fx CRP), eller prøv et tilfældigt testdatasæt.</p><div class="btn-row" style="justify-content:center;"><button type="button" class="btn btn-primary btn-sm" id="emptyOpenImportBtn">+ Indlæs fil (AI)</button><button type="button" class="btn btn-secondary btn-sm" id="emptyManualBtn">+ Indtast måling</button><button type="button" class="btn btn-subtle btn-sm" id="emptyDemoBtn">Tilfældigt testdatasæt</button></div></div>`;
       document.getElementById('emptyOpenImportBtn').addEventListener('click', () => document.getElementById('importDrawer').classList.add('open'));
+      document.getElementById('emptyManualBtn').addEventListener('click', openManualEntryModal);
       document.getElementById('emptyDemoBtn').addEventListener('click', loadRandomDemoDataset);
       renderPersonalAndLongevity([]); syncAttiaFromBlood([], null, []);
       return;
@@ -1957,39 +1805,48 @@
     const dates = [...new Set(allRecords.map(r => r.date))].sort().reverse();
     const dateSelect = document.getElementById('dateSelect');
     const prevSel = dateSelect.value;
-    dateSelect.innerHTML = dates.map((d, idx) => `<option value="${d}">${idx === 0 ? 'Seneste: ' : 'Måling: '}${formatDateDa(d)}</option>`).join('');
-    dateSelect.value = (prevSel && dates.includes(prevSel)) ? prevSel : dates[0];
+    const multiDateOpt = dates.length >= 2 ? '<option value="__LATEST_COMBINED__">Samlet seneste (alle markører)</option>' : '';
+    dateSelect.innerHTML = multiDateOpt + dates.map((d, idx) => `<option value="${d}">${idx === 0 ? 'Seneste dato: ' : 'Måling: '}${formatDateDa(d)}</option>`).join('');
+    if (prevSel && (prevSel === '__LATEST_COMBINED__' || dates.includes(prevSel))) dateSelect.value = prevSel;
+    else dateSelect.value = dates.length >= 2 ? '__LATEST_COMBINED__' : dates[0];
 
-    const selectedDate = dateSelect.value;
-    const currentSet = allRecords.filter(r => r.date === selectedDate);
-    const olderDate = dates.find(d => d < selectedDate);
+    const selVal = dateSelect.value;
+    const isCombined = selVal === '__LATEST_COMBINED__';
+    const currentSet = isCombined ? getCombinedLatestSet() : allRecords.filter(r => r.date === selVal);
+    const viewLabel = isCombined ? 'Samlet seneste (alle markører)' : `Måling ${formatDateDa(selVal)}`;
+    const refDateForOlder = isCombined ? dates[0] : selVal;
+    const olderDate = dates.find(d => d < refDateForOlder);
     const olderSet = olderDate ? allRecords.filter(r => r.date === olderDate) : [];
+
     const prevRecordByCode = new Map();
-    allRecords.filter(r => r.date < selectedDate).sort((a, b) => b.date.localeCompare(a.date)).forEach(r => { const k = r.code.toUpperCase(); if (!prevRecordByCode.has(k)) prevRecordByCode.set(k, r); });
+    for (const r of currentSet) {
+      const earlier = allRecords.filter(x => x.code.toUpperCase() === r.code.toUpperCase() && x.date < r.date).sort((a, b) => b.date.localeCompare(a.date));
+      if (earlier.length) prevRecordByCode.set(r.code.toUpperCase(), earlier[0]);
+    }
 
     const curAxis = computeAxisScores(currentSet);
     const prevAxis = olderDate ? computeAxisScores(olderSet) : null;
-    renderRadar(curAxis.scores, prevAxis ? prevAxis.scores : null, selectedDate, olderDate);
+    renderRadar(curAxis.scores, prevAxis ? prevAxis.scores : null, viewLabel, olderDate);
     renderPersonalAndLongevity(currentSet);
-    renderDynamicAnalysis(currentSet, prevRecordByCode, curAxis, selectedDate, olderDate);
-    syncAttiaFromBlood(currentSet, selectedDate, dates);
+    renderDynamicAnalysis(currentSet, prevRecordByCode, curAxis, viewLabel, olderDate);
+    syncAttiaFromBlood(currentSet, isCombined ? dates[0] : selVal, dates);
 
     document.getElementById('overallScore').textContent = curAxis.overall ?? '–';
-    document.getElementById('overviewDateTitle').textContent = `Overblik – ${formatDateDa(selectedDate)}`;
+    document.getElementById('overviewDateTitle').textContent = `Overblik – ${viewLabel}`;
     document.getElementById('overviewSummaryText').textContent = 'Klik på en akse herunder for at filtrere biomarkørerne.';
 
     const overallDeltaRow = document.getElementById('overallDeltaRow');
     if (curAxis.overall !== null && prevAxis && prevAxis.overall !== null) {
       const diff = curAxis.overall - prevAxis.overall;
       overallDeltaRow.innerHTML = `<span class="axis-prev">Forrige (${formatDateDa(olderDate)}): ${prevAxis.overall}</span> <span class="axis-delta ${diff > 0 ? 'up' : (diff < 0 ? 'down' : 'flat')}">${diff > 0 ? `▲ +${diff}` : (diff < 0 ? `▼ ${diff}` : '● 0')}</span>`;
-    } else { overallDeltaRow.innerHTML = '<span class="axis-prev">Første måling i datasættet</span>'; }
+    } else overallDeltaRow.innerHTML = '<span class="axis-prev">Første måling i datasættet</span>';
 
     const axisGrid = document.getElementById('axisMiniGrid');
     axisGrid.innerHTML = AXES.map(ax => `<div class="axis-tile" data-axis="${ax.id}"><div class="axis-tile-name">${ax.id}</div><div class="axis-tile-score"><strong>${curAxis.scores[ax.id] ?? '–'}</strong></div></div>`).join('');
     axisGrid.querySelectorAll('.axis-tile').forEach(t => t.addEventListener('click', () => { activeAxis = t.dataset.axis; expandedAxes.add(activeAxis); renderDashboard(); document.getElementById('markersContainer').scrollIntoView({ behavior: 'smooth' }); }));
 
     let optCount = 0, refCount = 0, outCount = 0;
-    currentSet.forEach(r => { const st = evaluateMarker(r).status; if (st === 'opt') optCount++; else if (st === 'ref') refCount++; else outCount++; });
+    currentSet.filter(r => !getExclusionReason(r.code)).forEach(r => { const st = evaluateMarker(r).status; if (st === 'opt') optCount++; else if (st === 'ref') refCount++; else outCount++; });
     document.getElementById('kpiTotal').textContent = currentSet.length;
     document.getElementById('kpiOpt').textContent = optCount;
     document.getElementById('kpiRef').textContent = refCount;
@@ -2024,9 +1881,32 @@
         for (const r of items) {
           const prevRec = prevRecordByCode.get(r.code.toUpperCase()), prevVal = prevRec ? prevRec.value : NaN;
           const ev = evaluateMarker(r, prevVal);
+          const exclReason = getExclusionReason(r.code);
+          const isManualExcl = Boolean(getManualExclusions()[r.code.toUpperCase()]);
           const optText = (Number.isFinite(r.optMin) && Number.isFinite(r.optMax)) ? `${fmtDa(r.optMin)}–${fmtDa(r.optMax)} ${r.unit}` : '–';
           const refText = (Number.isFinite(r.refMin) && Number.isFinite(r.refMax)) ? `${fmtDa(r.refMin)}–${fmtDa(r.refMax)} ${r.unit}` : '–';
-          html += `<article class="marker-card"><div class="marker-top"><div><div class="marker-name"><span>${escapeHtml(r.name)}</span><span class="marker-code">${escapeHtml(r.code)}</span></div><div class="marker-intervals"><span class="interval-tag opt">Optimal: ${escapeHtml(optText)}</span><span class="interval-tag ref">Ref: ${escapeHtml(refText)}</span></div></div><div class="marker-val-wrap"><div><span class="marker-val">${fmtDa(r.value)}</span><span class="marker-unit">${escapeHtml(r.unit)}</span></div>${prevRec ? `<div class="marker-prev-date">Forrige (${formatDateDa(prevRec.date)}): ${fmtDa(prevVal)}</div>` : ''}<span class="status-chip ${ev.status}">${ev.label}</span></div></div><div class="range-wrap"><div class="range-track"><div class="range-ref-zone" style="left:${ev.refLeft}%;width:${ev.refWidth}%;"></div>${ev.hasOpt ? `<div class="range-opt-zone" style="left:${ev.optLeft}%;width:${ev.optWidth}%;"></div>` : ''}${ev.prevDotPos !== null ? `<div class="range-dot-prev" style="left:${ev.prevDotPos}%;"></div>` : ''}<div class="range-dot ${ev.status}" style="left:${ev.dotPos}%;"></div><span class="range-dot-cur-label" style="left:${ev.dotPos}%;">${fmtDa(r.value)}</span></div><div class="range-labels"><span>Lav</span><span>${Number.isFinite(r.refMin) ? fmtDa(r.refMin) : ''}</span><span>${Number.isFinite(r.refMax) ? fmtDa(r.refMax) : ''}</span><span>Høj</span></div></div>${r.note ? `<div class="marker-note">${escapeHtml(r.note)}</div>` : ''}</article>`;
+          html += `<article class="marker-card ${exclReason ? 'excluded' : ''}">
+            <div class="marker-top">
+              <div>
+                <div class="marker-name"><span>${escapeHtml(r.name)}</span><span class="marker-code">${escapeHtml(r.code)}</span></div>
+                <div class="marker-intervals"><span class="interval-tag opt">Optimal: ${escapeHtml(optText)}</span><span class="interval-tag ref">Ref: ${escapeHtml(refText)}</span></div>
+              </div>
+              <div class="marker-val-wrap">
+                <div><span class="marker-val">${fmtDa(r.value)}</span><span class="marker-unit">${escapeHtml(r.unit)}</span></div>
+                <div class="marker-prev-date">Målt ${formatDateDa(r.date)}${prevRec ? ` · Forrige: ${fmtDa(prevVal)}` : ''}</div>
+                ${exclReason ? `<span class="status-chip excl">${escapeHtml(exclReason)} · Udeladt</span>` : `<span class="status-chip ${ev.status}">${ev.label}</span>`}
+              </div>
+            </div>
+            <div class="range-wrap">
+              <div class="range-track"><div class="range-ref-zone" style="left:${ev.refLeft}%;width:${ev.refWidth}%;"></div>${ev.hasOpt ? `<div class="range-opt-zone" style="left:${ev.optLeft}%;width:${ev.optWidth}%;"></div>` : ''}${ev.prevDotPos !== null ? `<div class="range-dot-prev" style="left:${ev.prevDotPos}%;"></div>` : ''}<div class="range-dot ${ev.status}" style="left:${ev.dotPos}%;"></div><span class="range-dot-cur-label" style="left:${ev.dotPos}%;">${fmtDa(r.value)}</span></div>
+              <div class="range-labels"><span>Lav</span><span>${Number.isFinite(r.refMin) ? fmtDa(r.refMin) : ''}</span><span>${Number.isFinite(r.refMax) ? fmtDa(r.refMax) : ''}</span><span>Høj</span></div>
+            </div>
+            ${r.note ? `<div class="marker-note">${escapeHtml(r.note)}</div>` : ''}
+            <div class="marker-footer-row no-print">
+              <span style="font-size:0.72rem;color:var(--muted);">${exclReason ? 'Tæller ikke med i score/AI-fokus' : 'Indgår i akse-score og AI-analyse'}</span>
+              <button type="button" class="btn btn-ghost btn-xs" data-toggle-excl="${escapeHtml(r.code)}">${isManualExcl ? 'Medtag i score igen' : 'Udelad af score'}</button>
+            </div>
+          </article>`;
         }
         html += '</div></div></div>';
       }
@@ -2037,10 +1917,12 @@
         btn.setAttribute('aria-expanded', String(open)); btn.querySelector('.toggle-txt').textContent = open ? 'Skjul detaljer' : 'Vis detaljer';
         if (open) expandedAxes.add(axId); else expandedAxes.delete(axId);
       }));
+      container.querySelectorAll('button[data-toggle-excl]').forEach(btn => btn.addEventListener('click', () => toggleMarkerExclusion(btn.dataset.toggleExcl)));
+
       for (const axisId of grouped.keys()) {
         const canvas = document.getElementById('areaChart_' + axisId.replace(/[^a-zA-Z0-9_-]/g, '_')); if (!canvas) continue;
-        const pts = ascDates.map(d => { const recs = allRecords.filter(r => r.date === d && r.axis === axisId); return computeAxisScoreFromRecords(recs, axisId); });
-        areaChartInstances.set(axisId, new Chart(canvas.getContext('2d'), { type: 'line', data: { labels: ascDates.map(formatDateDa), datasets: [{ data: pts, borderColor: '#013F58', backgroundColor: 'rgba(1,63,88,0.1)', borderWidth: 2.5, fill: true, tension: 0.25, pointRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 105 } } } }));
+        const pts = ascDates.map(d => computeAxisScoreFromRecords(allRecords.filter(r => r.date === d && r.axis === axisId), axisId));
+        areaChartInstances.set(axisId, new Chart(canvas.getContext('2d'), { type: 'line', data: { labels: ascDates.map(formatDateDa), datasets: [{ data: pts, borderColor: '#013F58', backgroundColor: 'rgba(1,63,88,0.1)', borderWidth: 2.5, fill: true, tension: 0.25, pointRadius: 4, spanGaps: true }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 105 } } } }));
       }
     }
 
@@ -2052,7 +1934,7 @@
       sel.innerHTML = uniqueCodes.map(c => { const s = allRecords.find(r => r.code === c); return `<option value="${escapeHtml(c)}">${escapeHtml(s.name)} (${escapeHtml(c)})</option>`; }).join('');
       if (uniqueCodes.includes(cur)) sel.value = cur;
       renderTrendChart(sel.value);
-    } else { trendCard.style.display = 'none'; }
+    } else trendCard.style.display = 'none';
   }
 
   function renderTrendChart(code) {
@@ -2067,26 +1949,16 @@
   }
 
   // =========================================================================
-  // 7. ATTIA-FANE
+  // 8. ATTIA-FANE
   // =========================================================================
   const attiaActiveState = { ratio: true, hba1c: true, alt: true, whr: true, apob: false, grip: false };
-  function attiaApplyVisualState(id) {
-    const card = document.getElementById('attia-card-' + id), btn = document.getElementById('attia-btn-' + id);
-    if (!card || !btn) return;
-    card.classList.toggle('is-collapsed', !attiaActiveState[id]);
-    btn.classList.toggle('is-on', attiaActiveState[id]);
-  }
+  function attiaApplyVisualState(id) { const card = document.getElementById('attia-card-' + id), btn = document.getElementById('attia-btn-' + id); if (!card || !btn) return; card.classList.toggle('is-collapsed', !attiaActiveState[id]); btn.classList.toggle('is-on', attiaActiveState[id]); }
   function attiaToggleCard(id) { attiaActiveState[id] = !attiaActiveState[id]; attiaApplyVisualState(id); attiaCalcAll(); }
 
   function syncAttiaFromBlood(currentSet, selectedDate, allDates) {
     const syncText = document.getElementById('attiaSyncText'), attiaDateSel = document.getElementById('attiaDateSelect'), resyncBtn = document.getElementById('attiaResyncBtn');
     const byCode = new Map((currentSet || []).map(r => [r.code.toUpperCase(), r.value]));
-    if (!currentSet.length || !selectedDate) {
-      syncText.textContent = 'Ingen bloddata indlæst endnu – indlæs en fil eller et testdatasæt, eller indtast manuelt.';
-      attiaDateSel.style.display = 'none'; resyncBtn.style.display = 'none';
-      ['ratio', 'hba1c', 'alt', 'apob'].forEach(id => document.getElementById('attia-src-' + id).classList.remove('visible'));
-      attiaCalcAll(); return;
-    }
+    if (!currentSet.length || !selectedDate) { syncText.textContent = 'Ingen bloddata indlæst endnu.'; attiaDateSel.style.display = 'none'; resyncBtn.style.display = 'none'; ['ratio', 'hba1c', 'alt', 'apob'].forEach(id => document.getElementById('attia-src-' + id).classList.remove('visible')); attiaCalcAll(); return; }
     attiaDateSel.innerHTML = allDates.map((d, i) => `<option value="${d}">${i === 0 ? 'Seneste: ' : ''}${formatDateDa(d)}</option>`).join('');
     attiaDateSel.value = selectedDate; attiaDateSel.style.display = 'inline-block'; resyncBtn.style.display = 'inline-flex';
     const synced = [];
@@ -2101,50 +1973,17 @@
   function attiaCalcAll() {
     const sex = getProfile().sex || 'male', scores = {};
     const tg = parseFloat(document.getElementById('attia-tg-input').value), hdl = parseFloat(document.getElementById('attia-hdl-input').value), rBox = document.getElementById('attia-ratio-result');
-    if (Number.isFinite(tg) && Number.isFinite(hdl) && hdl > 0) {
-      const r = tg / hdl;
-      if (r < 0.8) { scores.ratio = 95; rBox.className = 'attia-result-box attia-green'; rBox.textContent = `Optimalt (${fmtDa(r, 2)}): Stærk insulinfølsomhed.`; }
-      else if (r <= 1.3) { scores.ratio = 70; rBox.className = 'attia-result-box attia-yellow'; rBox.textContent = `Moderat (${fmtDa(r, 2)}): Lige over det forebyggende mål (< 0,80).`; }
-      else { scores.ratio = 40; rBox.className = 'attia-result-box attia-red'; rBox.textContent = `Forhøjet (${fmtDa(r, 2)}): Kan pege på nedsat insulinfølsomhed.`; }
-    } else { rBox.className = 'attia-result-box attia-neutral'; rBox.textContent = 'Afventer TG & HDL.'; }
-
+    if (Number.isFinite(tg) && Number.isFinite(hdl) && hdl > 0) { const r = tg / hdl; if (r < 0.8) { scores.ratio = 95; rBox.className = 'attia-result-box attia-green'; rBox.textContent = `Optimalt (${fmtDa(r, 2)}).`; } else if (r <= 1.3) { scores.ratio = 70; rBox.className = 'attia-result-box attia-yellow'; rBox.textContent = `Moderat (${fmtDa(r, 2)}).`; } else { scores.ratio = 40; rBox.className = 'attia-result-box attia-red'; rBox.textContent = `Forhøjet (${fmtDa(r, 2)}).`; } } else { rBox.className = 'attia-result-box attia-neutral'; rBox.textContent = 'Afventer TG & HDL.'; }
     const hb = parseFloat(document.getElementById('attia-hba1c-input').value), hBox = document.getElementById('attia-hba1c-result');
-    if (Number.isFinite(hb)) {
-      if (hb <= 34) { scores.hba1c = 95; hBox.className = 'attia-result-box attia-green'; hBox.textContent = `Optimalt (${fmtDa(hb, 1)} mmol/mol).`; }
-      else if (hb <= 38) { scores.hba1c = 70; hBox.className = 'attia-result-box attia-yellow'; hBox.textContent = `Moderat (${fmtDa(hb, 1)} mmol/mol).`; }
-      else { scores.hba1c = 40; hBox.className = 'attia-result-box attia-red'; hBox.textContent = `Forhøjet (${fmtDa(hb, 1)} mmol/mol) – drøft med læge.`; }
-    } else { hBox.className = 'attia-result-box attia-neutral'; hBox.textContent = 'Afventer HbA1c.'; }
-
+    if (Number.isFinite(hb)) { if (hb <= 34) { scores.hba1c = 95; hBox.className = 'attia-result-box attia-green'; hBox.textContent = `Optimalt (${fmtDa(hb, 1)} mmol/mol).`; } else if (hb <= 38) { scores.hba1c = 70; hBox.className = 'attia-result-box attia-yellow'; hBox.textContent = `Moderat (${fmtDa(hb, 1)} mmol/mol).`; } else { scores.hba1c = 40; hBox.className = 'attia-result-box attia-red'; hBox.textContent = `Forhøjet (${fmtDa(hb, 1)} mmol/mol).`; } } else { hBox.className = 'attia-result-box attia-neutral'; hBox.textContent = 'Afventer HbA1c.'; }
     const alt = parseFloat(document.getElementById('attia-alt-input').value), aBox = document.getElementById('attia-alt-result');
-    if (Number.isFinite(alt)) {
-      const g = sex === 'female' ? 20 : 25, y = sex === 'female' ? 30 : 40;
-      if (alt <= g) { scores.alt = 95; aBox.className = 'attia-result-box attia-green'; aBox.textContent = `Optimal (${fmtDa(alt, 0)} U/L).`; }
-      else if (alt <= y) { scores.alt = 70; aBox.className = 'attia-result-box attia-yellow'; aBox.textContent = `Let forhøjet (${fmtDa(alt, 0)} U/L).`; }
-      else { scores.alt = 40; aBox.className = 'attia-result-box attia-red'; aBox.textContent = `Forhøjet (${fmtDa(alt, 0)} U/L).`; }
-    } else { aBox.className = 'attia-result-box attia-neutral'; aBox.textContent = 'Afventer ALAT.'; }
-
+    if (Number.isFinite(alt)) { const g = sex === 'female' ? 20 : 25, y = sex === 'female' ? 30 : 40; if (alt <= g) { scores.alt = 95; aBox.className = 'attia-result-box attia-green'; aBox.textContent = `Optimal (${fmtDa(alt, 0)} U/L).`; } else if (alt <= y) { scores.alt = 70; aBox.className = 'attia-result-box attia-yellow'; aBox.textContent = `Let forhøjet (${fmtDa(alt, 0)} U/L).`; } else { scores.alt = 40; aBox.className = 'attia-result-box attia-red'; aBox.textContent = `Forhøjet (${fmtDa(alt, 0)} U/L).`; } } else { aBox.className = 'attia-result-box attia-neutral'; aBox.textContent = 'Afventer ALAT.'; }
     const w = parseFloat(document.getElementById('attia-waist-input').value), h = parseFloat(document.getElementById('attia-hip-input').value), wBox = document.getElementById('attia-whr-result');
-    if (Number.isFinite(w) && Number.isFinite(h) && h > 0) {
-      const r = w / h, g = sex === 'female' ? 0.75 : 0.85, y = sex === 'female' ? 0.82 : 0.92;
-      if (r <= g) { scores.whr = 95; wBox.className = 'attia-result-box attia-green'; wBox.textContent = `Lav risiko (${fmtDa(r, 2)}).`; }
-      else if (r <= y) { scores.whr = 70; wBox.className = 'attia-result-box attia-yellow'; wBox.textContent = `Moderat (${fmtDa(r, 2)}).`; }
-      else { scores.whr = 40; wBox.className = 'attia-result-box attia-red'; wBox.textContent = `Forhøjet (${fmtDa(r, 2)}).`; }
-    } else { wBox.className = 'attia-result-box attia-neutral'; wBox.textContent = 'Indtast talje- og hoftemål i din profil.'; }
-
+    if (Number.isFinite(w) && Number.isFinite(h) && h > 0) { const r = w / h, g = sex === 'female' ? 0.75 : 0.85, y = sex === 'female' ? 0.82 : 0.92; if (r <= g) { scores.whr = 95; wBox.className = 'attia-result-box attia-green'; wBox.textContent = `Lav risiko (${fmtDa(r, 2)}).`; } else if (r <= y) { scores.whr = 70; wBox.className = 'attia-result-box attia-yellow'; wBox.textContent = `Moderat (${fmtDa(r, 2)}).`; } else { scores.whr = 40; wBox.className = 'attia-result-box attia-red'; wBox.textContent = `Forhøjet (${fmtDa(r, 2)}).`; } } else { wBox.className = 'attia-result-box attia-neutral'; wBox.textContent = 'Indtast talje- og hoftemål i din profil.'; }
     const apob = parseFloat(document.getElementById('attia-apob-input').value), apBox = document.getElementById('attia-apob-result');
-    if (Number.isFinite(apob)) {
-      if (apob <= 0.65) { scores.apob = 95; apBox.className = 'attia-result-box attia-green'; apBox.textContent = `Optimalt (${fmtDa(apob, 2)} g/L).`; }
-      else if (apob <= 0.85) { scores.apob = 72; apBox.className = 'attia-result-box attia-yellow'; apBox.textContent = `Moderat (${fmtDa(apob, 2)} g/L).`; }
-      else { scores.apob = 42; apBox.className = 'attia-result-box attia-red'; apBox.textContent = `Forhøjet (${fmtDa(apob, 2)} g/L).`; }
-    } else { apBox.className = 'attia-result-box attia-neutral'; apBox.textContent = 'Afventer ApoB.'; }
-
+    if (Number.isFinite(apob)) { if (apob <= 0.65) { scores.apob = 95; apBox.className = 'attia-result-box attia-green'; apBox.textContent = `Optimalt (${fmtDa(apob, 2)} g/L).`; } else if (apob <= 0.85) { scores.apob = 72; apBox.className = 'attia-result-box attia-yellow'; apBox.textContent = `Moderat (${fmtDa(apob, 2)} g/L).`; } else { scores.apob = 42; apBox.className = 'attia-result-box attia-red'; apBox.textContent = `Forhøjet (${fmtDa(apob, 2)} g/L).`; } } else { apBox.className = 'attia-result-box attia-neutral'; apBox.textContent = 'Afventer ApoB.'; }
     const grip = parseFloat(document.getElementById('attia-grip-input').value), gBox = document.getElementById('attia-grip-result');
-    if (Number.isFinite(grip)) {
-      const g = sex === 'female' ? 30 : 45, y = sex === 'female' ? 22 : 35;
-      if (grip >= g) { scores.grip = 95; gBox.className = 'attia-result-box attia-green'; gBox.textContent = `Fremragende (${fmtDa(grip, 0)} kg).`; }
-      else if (grip >= y) { scores.grip = 70; gBox.className = 'attia-result-box attia-yellow'; gBox.textContent = `Gennemsnitlig (${fmtDa(grip, 0)} kg).`; }
-      else { scores.grip = 40; gBox.className = 'attia-result-box attia-red'; gBox.textContent = `Lav styrke (${fmtDa(grip, 0)} kg).`; }
-    } else { gBox.className = 'attia-result-box attia-neutral'; gBox.textContent = 'Indtast grebsstyrke i din profil.'; }
+    if (Number.isFinite(grip)) { const g = sex === 'female' ? 30 : 45, y = sex === 'female' ? 22 : 35; if (grip >= g) { scores.grip = 95; gBox.className = 'attia-result-box attia-green'; gBox.textContent = `Fremragende (${fmtDa(grip, 0)} kg).`; } else if (grip >= y) { scores.grip = 70; gBox.className = 'attia-result-box attia-yellow'; gBox.textContent = `Gennemsnitlig (${fmtDa(grip, 0)} kg).`; } else { scores.grip = 40; gBox.className = 'attia-result-box attia-red'; gBox.textContent = `Lav styrke (${fmtDa(grip, 0)} kg).`; } } else { gBox.className = 'attia-result-box attia-neutral'; gBox.textContent = 'Indtast grebsstyrke i din profil.'; }
 
     const activeWithData = Object.keys(attiaActiveState).filter(k => attiaActiveState[k] && Number.isFinite(scores[k]));
     const numEl = document.getElementById('attia-overall-number'), bEl = document.getElementById('attia-overall-badge'), cEl = document.getElementById('attia-overall-circle'), cntEl = document.getElementById('attia-active-count'), tabBadge = document.getElementById('attiaTabScoreBadge');
@@ -2157,7 +1996,7 @@
   }
 
   // =========================================================================
-  // 8. REVIEW-TABEL, DATASÆT-UI & EVENTS
+  // 9. REVIEW-TABEL, DATASÆT-UI & EVENTS
   // =========================================================================
   function openReviewTable(records, datasetId, datasetName) {
     document.getElementById('importDrawer').classList.remove('open');
@@ -2192,7 +2031,7 @@
     const dsSel = document.getElementById('datasetSelect');
     dsSel.innerHTML = datasets.length ? '<option value="">— Vælg datasæt (tom visning) —</option>' + datasets.map(ds => `<option value="${ds.id}">${escapeHtml(ds.name)}</option>`).join('') : '<option value="">Ingen gemte datasæt</option>';
     dsSel.value = activeDatasetId || '';
-    document.getElementById('emptyActionSelect').innerHTML = '<option value="">Vælg data eller handling...</option>' + (datasets.length ? '<optgroup label="Gemte datasæt">' + datasets.map(ds => `<option value="ds:${ds.id}">${escapeHtml(ds.name)}</option>`).join('') + '</optgroup>' : '') + '<optgroup label="Kom i gang"><option value="action:import">Indlæs fil (PDF, billede, Excel, CSV)</option><option value="action:demo">Generér tilfældigt testdatasæt</option></optgroup>';
+    document.getElementById('emptyActionSelect').innerHTML = '<option value="">Vælg data eller handling...</option>' + (datasets.length ? '<optgroup label="Gemte datasæt">' + datasets.map(ds => `<option value="ds:${ds.id}">${escapeHtml(ds.name)}</option>`).join('') + '</optgroup>' : '') + '<optgroup label="Kom i gang"><option value="action:import">Indlæs fil (PDF, billede, Excel, CSV)</option><option value="action:manual">Indtast enkelt måling</option><option value="action:demo">Generér tilfældigt testdatasæt</option></optgroup>';
     const listEl = document.getElementById('datasetList');
     listEl.innerHTML = datasets.length ? datasets.map(ds => `<div class="dataset-item ${ds.id === activeDatasetId ? 'active' : ''}"><div><div class="dataset-name">${escapeHtml(ds.name)} ${ds.id === activeDatasetId ? '<span class="dataset-badge">Aktiv</span>' : ''}</div><div class="dataset-sub">${ds.records.length} målinger</div></div><div class="btn-row">${ds.id !== activeDatasetId ? `<button type="button" class="btn btn-primary btn-sm" data-act="load" data-id="${ds.id}">Hent</button>` : ''}<button type="button" class="btn btn-secondary btn-sm" data-act="edit" data-id="${ds.id}">Ret</button><button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="${ds.id}">Slet</button></div></div>`).join('') : '<p style="color:var(--muted);font-size:0.85rem;">Ingen gemte datasæt endnu.</p>';
     listEl.querySelectorAll('button[data-act]').forEach(btn => btn.addEventListener('click', () => {
@@ -2230,7 +2069,7 @@
   document.getElementById('resetViewBtn').addEventListener('click', () => activateDataset(null));
   document.getElementById('deleteAllDatasetsBtn').addEventListener('click', () => { if (confirm('Slet alle gemte datasæt?')) { window.savedDatasets = []; persistSavedDatasets(); activateDataset(null); } });
   document.getElementById('datasetSelect').addEventListener('change', (e) => activateDataset(e.target.value || null));
-  document.getElementById('emptyActionSelect').addEventListener('change', (e) => { const v = e.target.value; e.target.value = ''; if (v === 'action:import') document.getElementById('importDrawer').classList.add('open'); else if (v === 'action:demo') loadRandomDemoDataset(); else if (v.startsWith('ds:')) activateDataset(v.slice(3)); });
+  document.getElementById('emptyActionSelect').addEventListener('change', (e) => { const v = e.target.value; e.target.value = ''; if (v === 'action:import') document.getElementById('importDrawer').classList.add('open'); else if (v === 'action:manual') openManualEntryModal(); else if (v === 'action:demo') loadRandomDemoDataset(); else if (v.startsWith('ds:')) activateDataset(v.slice(3)); });
 
   const dropzone = document.getElementById('dropzone'), fileInput = document.getElementById('fileInput');
   document.getElementById('browseBtn').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
@@ -2272,6 +2111,7 @@
   document.getElementById('trendMarkerSelect').addEventListener('change', (e) => renderTrendChart(e.target.value));
 
   // OPSTART
+  populateManualMarkerSelect();
   updateTokenIndicator();
   const initialProfile = getProfile();
   applyProfileToInputs(initialProfile);
