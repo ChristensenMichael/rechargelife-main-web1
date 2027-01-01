@@ -1530,6 +1530,7 @@
   }
 
   async function handleFiles(fileList) {
+    document.getElementById('importDrawer').classList.remove('open');
     const files = Array.from(fileList || []);
     if (!files.length) return;
     document.getElementById('importDrawer').classList.remove('open');
@@ -2159,6 +2160,7 @@
   // 8. REVIEW-TABEL, DATASÆT-UI & EVENTS
   // =========================================================================
   function openReviewTable(records, datasetId, datasetName) {
+    document.getElementById('importDrawer').classList.remove('open');
     editingDatasetId = datasetId || null; pendingRecords = records.map(r => ({ ...r }));
     document.getElementById('reviewTitle').textContent = editingDatasetId ? 'Redigér gemt datasæt' : 'Kontrollér aflæste data';
     document.getElementById('reviewDatasetName').value = datasetName || 'Indlæst datasæt';
